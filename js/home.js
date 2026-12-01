@@ -4,7 +4,7 @@
  * Reads only public files:
  *   data/free.json     the latest week (regions, spotlight countries, event count)
  *   data/world.json    map outlines
- *   data/reports.json  report links (the latest quarterly forecast)
+ *   data/reports.json  report links (the latest quarterly forecast and podcast episode)
  * and config.js → home for links, labels and placeholder text.
  *
  * Each box is filled by its own small function, inside try/catch, so a
@@ -107,6 +107,19 @@ function mapSvg(world, free, { small = false } = {}) {
   return `<svg viewBox="0 0 ${world.width} ${world.height}" ${label}>${shapes}</svg>`;
 }
 
+/* ---------------------------------- the latest podcast episode (reports.json) */
+
+function podcast(reports) {
+  $("f-pod-all").href = H.podcastAllUrl;
+  const ep = (reports.podcast || []).slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!ep) return;
+  const title = $("f-pod-title");
+  title.textContent = ep.title;
+  title.classList.toggle("placeholder", ep.title.startsWith("["));
+  $("f-pod-meta").textContent = [slashDate(ep.date), ep.duration].filter(Boolean).join(" · ");
+  $("f-pod-link").href = ep.url;
+}
+
 /* ------------------------------------------------ quarterly (reports.json) */
 
 function quarterly(reports) {
@@ -140,5 +153,8 @@ Promise.allSettled([json("data/free.json"), json(CONFIG.files.world), json(CONFI
     console.error(free.reason);
     $("f-regions").innerHTML = `<p class="placeholder">This week's numbers couldn't be loaded. Please reload the page.</p>`;
   }
-  if (reports.status === "fulfilled") safely("quarterly", () => quarterly(reports.value));
+  if (reports.status === "fulfilled") {
+    safely("quarterly", () => quarterly(reports.value));
+    safely("podcast", () => podcast(reports.value));
+  }
 });

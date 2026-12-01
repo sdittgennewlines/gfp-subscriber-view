@@ -85,7 +85,30 @@ p { margin: 0; }
 .arrow-list a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); text-decoration: none; font-family: var(--serif); font-size: 19px; }
 .arrow-list a::after { content: "→"; font-family: var(--sans); font-size: 18px; }
 
-/* ---- 2. regional hotspots */
+/* ---- 2. this week: the latest Weekly Forecast Monitor + podcast (one compact band) */
+.intro { padding-bottom: 32px; border-bottom: 0; }
+.this-week { flex-direction: row; flex-wrap: wrap; gap: 24px; padding: 0 0 40px; }
+.wfm { flex: 999 1 560px; min-width: 0; border-top: 3px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.wfm-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+.wfm h2 { font-size: 26px; line-height: 1.2; }
+.wfm .summary { font-size: 16px; line-height: 1.65; }
+.locked-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--gold-text); text-decoration: none; margin-top: 4px; }
+.locked-link span { font-weight: 400; }
+.podcast { flex: 1 1 280px; background: var(--ink); color: #fff; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.pod-title { font-family: var(--serif); font-size: 21px; line-height: 1.35; }
+.podcast .placeholder { color: #C9C6D1; }
+.pod-meta { font-size: 13px; color: #C9C6D1; letter-spacing: .3px; }
+.podcast .btn { margin-top: auto; min-height: 44px; }
+.pod-all { color: #fff; font-size: 13px; }
+.podcast a:hover { color: var(--gold); }
+
+/* ---- 3. the GSI dashboard: regions, then the country map */
+.sub-head { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); margin: 0 0 14px; }
+.map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: -14px; }
+.map-head .sub-head { margin: 0; }
+.lock-stat { font-size: 15px; line-height: 1.5; }
+.lock-stat b { font-family: var(--serif); font-size: 30px; font-weight: 700; margin-right: 4px; }
+
 .regions { display: flex; flex-wrap: wrap; gap: 20px; }
 .region { flex: 1 1 260px; border-top: 3px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
 .region-name { font-size: 13px; font-weight: 500; letter-spacing: .6px; text-transform: uppercase; }
@@ -93,7 +116,7 @@ p { margin: 0; }
 .region-band { align-self: flex-start; font-size: 12px; font-weight: 500; letter-spacing: .3px; padding: 4px 10px; }
 
 /* ---- 3. GSI map */
-.block:has(.map-wrap) { gap: 20px; }
+.dashboard { gap: 28px; }
 .scale { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--soft); }
 .scale i { width: 22px; height: 10px; display: inline-block; }
 .scale .end { margin: 0 8px; }

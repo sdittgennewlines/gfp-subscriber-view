@@ -224,8 +224,12 @@ export const CONFIG = {
     // The regional cards' headings (the four regions, by key).
     regionLabels: { MENA: "Middle East & North Africa", NATO: "NATO, Russia & Ukraine", Americas: "US & Americas", Indopacific: "Indo-Pacific" },
     regionOrder: ["MENA", "NATO", "Americas", "Indopacific"],
-    // The public summary of the week (from the Weekly Forecast Monitor).
-    weeklySummary: "[The week's world summary from the Weekly Forecast Monitor: one paragraph covering each region. Written by the Geopolitical Forecasting and Analysis Unit.]",
+    // The latest Weekly Forecast Monitor's opening paragraph (its global
+    // overview), shown free at the top of the page.
+    weeklySummary: "[The global overview: the opening paragraph of the latest Weekly Forecast Monitor, covering each region. Written by the Geopolitical Forecasting and Analysis Unit.]",
+    // The Global Hotspots Podcast (free). The latest episode comes from
+    // data/reports.json → podcast; this is the page listing every episode.
+    podcastAllUrl: "#podcast", // [placeholder]
     quarterlyTeaser: "[Teaser excerpt from the quarterly forecast, chosen by the analyst team: one or two paragraphs that show what the full forecast covers.]",
     // Other New Lines monitors. A monitor with no url is shown as "Coming soon".
         monitors: [
