@@ -13,7 +13,7 @@
  *   when a file changes, its address changes, so the browser must fetch the
  *   new one; unchanged files keep their address and stay cached.
  *
- * WHAT IT CHANGES (in index.html only)
+ * WHAT IT CHANGES (in index.html and home.html; see PAGES below)
  *   - the stylesheet link:      css/styles.css?v=<fingerprint>
  *   - the entry script:         js/main.js?v=<fingerprint>
  *   - an "import map" between the <!-- stamp:start --> / <!-- stamp:end -->
@@ -44,26 +44,33 @@ async function walk(dir) {
 
 const fingerprint = async (rel) => createHash("sha1").update(await readFile(path.join(ROOT, rel))).digest("hex").slice(0, 10);
 
+// The pages to stamp: each page's stylesheet and entry script.
+const PAGES = [
+  { file: "index.html", css: "css/styles.css", entry: "js/main.js" }, // the subscriber view
+  { file: "home.html", css: "css/home.css", entry: "js/home.js" }, // the free page
+];
+
 async function main() {
   const modules = ["config.js", ...(await walk("js")).filter((f) => f.endsWith(".js"))].sort();
-  const imports = {};
-  for (const f of modules) if (f !== "js/main.js") imports[`./${f}`] = `./${f}?v=${await fingerprint(f)}`;
-
-  const map = `<!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const page of PAGES) {
+    const imports = {};
+    for (const f of modules) if (f !== page.entry) imports[`./${f}`] = `./${f}?v=${await fingerprint(f)}`;
+    const map = `<!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
 <script type="importmap">
 ${JSON.stringify({ imports }, null, 2)}
 </script>
 <!-- stamp:end -->`;
-
-  const file = path.join(ROOT, "index.html");
-  let html = await readFile(file, "utf8");
-  if (!html.includes("<!-- stamp:start")) throw new Error("index.html has no <!-- stamp:start --> marker");
-  html = html
-    .replace(/<!-- stamp:start[\s\S]*?<!-- stamp:end -->/, map)
-    .replace(/href="css\/styles\.css(\?v=[^"]*)?"/, `href="css/styles.css?v=${await fingerprint("css/styles.css")}"`)
-    .replace(/src="js\/main\.js(\?v=[^"]*)?"/, `src="js/main.js?v=${await fingerprint("js/main.js")}"`);
-  await writeFile(file, html);
-  console.log(`Stamped ${modules.length} scripts and the stylesheet in index.html.`);
+    const file = path.join(ROOT, page.file);
+    let html = await readFile(file, "utf8");
+    if (!html.includes("<!-- stamp:start")) throw new Error(`${page.file} has no <!-- stamp:start --> marker`);
+    html = html
+      .replace(/<!-- stamp:start[\s\S]*?<!-- stamp:end -->/, map)
+      .replace(new RegExp(`href="${esc(page.css)}(\\?v=[^"]*)?"`), `href="${page.css}?v=${await fingerprint(page.css)}"`)
+      .replace(new RegExp(`src="${esc(page.entry)}(\\?v=[^"]*)?"`), `src="${page.entry}?v=${await fingerprint(page.entry)}"`);
+    await writeFile(file, html);
+    console.log(`Stamped ${modules.length} scripts and the stylesheet in ${page.file}.`);
+  }
 }
 
 main().catch((err) => { console.error(err.message); process.exit(1); });

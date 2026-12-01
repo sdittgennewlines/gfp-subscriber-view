@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-01T13:56:45.724Z",
+  "week": "2026-11-06",
+  "events": 57,
+  "regions": [
+    {
+      "key": "Indopacific",
+      "name": "Indo-Pacific",
+      "value": -5.7,
+      "band": "Low escalation"
+    },
+    {
+      "key": "MENA",
+      "name": "Middle East & North Africa",
+      "value": -24,
+      "band": "Low/medium escalation"
+    },
+    {
+      "key": "NATO",
+      "name": "NATO",
+      "value": -2,
+      "band": "Status quo"
+    },
+    {
+      "key": "Americas",
+      "name": "US/Americas",
+      "value": -30,
+      "band": "Low/medium escalation"
+    }
+  ],
+  "countries": [
+    {
+      "key": "US",
+      "name": "United States",
+      "value": 30,
+      "band": "Low/medium stabilization",
+      "mapName": "United States of America"
+    },
+    {
+      "key": "China",
+      "name": "China",
+      "value": 5,
+      "band": "Low stabilization",
+      "mapName": "China"
+    },
+    {
+      "key": "Iran",
+      "name": "Iran",
+      "value": -3.3,
+      "band": "Status quo",
+      "mapName": "Iran"
+    },
+    {
+      "key": "Venezuela",
+      "name": "Venezuela",
+      "value": -10,
+      "band": "Low destabilization",
+      "mapName": "Venezuela"
+    },
+    {
+      "key": "India",
+      "name": "India",
+      "value": -5,
+      "band": "Low destabilization",
+      "mapName": "India"
+    },
+    {
+      "key": "Brazil",
+      "name": "Brazil",
+      "value": 30,
+      "band": "Low/medium stabilization",
+      "mapName": "Brazil"
+    },
+    {
+      "key": "Canada",
+      "name": "Canada",
+      "value": 0,
+      "band": "Status quo",
+      "mapName": "Canada"
+    },
+    {
+      "key": "DRC",
+      "name": "DR Congo",
+      "value": -5,
+      "band": "Low destabilization",
+      "mapName": "Dem. Rep. Congo"
+    },
+    {
+      "key": "Ethiopia",
+      "name": "Ethiopia",
+      "value": -20,
+      "band": "Low/medium destabilization",
+      "mapName": "Ethiopia"
+    },
+    {
+      "key": "France",
+      "name": "France",
+      "value": -10,
+      "band": "Low destabilization",
+      "mapName": "France"
+    },
+    {
+      "key": "Germany",
+      "name": "Germany",
+      "value": -10,
+      "band": "Low destabilization",
+      "mapName": "Germany"
+    },
+    {
+      "key": "Cuba",
+      "name": "Cuba",
+      "value": -20,
+      "band": "Low/medium destabilization",
+      "mapName": "Cuba"
+    },
+    {
+      "key": "Indonesia",
+      "name": "Indonesia",
+      "value": -30,
+      "band": "Low/medium destabilization",
+      "mapName": "Indonesia"
+    },
+    {
+      "key": "Mexico",
+      "name": "Mexico",
+      "value": 0,
+      "band": "Status quo",
+      "mapName": "Mexico"
+    },
+    {
+      "key": "Myanmar",
+      "name": "Myanmar",
+      "value": -15,
+      "band": "Low destabilization",
+      "mapName": "Myanmar"
+    },
+    {
+      "key": "Sudan",
+      "name": "Sudan",
+      "value": -20,
+      "band": "Low/medium destabilization",
+      "mapName": "Sudan"
+    },
+    {
+      "key": "Taiwan",
+      "name": "Taiwan",
+      "value": -5,
+      "band": "Low destabilization",
+      "mapName": "Taiwan"
+    }
+  ]
+}

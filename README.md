@@ -6,6 +6,28 @@ It is a static site: plain HTML, CSS and JavaScript modules, with no framework, 
 
 The paywall, logins and subscriber accounts are **not** part of this code. IT adds them around it (see [For IT](#for-it-integrating-behind-the-paywall)).
 
+## The free page (home.html)
+
+`home.html` is the public Geopolitical Forecasts page, recreated from board 1 ("Free view") of the mockup. Anyone can see it. It shows:
+
+- the latest week's GSI for the four regional hotspots;
+- the GSI map for the latest week (spotlight countries only);
+- the number of events that week;
+- the weekly summary and the quarterly teaser (placeholders for now);
+- links to simulations and other New Lines monitors.
+
+Every free-trial button opens the subscriber pop-up (board 2, "Paywall moment"). "Sign in" goes to the subscriber view (`index.html`).
+
+**It never loads the paid data.** It reads only:
+
+- `data/free.json`: the latest week's numbers. `tools/build-free.mjs` writes this, and `build-data.mjs` runs it on every refresh.
+- `data/world.json`: the map outlines.
+- `data/reports.json`: the report links.
+
+So when IT puts the subscriber view behind the login, `incidents.json` can be gated while the free page keeps working.
+
+Its links and placeholder text are in `config.js` → `home`. Its code is `js/home.js` and `css/home.css`.
+
 ## What's on each screen
 
 | Tab | What it shows |

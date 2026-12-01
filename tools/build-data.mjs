@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * build-data.mjs: refreshes the platform's data from CSV exports of the
- * incident spreadsheet. Rewrites data/incidents.json, data/types.json and
- * data/build-report.txt.
+ * incident spreadsheet. Rewrites data/incidents.json, data/types.json,
+ * data/free.json (the free page's data) and data/build-report.txt.
  *
  * The site is static: nothing reads the spreadsheet automatically. To update:
  *
@@ -38,6 +38,7 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { CONFIG } from "../config.js";
+import { buildFree } from "./build-free.mjs";
 import { parseCsvObjects } from "../js/lib/csv.js";
 import { normalizeIncidents, normalizeTypes } from "../js/data/normalize.js";
 
@@ -116,6 +117,7 @@ async function main(args) {
     `Built ${generated} from ${source}\nPublished ${incidents.length} incidents through ${asOf}.\n\n` +
     (warnings.length ? `Things to check in the sheet (${warnings.length}):\n- ${warnings.join("\n- ")}\n` : "No problems found.\n"));
 
+  await buildFree(); // the free page's own small data file (data/free.json)
   console.log(`Published ${incidents.length} incidents through ${asOf} (was ${before}). ${warnings.length} thing(s) to check: see data/build-report.txt`);
 }
 

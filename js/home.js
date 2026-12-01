@@ -1,0 +1,142 @@
+/**
+ * home.js: fills in the free Geopolitical Forecasts page (home.html).
+ *
+ * Reads only public files:
+ *   data/free.json     the latest week (regions, spotlight countries, event count)
+ *   data/world.json    map outlines
+ *   data/reports.json  report links (the latest quarterly forecast)
+ * and config.js → home for links, labels and placeholder text.
+ *
+ * Each box is filled by its own small function, inside try/catch, so a
+ * problem in one (a missing file, say) leaves the rest of the page working.
+ */
+import { CONFIG } from "../config.js";
+import { fill, fmt, ink, tint } from "./ui/format.js";
+import { weekLabel, slashDate } from "./model/weeks.js";
+
+const H = CONFIG.home;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function json(url) {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.json();
+}
+
+/* ------------------------------------------------------------ links */
+
+function links() {
+  // Free-trial buttons: the real sign-up page once it exists, otherwise the pop-up.
+  const dialog = $("paywall");
+  document.querySelectorAll("[data-trial]").forEach((a) => {
+    a.href = H.trialUrl || "#trial";
+    if (!H.trialUrl) a.addEventListener("click", (e) => { e.preventDefault(); dialog.showModal(); });
+  });
+  $("f-pw-trial").href = H.trialUrl || H.signInUrl;
+  dialog.addEventListener("click", (e) => { if (e.target === dialog || e.target.closest("[data-close]")) dialog.close(); });
+
+  document.querySelectorAll("[data-signin]").forEach((a) => (a.href = H.signInUrl));
+  document.querySelectorAll("[data-institutional]").forEach((a) => (a.href = H.institutionalUrl));
+  document.querySelectorAll(".method-link, #f-nav-method").forEach((a) => (a.href = H.methodologyUrl));
+  $("f-sim-explore").href = H.simulationsUrl;
+  $("f-sim-request").href = H.simulationRequestUrl;
+  $("f-monitors-all").href = CONFIG.monitorsHubUrl;
+  $("f-nav-monitors").href = CONFIG.monitorsHubUrl;
+  $("f-price").textContent = H.price;
+
+  const n = CONFIG.entities.filter((e) => e.level === "country").length;
+  $("f-count-countries").textContent = n;
+  document.querySelectorAll("[data-count-countries]").forEach((el) => (el.textContent = n));
+}
+
+/* ----------------------------------------------- lists from config.js */
+
+function lists() {
+  $("f-simulations").innerHTML = H.simulations.map((s) => `<a href="${esc(s.url)}">${esc(s.name)}</a>`).join("");
+  $("f-monitors").innerHTML = H.monitors.map((m) => `
+    <a class="monitor" href="${esc(m.url)}">
+      <span class="program">${esc(m.program)}</span>
+      <span class="name">${esc(m.name)}</span>
+      <span class="desc${m.description.startsWith("[") ? " placeholder" : ""}">${esc(m.description)}</span>
+      <span class="cta">OPEN MONITOR →</span>
+    </a>`).join("");
+  const summary = $("f-summary");
+  summary.textContent = H.weeklySummary;
+  summary.classList.toggle("placeholder", H.weeklySummary.startsWith("["));
+
+  // The colour scale under the map heading.
+  $("f-scale").innerHTML = `<span class="end">Destabilizing</span>${CONFIG.scale.map((s) => `<i style="background:${s.fill}" title="${esc(s.label)}"></i>`).join("")}<span class="end">Stabilizing</span>`;
+}
+
+/* ------------------------------------------- the latest week (free.json) */
+
+function week(free) {
+  const label = weekLabel(free.week, { upper: false, prefix: "" }); // "Oct 31–Nov 6, 2026"
+  $("f-week-kicker").textContent = `THIS WEEK ON THE PLATFORM · ${label.toUpperCase()}`;
+  $("f-week-text").textContent = `week of ${label}`;
+  $("f-wfm-title").textContent = `Week of ${label.replace(/, \d{4}$/, "")}`;
+  $("f-wfm-date").textContent = slashDate(free.week);
+  $("f-events").textContent = free.events.toLocaleString("en-US");
+}
+
+function regions(free) {
+  const byKey = Object.fromEntries(free.regions.map((r) => [r.key, r]));
+  $("f-regions").innerHTML = H.regionOrder.filter((k) => byKey[k]).map((k) => {
+    const r = byKey[k];
+    return `<div class="region">
+      <span class="region-name">${esc(H.regionLabels[k] || r.name)}</span>
+      <span class="region-value" style="color:${ink(r.value)}">${fmt(r.value)}</span>
+      <span class="region-band" style="background:${tint(r.value)};color:${ink(r.value)}">${esc(r.band)}</span>
+    </div>`;
+  }).join("");
+}
+
+/** The world map with the spotlight countries shaded by their GSI for the week. */
+function mapSvg(world, free, { small = false } = {}) {
+  const value = new Map(free.countries.map((c) => [c.mapName, c]));
+  const shapes = world.countries.map((c) => {
+    const hit = value.get(c.name);
+    const colour = hit ? (hit.value === null ? "#FFFFFF" : fill(hit.value)) : CONFIG.emptyPlaceFill;
+    const title = hit && !small ? `<title>${esc(hit.name)}: ${fmt(hit.value)} (${esc(hit.band)})</title>` : "";
+    return `<path d="${c.d}" fill="${colour}">${title}</path>`;
+  }).join("");
+  const label = small ? "" : `role="img" aria-label="World map shading ${free.countries.length} spotlight countries from red (destabilizing) through light purple (status quo) to blue (stabilizing) for the ${esc($("f-week-text").textContent)}"`;
+  return `<svg viewBox="0 0 ${world.width} ${world.height}" ${label}>${shapes}</svg>`;
+}
+
+/* ------------------------------------------------ quarterly (reports.json) */
+
+function quarterly(reports) {
+  const q = (reports.quarterly || []).slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!q) return;
+  $("f-q-title").textContent = q.title.replace(/^\[|\]$/g, "");
+  $("f-q-date").textContent = slashDate(q.date);
+  $("f-q-link").href = q.url;
+  const teaser = $("f-q-teaser");
+  teaser.textContent = H.quarterlyTeaser;
+  teaser.classList.toggle("placeholder", H.quarterlyTeaser.startsWith("["));
+}
+
+/* ------------------------------------------------------------------ start */
+
+function safely(name, fn) {
+  try { fn(); } catch (err) { console.error(`home.js: ${name} failed`, err); }
+}
+
+safely("links", links);
+safely("lists", lists);
+Promise.allSettled([json("data/free.json"), json(CONFIG.files.world), json(CONFIG.files.reports)]).then(([free, world, reports]) => {
+  if (free.status === "fulfilled") {
+    safely("week", () => week(free.value));
+    safely("regions", () => regions(free.value));
+    if (world.status === "fulfilled") {
+      safely("map", () => { $("f-map").innerHTML = mapSvg(world.value, free.value); });
+      safely("mini map", () => { $("f-mini-map").innerHTML = mapSvg(world.value, free.value, { small: true }); });
+    }
+  } else {
+    console.error(free.reason);
+    $("f-regions").innerHTML = `<p class="placeholder">This week's numbers couldn't be loaded. Please reload the page.</p>`;
+  }
+  if (reports.status === "fulfilled") safely("quarterly", () => quarterly(reports.value));
+});

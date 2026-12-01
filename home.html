@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geopolitical Forecasts · New Lines Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/home.css?v=ecff4933ae">
+<!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
+<script type="importmap">
+{
+  "imports": {
+    "./config.js": "./config.js?v=7783041bcb",
+    "./js/actions/cite.js": "./js/actions/cite.js?v=25c8b9803e",
+    "./js/actions/download.js": "./js/actions/download.js?v=141e838971",
+    "./js/actions/exportDialog.js": "./js/actions/exportDialog.js?v=76c9953db2",
+    "./js/actions/share.js": "./js/actions/share.js?v=9cbe8e2f95",
+    "./js/actions/toast.js": "./js/actions/toast.js?v=3c2e41ec33",
+    "./js/actions/tooltip.js": "./js/actions/tooltip.js?v=4dda421d21",
+    "./js/components/eventDetail.js": "./js/components/eventDetail.js?v=4cfd5c0e79",
+    "./js/components/gsiOverTime.js": "./js/components/gsiOverTime.js?v=a14f0c0007",
+    "./js/components/map/eventsPanel.js": "./js/components/map/eventsPanel.js?v=52ba5c1645",
+    "./js/components/map/profilePanel.js": "./js/components/map/profilePanel.js?v=a1135bb1e3",
+    "./js/components/map/rankTable.js": "./js/components/map/rankTable.js?v=d04f051d79",
+    "./js/components/map/reportsStrip.js": "./js/components/map/reportsStrip.js?v=9b46ec3440",
+    "./js/components/map/toolbar.js": "./js/components/map/toolbar.js?v=8ca2a76064",
+    "./js/components/map/worldMap.js": "./js/components/map/worldMap.js?v=7917157a53",
+    "./js/components/reportCards.js": "./js/components/reportCards.js?v=417630e6ad",
+    "./js/components/tabs.js": "./js/components/tabs.js?v=3b4f8b4422",
+    "./js/components/titleBar.js": "./js/components/titleBar.js?v=8463a67e74",
+    "./js/components/trendChart.js": "./js/components/trendChart.js?v=c719ab25fe",
+    "./js/data/load.js": "./js/data/load.js?v=66c2bfa8cf",
+    "./js/data/normalize.js": "./js/data/normalize.js?v=a00c221bf4",
+    "./js/export/pngCharts.js": "./js/export/pngCharts.js?v=694df8d2bb",
+    "./js/lib/csv.js": "./js/lib/csv.js?v=fe8a8a8ce2",
+    "./js/lib/xlsx.js": "./js/lib/xlsx.js?v=aab74dbfc3",
+    "./js/lib/zip.js": "./js/lib/zip.js?v=94f5591fd4",
+    "./js/main.js": "./js/main.js?v=41c1a3bd31",
+    "./js/model/gsi.js": "./js/model/gsi.js?v=7f2c43448b",
+    "./js/model/places.js": "./js/model/places.js?v=f412df65bd",
+    "./js/model/selection.js": "./js/model/selection.js?v=0a383e961d",
+    "./js/model/weeks.js": "./js/model/weeks.js?v=73971d3c98",
+    "./js/model/wording.js": "./js/model/wording.js?v=bf53d55fe7",
+    "./js/screens/alerts.js": "./js/screens/alerts.js?v=44070cdec6",
+    "./js/screens/feed.js": "./js/screens/feed.js?v=03807dd495",
+    "./js/screens/overview.js": "./js/screens/overview.js?v=79e515b593",
+    "./js/screens/reports.js": "./js/screens/reports.js?v=ab2d38b436",
+    "./js/state.js": "./js/state.js?v=f88fafc213",
+    "./js/ui/dom.js": "./js/ui/dom.js?v=67b0989562",
+    "./js/ui/format.js": "./js/ui/format.js?v=b5ba42bb47",
+    "./js/ui/problems.js": "./js/ui/problems.js?v=0366005255"
+  }
+}
+</script>
+<!-- stamp:end -->
+</head>
+<body>
+<!--
+  Geopolitical Forecasts: the FREE (public) page.
+
+  Recreated from board 1 ("Free view") of the Geopolitical Forecasts Tab
+  Mockup. The words are here in the HTML; the numbers, the map and the lists
+  are filled in by js/home.js from:
+    data/free.json    the latest week only (built by tools/build-free.mjs)
+    data/world.json   map outlines
+    data/reports.json report links
+    config.js → home  links, labels and placeholder text
+  This page never loads the paid incident data.
+
+  Elements with an id like "f-..." are filled in by js/home.js.
+-->
+<div class="page">
+
+  <!-- New Lines site header (stands in for the real WordPress header) -->
+  <header class="site-head">
+    <a class="logo" href="#" aria-label="New Lines Institute home">
+      <svg width="34" height="68" viewBox="0 0 35 68" aria-hidden="true"><path d="M34.0628 67.7056V0.136103H33.5767V26.4475C33.3355 27.9488 32.7443 28.9639 31.842 29.3295C31.033 29.6562 30.0101 29.415 28.9133 28.6877L10.1123 9.85556L9.77002 10.2017L28.5205 28.9678C29.3256 30.1112 29.6018 31.173 29.2556 32.0248C28.9095 32.8766 27.9566 33.4638 26.5564 33.7283H0V34.2262H26.6303C27.9916 34.4984 28.9211 35.0779 29.2556 35.918C29.5901 36.7581 29.3723 37.6643 28.7111 38.7067L9.77002 57.6439L10.1162 57.99L28.96 39.1501C30.0374 38.4461 31.0447 38.2127 31.842 38.5394C32.7443 38.905 33.3355 39.9201 33.5767 41.4214V67.7134L34.0628 67.7056Z" fill="#1B1725"/></svg>
+      <span class="logo-words"><span>NEW LINES</span><span>INSTITUTE</span><small>FOR STRATEGY AND POLICY</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="#">CONTACT US</a>
+      <span class="divider" aria-hidden="true"></span>
+      <button class="icon-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></button>
+      <button class="menu-btn" aria-label="Menu"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg></button>
+    </nav>
+  </header>
+
+  <!-- Section navigation -->
+  <nav class="sub-nav" aria-label="Geopolitical Forecasts">
+    <span class="crumbs"><a href="#">INITIATIVES</a><span class="gold" aria-hidden="true">|</span><b>GEOPOLITICAL FORECASTS</b></span>
+    <span class="sub-links">
+      <a href="#platform">FORECASTING PLATFORM</a>
+      <a href="#simulations">SIMULATIONS</a>
+      <a id="f-nav-method" href="#">GSI METHODOLOGY</a>
+      <a id="f-nav-monitors" href="#monitors">ALL NEW LINES MONITORS</a>
+    </span>
+  </nav>
+
+  <!-- 1. Intro + the two offers -->
+  <section class="block intro">
+    <div class="intro-text">
+      <span class="kicker">GEOPOLITICAL FORECASTING AND ANALYSIS UNIT</span>
+      <h1>Geopolitical Forecasts</h1>
+      <p class="lede">Analyst-driven forecasting from the New Lines Institute: weekly monitoring of the events that shift global stability, and custom simulations that let you test decisions before events unfold.</p>
+    </div>
+    <div class="offers">
+      <article id="platform" class="offer dark">
+        <div class="offer-body">
+          <span class="kicker gold">GEOPOLITICAL FORECASTING PLATFORM</span>
+          <h2>Track global stability, week by week</h2>
+          <ul class="dash-list">
+            <li>The Geopolitical Stability Index for <span id="f-count-countries">17</span> spotlight countries and four regions</li>
+            <li>The week's most significant events, curated and scored by our analysts</li>
+            <li>Weekly Forecast Monitors and quarterly forecasts</li>
+          </ul>
+        </div>
+        <div class="offer-map" id="f-mini-map" aria-hidden="true"></div>
+        <div class="offer-actions">
+          <a class="btn gold" data-trial href="#">START 28-DAY FREE TRIAL</a>
+          <a class="btn outline-gold" data-signin href="index.html">SUBSCRIBER SIGN IN</a>
+        </div>
+      </article>
+
+      <article id="simulations" class="offer light">
+        <div class="offer-body">
+          <span class="kicker">SIMULATIONS</span>
+          <h2>Test decisions before events unfold</h2>
+          <p>Our simulations combine economic, security, political and diplomatic dynamics in a single exercise, customized to each organization's questions. Participants forecast and analyze a scenario as it unfolds, guided by the Geopolitical Forecasting and Analysis Unit.</p>
+          <span class="small-head">FLAGSHIP SIMULATIONS</span>
+          <div class="arrow-list" id="f-simulations"></div>
+        </div>
+        <div class="offer-actions">
+          <a class="btn dark" id="f-sim-explore" href="#">EXPLORE OUR SIMULATIONS</a>
+          <a class="btn outline-dark" id="f-sim-request" href="#">REQUEST A CUSTOM SIMULATION</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. The four regional hotspots, latest week -->
+  <section class="block">
+    <div class="block-head">
+      <div>
+        <span class="kicker" id="f-week-kicker">THIS WEEK ON THE PLATFORM</span>
+        <h2>Last week in the four regional hotspots</h2>
+        <p>Each region's GSI for the week, from −100 (severe escalation) to +100 (strong de-escalation).</p>
+      </div>
+      <a class="method-link" href="#">How the Geopolitical Stability Index works →</a>
+    </div>
+    <div class="regions" id="f-regions"></div>
+  </section>
+
+  <!-- 3. The GSI map (latest week), fading into the subscriber offer -->
+  <section class="block">
+    <div class="block-head">
+      <div>
+        <h2>Geopolitical Stability Index</h2>
+        <p>How each spotlight country's stability shifted in the <span id="f-week-text">latest week</span>. <a class="method-link" href="#">Read the GSI methodology</a></p>
+      </div>
+      <div class="scale" id="f-scale" aria-label="Color scale, from destabilizing (red) through status quo (light purple) to stabilizing (blue)"></div>
+    </div>
+    <div class="map-wrap">
+      <div id="f-map" class="map"></div>
+      <div class="map-fade" aria-hidden="true"></div>
+    </div>
+    <div class="lock-card">
+      <span class="lock-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>FOR SUBSCRIBERS</span>
+      <h3>Explore GSI history, thousands of incidents, and the full map</h3>
+      <ul class="icon-list">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Country profiles and drill-downs for all <span data-count-countries>17</span> spotlight countries</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg><span>Week-by-week GSI history for every country we cover</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h10M5 20h7"/></svg><span>Thousands of significant events, curated and scored by our analysts</span></li>
+      </ul>
+      <div class="lock-actions">
+        <a class="btn gold" data-trial href="#">START 28-DAY FREE TRIAL</a>
+        <a data-signin href="index.html">Already a subscriber? Sign in</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The Weekly Forecast Monitor's public summary -->
+  <section class="block split">
+    <div class="split-main">
+      <span class="kicker">WEEKLY FORECAST MONITOR</span>
+      <h2 id="f-wfm-title">This week</h2>
+      <div class="meta"><span id="f-wfm-date"></span><span class="gold" aria-hidden="true">|</span><span>GEOPOLITICAL FORECASTING AND ANALYSIS UNIT</span><span class="gold" aria-hidden="true">|</span><span>THIS WEEK IN THE WORLD</span></div>
+      <p class="summary" id="f-summary"></p>
+    </div>
+    <div class="split-side">
+      <a class="side-card light" data-trial href="#">
+        <span class="lock-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SUBSCRIBERS</span>
+        <span class="side-title">Read the full Weekly Forecast Monitor</span>
+        <span>Region-by-region analysis and the forecast scenarios behind this week's scores.</span>
+        <span class="cta">UNLOCK WITH A FREE TRIAL →</span>
+      </a>
+      <a class="side-card dark" data-trial href="#">
+        <span class="lock-kicker gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SUBSCRIBERS</span>
+        <span class="big-number"><b id="f-events">–</b><span>events this week</span></span>
+        <span>The week's most significant geopolitical events, curated and scored by our analysts.</span>
+        <span class="cta gold">EXPLORE THE FULL FEED →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Quarterly forecast teaser -->
+  <section class="block split">
+    <div class="split-main">
+      <span class="kicker">FROM THE QUARTERLY FORECAST</span>
+      <h2 id="f-q-title">Quarterly Forecast Report</h2>
+      <p class="teaser" id="f-q-teaser"></p>
+      <div class="meta"><span id="f-q-date"></span><span class="gold" aria-hidden="true">|</span><span>GEOPOLITICAL FORECASTING AND ANALYSIS UNIT</span></div>
+    </div>
+    <a class="side-card outline" id="f-q-link" href="#">
+      <span class="kicker">QUARTERLY FORECAST</span>
+      <span class="side-title">Read the full quarterly forecast</span>
+      <span>Scenarios, risks and the developments our analysts are watching through the end of the year.</span>
+      <span class="cta">READ THE REPORT →</span>
+    </a>
+  </section>
+
+  <!-- 6. Other New Lines monitors -->
+  <section class="block" id="monitors">
+    <div class="block-head">
+      <div>
+        <span class="kicker">MORE FROM NEW LINES</span>
+        <h2>Monitors across the Institute</h2>
+        <p>Data-driven monitors built by New Lines portfolios, each housed with the program that runs it.</p>
+      </div>
+      <a class="btn outline-dark small" id="f-monitors-all" href="#">SEE ALL MONITORS →</a>
+    </div>
+    <div class="monitors" id="f-monitors"></div>
+  </section>
+
+  <!-- 7. Institutional plans -->
+  <section class="team">
+    <div>
+      <h2>Bring Geopolitical Forecasts to your team</h2>
+      <p>Institutional plans combine platform access for your whole organization with simulations built around your questions.</p>
+    </div>
+    <div class="team-actions">
+      <a class="btn gold" data-trial href="#">START 28-DAY FREE TRIAL</a>
+      <a class="btn outline-gold" data-institutional href="#">INSTITUTIONAL ACCESS</a>
+    </div>
+  </section>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span class="foot-name"><span>NEW LINES INSTITUTE</span><small>1660 L Street NW, Suite 450, Washington, D.C.</small></span>
+    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a href="#monitors">MONITORS</a><a href="#">CONTACT US</a></nav>
+  </div>
+</footer>
+
+<!-- The subscriber pop-up (board 2, "Paywall moment"), opened by every free-trial button -->
+<dialog id="paywall" aria-labelledby="pw-title">
+  <button class="close" aria-label="Close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <span class="lock-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>FOR SUBSCRIBERS</span>
+  <h2 id="pw-title">Explore GSI history, thousands of incidents, and the full map</h2>
+  <p>Start a 28-day free trial for full access to the Geopolitical Forecasting Platform, built and scored by the Geopolitical Forecasting and Analysis Unit.</p>
+  <div class="compare">
+    <div>
+      <span class="small-head">FREE</span>
+      <span>Last week's GSI for the four regional hotspots</span>
+      <span>The GSI map, latest week only</span>
+      <span>The weekly world summary</span>
+      <span>Quarterly forecast teaser</span>
+    </div>
+    <div class="paid">
+      <span class="small-head gold-dark">SUBSCRIBER</span>
+      <span>Scores and drill-downs for <span data-count-countries>17</span> spotlight countries</span>
+      <span>Week-by-week GSI history for every country</span>
+      <span>The full feed of significant events, curated and scored by our analysts</span>
+      <span>Full Weekly Forecast Monitors and quarterlies</span>
+      <span>Downloads, sharing and alerts</span>
+    </div>
+  </div>
+  <div class="pw-cta">
+    <a class="btn gold" id="f-pw-trial" href="#">START 28-DAY FREE TRIAL</a>
+    <span class="muted">Then <span id="f-price">[PRICE]</span> per year. Cancel anytime.</span>
+  </div>
+  <div class="pw-foot">
+    <span>Already a subscriber? <a data-signin href="index.html"><b>Sign in</b></a></span>
+    <span>Access for your team? <a data-institutional href="#"><b>Ask about institutional plans</b></a></span>
+  </div>
+</dialog>
+
+<script type="module" src="js/home.js?v=646963bed8"></script>
+</body>
+</html>

@@ -200,6 +200,41 @@ export const CONFIG = {
   // table in Excel downloads.
   copyright: "© 2026 The New Lines Institute",
 
+  /* ====================================================== FREE PAGE (home.html) */
+
+  // The public Geopolitical Forecasts page. It reads only data/free.json
+  // (built by tools/build-free.mjs), never the paid incident data.
+  // Links marked [placeholder] point nowhere real yet.
+  home: {
+    signInUrl: "index.html", // the subscriber view
+    price: "[PRICE]", // shown under the free-trial button
+    trialUrl: "", // "" = the trial buttons open the subscriber pop-up; set the real sign-up page later
+    institutionalUrl: "#institutional", // [placeholder]
+    methodologyUrl: "#gsi-methodology", // [placeholder]
+    simulationsUrl: "#simulations-page", // [placeholder]
+    simulationRequestUrl: "#simulations-request", // [placeholder]
+    // Flagship simulations, in order. url: [placeholder]
+    simulations: [
+      { name: "Taiwan", url: "#simulations-taiwan" },
+      { name: "Middle East", url: "#simulations-middle-east" },
+      { name: "Arctic", url: "#simulations-arctic" },
+      { name: "Climate", url: "#simulations-climate" },
+      { name: "Energy", url: "#simulations-energy" }
+    ],
+    // The regional cards' headings (the four regions, by key).
+    regionLabels: { MENA: "Middle East & North Africa", NATO: "NATO, Russia & Ukraine", Americas: "US & Americas", Indopacific: "Indo-Pacific" },
+    regionOrder: ["MENA", "NATO", "Americas", "Indopacific"],
+    // The public summary of the week (from the Weekly Forecast Monitor).
+    weeklySummary: "[The week's world summary from the Weekly Forecast Monitor: one paragraph covering each region. Written by the Geopolitical Forecasting and Analysis Unit.]",
+    quarterlyTeaser: "[Teaser excerpt from the quarterly forecast, chosen by the analyst team: one or two paragraphs that show what the full forecast covers.]",
+    // Other New Lines monitors. url/description: [placeholder]
+    monitors: [
+      { program: "Central Asia Center", name: "Central Asia + S7 Monitor", description: "[One-line description from the portfolio]", url: "#central-asia-s7-monitor" },
+      { program: "Mass Atrocities and International Law", name: "Mass Atrocities Monitor", description: "[One-line description from the portfolio]", url: "#mass-atrocities-monitor" },
+      { program: "Gender, Peace & Security", name: "Gender Tracker", description: "[One-line description from the portfolio]", url: "#gender-tracker" }
+    ]
+  },
+
   /* ======================================================== PLACEHOLDERS */
 
   // Everything below is a placeholder until the real links exist.
