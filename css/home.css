@@ -61,54 +61,72 @@ p { margin: 0; }
 .lock-kicker.gold { color: var(--gold); }
 .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; letter-spacing: .4px; }
 
-/* ---- 1. intro and offers */
-.intro { padding: 48px 0 56px; gap: 36px; }
-.intro-text { display: flex; flex-direction: column; gap: 16px; max-width: 860px; }
-.intro h1 { font-size: 56px; line-height: 1.1; }
-.lede { font-size: 20px; line-height: 1.6; }
-.offers { display: flex; flex-wrap: wrap; gap: 24px; }
-.offer { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; }
-.offer.dark { background: var(--ink); color: #fff; }
-.offer.light { background: var(--sand); }
-.offer-body { padding: 32px 32px 0; display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; }
-.offer h2 { font-size: 30px; line-height: 1.25; }
-.offer p { font-size: 15.5px; line-height: 1.65; }
-.dash-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; line-height: 1.5; color: var(--on-dark); }
-.dash-list li { position: relative; padding-left: 26px; }
-.dash-list li::before { content: "—"; color: var(--gold); position: absolute; left: 0; }
-.offer-map { margin: 24px 32px 0; background: #fff; padding: 6px; }
-.offer-map svg { display: block; width: 100%; height: auto; }
-.offer-actions { padding: 24px 32px 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.offer.light .offer-body { padding-bottom: 24px; }
-.offer.light .small-head { margin-top: 8px; }
-.arrow-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.arrow-list a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); text-decoration: none; font-family: var(--serif); font-size: 19px; }
-.arrow-list a::after { content: "→"; font-family: var(--sans); font-size: 18px; }
-
-/* ---- 2. this week: the latest Weekly Forecast Monitor + podcast (one compact band) */
-.intro { padding-bottom: 32px; border-bottom: 0; }
-.this-week { flex-direction: row; flex-wrap: wrap; gap: 24px; padding: 0 0 40px; }
-.wfm { flex: 999 1 560px; min-width: 0; border-top: 3px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
-.wfm-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
-.wfm h2 { font-size: 26px; line-height: 1.2; }
-.wfm .summary { font-size: 16px; line-height: 1.65; }
-.locked-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--gold-text); text-decoration: none; margin-top: 4px; }
-.locked-link span { font-weight: 400; }
-.podcast { flex: 1 1 280px; background: var(--ink); color: #fff; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-.pod-title { font-family: var(--serif); font-size: 21px; line-height: 1.35; }
-.podcast .placeholder { color: #C9C6D1; }
-.pod-meta { font-size: 13px; color: #C9C6D1; letter-spacing: .3px; }
-.podcast .btn { margin-top: auto; min-height: 44px; }
-.pod-all { color: #fff; font-size: 13px; }
-.podcast a:hover { color: var(--gold); }
-
 /* ---- 3. the GSI dashboard: regions, then the country map */
 .sub-head { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); margin: 0 0 14px; }
 .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: -14px; }
 .map-head .sub-head { margin: 0; }
-.lock-stat { font-size: 15px; line-height: 1.5; }
-.lock-stat b { font-family: var(--serif); font-size: 30px; font-weight: 700; margin-right: 4px; }
 
+/* ---- 1. intro with the "Latest" rail */
+.hero { flex-direction: row; flex-wrap: wrap; gap: 32px 48px; padding: 48px 0; }
+.intro-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.intro-text h1 { font-size: 56px; line-height: 1.1; }
+.lede { font-size: 20px; line-height: 1.6; max-width: 720px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+.latest { flex: 1 1 340px; max-width: 420px; border-left: 1px solid var(--line); padding-left: 28px; display: flex; flex-direction: column; }
+.latest-head { font-size: 12px; font-weight: 500; letter-spacing: 1.6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.latest-item { padding: 16px 0; border-bottom: 1px solid var(--line-light); display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+.latest-item:last-child { border-bottom: 0; }
+.latest-item .kicker { font-size: 11.5px; letter-spacing: 1.1px; display: flex; align-items: center; gap: 6px; }
+.latest-item h2 { font-size: 20px; line-height: 1.3; }
+.latest-item .summary { font-size: 14.5px; line-height: 1.55; }
+.latest-link { font-size: 14px; font-weight: 500; text-decoration: none; color: var(--gold-text); }
+.latest-link:hover { text-decoration: underline; }
+.pod-title { font-family: var(--serif); font-size: 18px; line-height: 1.35; }
+.pod-meta { font-size: 13px; color: var(--muted); }
+.pod-links { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.pod-all { font-size: 13px; }
+.latest-item.events:hover .big-number b { color: var(--gold-text); }
+.big-number { display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.45; }
+.big-number b { font-family: var(--serif); font-size: 34px; font-weight: 700; line-height: 1; }
+/* Long text cut to a few lines (the full text is one click away). */
+.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---- 2. the three products */
+.products { display: flex; flex-wrap: wrap; gap: 20px; }
+.product { flex: 1 1 300px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.product.dark { background: var(--ink); color: #fff; }
+.product.light { background: var(--sand); }
+.product.outline { border: 1px solid var(--gold); }
+.product h2 { font-size: 24px; line-height: 1.25; }
+.product p { font-size: 15px; line-height: 1.6; }
+.product-actions { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.text-link { font-size: 14px; }
+.text-link.light { color: #fff; }
+.text-link.light:hover { color: var(--gold); }
+.dash-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--on-dark); }
+.dash-list li { position: relative; padding-left: 26px; }
+.dash-list li::before { content: "—"; color: var(--gold); position: absolute; left: 0; }
+.arrow-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.arrow-list a { display: flex; justify-content: space-between; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); text-decoration: none; font-family: var(--serif); font-size: 17px; }
+.arrow-list a::after { content: "→"; font-family: var(--sans); font-size: 16px; }
+.product .teaser { font-size: 15px; line-height: 1.6; color: var(--muted); font-style: italic; }
+.placeholder { color: var(--muted); font-style: italic; }
+
+/* ---- 3. the GSI dashboard: map (two thirds) beside the regions (one third) */
+.dash-grid { display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: flex-start; }
+.dash-map { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.dash-regions { flex: 1 1 260px; min-width: 0; }
+.map-head { margin-bottom: 0; }
+.sub-band { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; background: var(--gold-wash); border-top: 4px solid var(--gold); padding: 28px 32px; }
+.sub-band-text { flex: 999 1 520px; display: flex; flex-direction: column; gap: 12px; }
+.sub-band h3 { font-size: 24px; line-height: 1.3; }
+.icon-list.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; font-size: 14.5px; }
+.sub-band-actions { flex: 1 1 300px; max-width: 340px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.sub-band-actions .btn { white-space: nowrap; padding: 0 18px; }
+.sub-band-actions .trial-note { text-align: center; }
+.small-link { font-size: 14px; text-align: center; }
+
+/* ---- regional scores (stacked beside the map) */
 .regions { display: flex; flex-wrap: wrap; gap: 20px; }
 .region { flex: 1 1 260px; border-top: 3px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
 .region-name { font-size: 13px; font-weight: 500; letter-spacing: .6px; text-transform: uppercase; }
@@ -123,33 +141,9 @@ p { margin: 0; }
 .map-wrap { position: relative; }
 .map svg { display: block; width: 100%; height: auto; }
 .map path { stroke: #fff; stroke-width: .6; }
-.map-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(180deg, rgba(255,255,255,0), #fff 85%); pointer-events: none; }
-.lock-card { position: relative; margin: -140px auto 0; width: 100%; max-width: 640px; background: #fff; border: 1px solid var(--line-light); border-top: 4px solid var(--gold); box-shadow: 0 18px 40px rgba(27,23,37,.10); padding: 32px 36px; display: flex; flex-direction: column; gap: 18px; }
-.lock-card h3 { font-size: 28px; line-height: 1.3; }
 .icon-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; }
 .icon-list li { display: flex; gap: 12px; align-items: flex-start; }
 .icon-list svg { flex: 0 0 auto; margin-top: 1px; }
-.lock-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding-top: 4px; font-size: 14px; }
-
-/* ---- 4 & 5. weekly summary, quarterly teaser */
-.split { flex-direction: row; flex-wrap: wrap; gap: 40px 48px; }
-.split-main { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.split-main h2 { font-size: 34px; line-height: 1.2; }
-.summary { font-size: 18px; line-height: 1.75; }
-.teaser { font-size: 18px; line-height: 1.7; color: var(--muted); font-style: italic; }
-.split-side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
-.side-card { flex: 1 1 300px; text-decoration: none; padding: 26px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; }
-.side-card.light { background: var(--sand); color: var(--ink); }
-.side-card.dark { background: var(--ink); color: #fff; }
-.side-card.dark:hover { color: #fff; }
-.side-card.outline { border: 1px solid var(--gold); color: var(--ink); justify-content: center; padding: 28px; gap: 14px; }
-.side-title { font-family: var(--serif); font-size: 21px; line-height: 1.35; }
-.side-card .kicker { font-size: 12px; letter-spacing: 1px; }
-.cta { font-size: 13px; font-weight: 500; letter-spacing: .6px; }
-.cta.gold { color: var(--gold); }
-.big-number { display: flex; align-items: baseline; gap: 10px; }
-.big-number b { font-family: var(--serif); font-size: 44px; font-weight: 700; line-height: 1; }
-.placeholder { color: var(--muted); font-style: italic; }
 
 /* ---- 6. monitors */
 .monitors { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -180,8 +174,6 @@ p { margin: 0; }
 .free-tag.on-gold { border-color: var(--ink); color: var(--ink); background: transparent; margin-left: 10px; }
 .trial-note { flex-basis: 100%; font-size: 13px; color: var(--muted); }
 .trial-note.on-dark { color: #C9C6D1; }
-.lock-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 14px; }
-.lock-foot .trial-note { flex-basis: auto; }
 .student { background: var(--gold-wash); padding: 14px 18px; font-size: 14px; line-height: 1.55; }
 .student b { font-weight: 500; }
 
@@ -204,9 +196,19 @@ p { margin: 0; }
 /* ---- narrow screens */
 @media (max-width: 700px) {
   .page { padding: 0 20px; }
-  .intro h1 { font-size: 40px; }
-  .block-head h2, .split-main h2 { font-size: 28px; }
-  .lock-card { margin-top: -60px; padding: 24px; }
-  .team { padding: 32px 24px; }
+  .intro-text h1 { font-size: 40px; }
+  .latest { border-left: 0; padding-left: 0; max-width: none; }
+  .block-head h2 { font-size: 28px; }
+  .icon-list.two-col { grid-template-columns: 1fr; }
+  .sub-band-actions { max-width: none; }
+    .team { padding: 32px 24px; }
   #paywall { padding: 36px 24px; }
 }
+
+/* stacked regional scores (after the base region styles, so these win) */
+.regions.stack { flex-direction: column; gap: 0; }
+.regions.stack .region { flex: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.regions.stack .region:first-child { border-top: 3px solid var(--ink); }
+.regions.stack .region-name { grid-column: 1 / -1; }
+.regions.stack .region-value { font-size: 32px; }
+.regions.stack .region-band { justify-self: end; align-self: center; }

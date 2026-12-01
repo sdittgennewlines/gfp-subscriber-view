@@ -150,7 +150,6 @@ Promise.allSettled([json("data/free.json"), json(CONFIG.files.world), json(CONFI
     safely("regions", () => regions(free.value));
     if (world.status === "fulfilled") {
       safely("map", () => { $("f-map").innerHTML = mapSvg(world.value, free.value); });
-      safely("mini map", () => { $("f-mini-map").innerHTML = mapSvg(world.value, free.value, { small: true }); });
     }
   } else {
     console.error(free.reason);
