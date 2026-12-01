@@ -54,13 +54,15 @@ function links() {
 
 function lists() {
   $("f-simulations").innerHTML = H.simulations.map((s) => `<a href="${esc(s.url)}">${esc(s.name)}</a>`).join("");
-  $("f-monitors").innerHTML = H.monitors.map((m) => `
-    <a class="monitor" href="${esc(m.url)}">
+  // A monitor with a link opens it; one without is marked "Coming soon".
+  $("f-monitors").innerHTML = H.monitors.map((m) => {
+    const inner = `
       <span class="program">${esc(m.program)}</span>
       <span class="name">${esc(m.name)}</span>
       <span class="desc${m.description.startsWith("[") ? " placeholder" : ""}">${esc(m.description)}</span>
-      <span class="cta">OPEN MONITOR →</span>
-    </a>`).join("");
+      <span class="cta">${m.url ? "OPEN MONITOR →" : "COMING SOON"}</span>`;
+    return m.url ? `<a class="monitor" href="${esc(m.url)}">${inner}</a>` : `<div class="monitor soon">${inner}</div>`;
+  }).join("");
   const summary = $("f-summary");
   summary.textContent = H.weeklySummary;
   summary.classList.toggle("placeholder", H.weeklySummary.startsWith("["));

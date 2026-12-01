@@ -135,6 +135,9 @@ p { margin: 0; }
 .monitor .name { font-family: var(--serif); font-size: 22px; line-height: 1.3; }
 .monitor .desc { font-size: 14px; line-height: 1.6; color: var(--muted); }
 .monitor .cta { margin-top: auto; }
+.monitor.soon { border-top-color: var(--line); }
+.monitor.soon .name { color: var(--muted); }
+.monitor.soon .cta { color: var(--gold-text); }
 
 /* ---- 7. institutional plans, footer */
 .team { margin: 0 0 56px; background: var(--ink); color: #fff; padding: 44px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; }
