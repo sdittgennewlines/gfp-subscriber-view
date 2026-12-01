@@ -228,11 +228,10 @@ export const CONFIG = {
     weeklySummary: "[The week's world summary from the Weekly Forecast Monitor: one paragraph covering each region. Written by the Geopolitical Forecasting and Analysis Unit.]",
     quarterlyTeaser: "[Teaser excerpt from the quarterly forecast, chosen by the analyst team: one or two paragraphs that show what the full forecast covers.]",
     // Other New Lines monitors. A monitor with no url is shown as "Coming soon".
-    // description: [placeholder]
-    monitors: [
-      { program: "Central Asia Center", name: "Central Asia + S7 Monitor", description: "[One-line description from the portfolio]", url: "https://newlinesinstitute.org/s7-central-asia-monitor/" },
-      { program: "Mass Atrocities and International Law", name: "Mass Atrocities Monitor", description: "[One-line description from the portfolio]", url: "" },
-      { program: "Gender, Peace & Security", name: "Gender Equity Tracker", description: "[One-line description from the portfolio]", url: "" }
+        monitors: [
+      { program: "Central Asia Center", name: "S7+ Central Asia Monitor", description: "Track the influence of the U.S., Russia, China, and the S7 countries in Central Asia.", url: "https://newlinesinstitute.org/s7-central-asia-monitor/" },
+      { program: "Mass Atrocities and International Law", name: "Mass Atrocities Monitor", description: "Comprehensively track and analyze mass atrocities around the world as they happen.", url: "" },
+      { program: "Gender, Peace & Security", name: "Gender Equity Tracker", description: "Track gender equity developments in the U.S.", url: "" }
     ]
   },
 
