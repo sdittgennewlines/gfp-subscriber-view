@@ -44,6 +44,9 @@ function links() {
   $("f-monitors-all").href = CONFIG.monitorsHubUrl;
   $("f-nav-monitors").href = CONFIG.monitorsHubUrl;
   $("f-price").textContent = H.price;
+  $("f-student-school").textContent = H.studentSchool;
+  $("f-wfm-link").href = H.latestWfmUrl;
+  $("f-map-free").href = H.mapUrl;
 
   const n = CONFIG.entities.filter((e) => e.level === "country").length;
   $("f-count-countries").textContent = n;

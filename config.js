@@ -207,7 +207,15 @@ export const CONFIG = {
   // Links marked [placeholder] point nowhere real yet.
   home: {
     signInUrl: "index.html", // the subscriber view
-    price: "[PRICE]", // shown under the free-trial button
+    // Payment model (the paywall itself is IT's; these only set the page's words):
+    //   one free view each of the full Weekly Forecast Monitor, a Quarterly
+    //   Report and the interactive map; then a 7-day free trial (no charge for
+    //   7 days), then a monthly subscription. Students at studentSchool get a
+    //   code for 6 months of discounted access, which then ends.
+    price: "[PRICE]", // per month, shown in the pop-up
+    studentSchool: "Sam Houston State University",
+    latestWfmUrl: "#wfm-latest", // [placeholder] the latest full Weekly Forecast Monitor (its 1 free view)
+    mapUrl: "index.html", // the interactive map (subscriber view; its 1 free view)
     trialUrl: "", // "" = the trial buttons open the subscriber pop-up; set the real sign-up page later
     institutionalUrl: "#institutional", // [placeholder]
     methodologyUrl: "#gsi-methodology", // [placeholder]
