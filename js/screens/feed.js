@@ -6,7 +6,7 @@
  *   │ Dates from / to   │ ├────────────────────┬──────────────────────────────┤
  *   │ Place             │ │ results (50 at a   │ event detail                 │
  *   │ Direction         │ │ time, "show more") │ (components/eventDetail.js)  │
- *   │ Severity, Level   │ │                    │                              │
+ *   │ Severity, Scope   │ │                    │                              │
  *   │ Category → Type   │ │                    │                              │
  *   └───────────────────┘ └────────────────────┴──────────────────────────────┘
  *
@@ -43,7 +43,7 @@ export function createFeed(ctx) {
   const typesIn = (cat) => (cat === "Uncategorized" ? unlisted : types.filter((t) => t.category === cat).map((t) => t.name));
   const allTypes = categories.flatMap(typesIn);
 
-  // Checkbox groups. Level, direction and severity are derived from the scores
+  // Checkbox groups. Scope ("level" in the code), direction and severity are derived from the scores
   // (model/wording.js), so they can't be mistyped. "None" = a score of 0.
   const GROUPS = {
     dir: ["Destabilizing", "Status quo", "Stabilizing"],
@@ -138,7 +138,7 @@ export function createFeed(ctx) {
         <fieldset><span class="flabel">DIRECTION</span>${GROUPS.dir.map((s) => cb("dir", s, s, nDir.get(s) || 0, DIR_HINT[s])).join("")}</fieldset>
         <fieldset><span class="flabel">SEVERITY</span>${GROUPS.severity.map((s) => cb("severity", s, s === "None" ? "None (status quo)" : s, nSev.get(s) || 0)).join("")}
           <span class="small">From the size of the headline GSI: ±10 Low … ±90 High.</span></fieldset>
-        <fieldset><span class="flabel">LEVEL</span>${GROUPS.level.map((s) => cb("level", s, s, nLevel.get(s) || 0, LEVEL_HINT[s])).join("")}</fieldset>
+        <fieldset><span class="flabel">SCOPE</span>${GROUPS.level.map((s) => cb("level", s, s, nLevel.get(s) || 0, LEVEL_HINT[s])).join("")}</fieldset>
         <fieldset><span class="flabel">TYPE</span>
           <span style="display:flex;gap:12px;font-size:12px"><button type="button" class="cat-toggle" style="padding:0" data-action="types-all">Select all</button><button type="button" class="cat-toggle" style="padding:0" data-action="types-none">Clear</button></span>
           ${categories.map((cat) => `
@@ -289,7 +289,7 @@ export function createFeed(ctx) {
       subtitle: `${plural(list.length, "incident")}${chips.length ? ` · filters: ${chips.join("; ")}` : " · no filters"}`,
       filename: `gfp-incidents-${ctx.asOf}`,
       columns: [{ label: "Date", width: 12 }, { label: "Week ending", width: 12 }, { label: "Location", width: 18 }, { label: "Title", width: 60 },
-        { label: "Type", width: 26 }, { label: "Category", width: 26 }, { label: "Assessment", width: 26 }, { label: "Level", width: 14 }, { label: "Severity", width: 12 },
+        { label: "Type", width: 26 }, { label: "Category", width: 26 }, { label: "Assessment", width: 26 }, { label: "Scope", width: 14 }, { label: "Severity", width: 12 },
         { label: "Headline GSI", width: 12 }, ...cfg.entities.map((e) => ({ label: `GSI ${e.name}`, width: 12 })), { label: "Description", width: 80 }, { label: "Link", width: 40 }],
       rows: list.map((i) => [i.date, i.week, i.location, i.title, i.type, i.category, i.label, i.level, i.severity || "None", i.gsi,
         ...cfg.entities.map((e) => i.scores[e.key] ?? null), i.description, i.url])

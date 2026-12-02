@@ -178,11 +178,17 @@ export function createProfilePanel(ctx) {
       </div>`;
   }
 
-  const related = () => `
+  // Related New Lines work for the selected place (config.js → relatedWork.places).
+  // Nothing linked = no block at all.
+  const related = (key) => {
+    const list = cfg.relatedWork?.places?.[key] || [];
+    if (!list.length) return "";
+    return `
     <div class="related" style="display:flex;flex-direction:column;gap:4px">
       <span class="block-hd">RELATED NEW LINES WORK</span>
-      ${cfg.relatedPlaceholder.map((r) => `<a href="${esc(safeUrl(r.url))}"><span class="t">${esc(r.title)}</span><span class="m">${esc(r.meta)}</span></a>`).join("")}
+      ${list.map((r) => `<a href="${esc(safeUrl(r.url))}"><span class="t">${esc(r.title)}</span>${r.meta ? `<span class="m">${esc(r.meta)}</span>` : ""}</a>`).join("")}
     </div>`;
+  };
 
   const block = (html) => (html.trim() ? `<div class="pblock">${html}</div>` : "");
 
@@ -195,7 +201,7 @@ export function createProfilePanel(ctx) {
         block(head(d) + gsiBox(d.entity.key, state)) +
         block(d.level === "country" ? facts(d.place) : coverage(d.entity)) +
         block(trend(d.entity.key, state, d.name)) +
-        block(related() + `
+        block(related(d.entity.key) + `
           <div class="aside-actions">
             <button class="btn gold" data-action="alert">Set alert</button>
             <button class="btn" data-action="chart">Download chart</button>
@@ -215,7 +221,7 @@ export function createProfilePanel(ctx) {
           Its incidents still count toward the GSI of the countries, regions and themes the analysts tied them to: open an incident to see which.
           <br><br><b style="font-weight:500">${plural(incs.length, "incident")}</b> on record${incs.length ? `, most recently ${longDate(incs[0].date)}` : ""}${thisWeek ? `; ${thisWeek} this week` : ""}.</div>`) +
       block(facts(d.place)) +
-      block(related() + `<div class="aside-actions"><button class="btn" data-action="cite">Cite</button></div>`);
+      block(related(d.place) + `<div class="aside-actions"><button class="btn" data-action="cite">Cite</button></div>`);
   }
 
   return { render };

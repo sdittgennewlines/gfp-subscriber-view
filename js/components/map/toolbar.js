@@ -1,7 +1,7 @@
 /**
  * toolbar.js: the row above the map.
  *
- *   [Country level | Regions & themes]  COUNTRY [select ▾]   colour key   [Download map] [Share]
+ *   [Country scope | Regions & themes]  COUNTRY [select ▾]   colour key   [Download map] [Share]
  *
  * The switch changes what the map, events, profile and table are about.
  * The select lists the same things you can click on the map: in country
@@ -52,7 +52,7 @@ export function createMapToolbar(ctx) {
     el.innerHTML = `
       <div class="toolbar-left">
         <div class="switch" role="group" aria-label="Map level">
-          <button data-action="level" data-level="country" aria-pressed="${!regionMode}">Country level</button>
+          <button data-action="level" data-level="country" aria-pressed="${!regionMode}">Country scope</button>
           <button data-action="level" data-level="region" aria-pressed="${regionMode}">Regions &amp; themes</button>
         </div>
         <label class="picker">${regionMode ? "REGION OR THEME" : "COUNTRY"}

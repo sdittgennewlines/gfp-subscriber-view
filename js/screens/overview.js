@@ -225,7 +225,7 @@ export function createOverview(ctx) {
     return {
       keyIncidents: {
         title: "Key incidents this week", subtitle: `${wk} · highest-scoring incidents`, filename: file("key-incidents"),
-        columns: [{ label: "Date", width: 12 }, { label: "Title", width: 60 }, { label: "Location", width: 18 }, { label: "Type", width: 26 }, { label: "Assessment", width: 26 }, { label: "Level", width: 14 }, { label: "Headline GSI", width: 12 }, { label: "Source", width: 40 }],
+        columns: [{ label: "Date", width: 12 }, { label: "Title", width: 60 }, { label: "Location", width: 18 }, { label: "Type", width: 26 }, { label: "Assessment", width: 26 }, { label: "Scope", width: 14 }, { label: "Headline GSI", width: 12 }, { label: "Source", width: 40 }],
         rows: d.keyIncidents.map((i) => [i.date, i.title, i.location, i.type, i.label, i.level, i.gsi, i.url]),
         image: () => tableImage({
           title: "Key incidents this week", subtitle: wk,

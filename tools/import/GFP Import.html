@@ -691,7 +691,7 @@ function render() {
       <td>${esc(inc.country)}${place ? `<br><span class="note">${esc(place)}${inc.placeRaw && norm(place) !== norm(inc.placeRaw) ? ` (written “${esc(inc.placeRaw)}”)` : ""}</span>` : ""}</td>
       <td>${Number.isFinite(inc.gsiNum) ? `<span class="gsi" style="${gsiColour(inc.gsiNum)}">${inc.gsiNum > 0 ? "+" + inc.gsiNum : inc.gsiNum}</span>` : ""}</td>
       <td>${lines}</td>
-      <td>${esc(inc.assessment)}<br><span class="note">${esc(inc.level)} level</span></td>
+      <td>${esc(inc.assessment)}<br><span class="note">${esc(inc.level)} scope</span></td>
       <td>${inc.issues.length ? `<ul class="issues">${inc.issues.map(([k, m]) => `<li class="${k}">${esc(m)}</li>`).join("")}</ul>` : '<span class="copied">OK</span>'}</td></tr>`;
   }
   html += `</table>`;

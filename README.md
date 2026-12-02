@@ -67,7 +67,7 @@ All the arithmetic is in `js/model/gsi.js`.
 - **Taiwan** has no columns in the sheet yet. Until it does, Taiwan is scored from incidents whose Location is Taiwan, using each incident's headline GSI. Add `Taiwan` and `GSI Taiwan` columns and they are used automatically.
 - **The headline GSI** (column J) is shown with each incident and used for sorting and filtering. It is not averaged into any country's GSI.
 - **How incidents are described** (`js/model/wording.js`; vocabulary in `config.js` → `vocabulary`). The sheet's Scope, Scenario and Severity columns are no longer used; all three follow from the scores.
-  - **Level** comes from what the incident counts toward: a global theme makes it *Global*; a region, or two or more countries, makes it *International*; otherwise it is *Country*.
+  - **Scope** (called `level` in the code) comes from what the incident counts toward: a global theme makes it *Global*; a region, or two or more countries, makes it *International*; otherwise it is *Country*.
   - **Wording** depends on the level and the sign of the headline GSI:
     - Country: destabilization / stabilization;
     - International: escalation / de-escalation;

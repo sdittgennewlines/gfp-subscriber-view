@@ -116,7 +116,7 @@ export const CONFIG = {
     { key: "Climate", name: "Global Climate", level: "theme", check: "Global Climate", score: "GSI Climate", note: "Climate-related stability worldwide" }
   ],
 
-  // What the GSI Map shows first: the country at "Country level" and the
+  // What the GSI Map shows first: the country at "Country scope" and the
   // region at "Regions & themes". (The page itself opens on the Overview tab.)
   defaultSelection: { country: "US", region: "MENA" },
 
@@ -279,6 +279,20 @@ export const CONFIG = {
     }
   ],
 
-  // "Related New Lines work" placeholder shown for every place.
-  relatedPlaceholder: [{ title: "[Related report or portfolio work]", meta: "Linked by the analyst team", url: "#" }]
+  // "Related New Lines work": shown only where there is some.
+  //   incidents: by incident ID (in the master, the "Related New Lines link" column
+  //              will supply these; until the site reads the master they are listed here)
+  //   places:    by country, region or theme key, for the profile on the GSI Map
+  relatedWork: {
+    incidents: {
+      // Demo example (the Iran deal incident, May 7, 2026).
+      "2026-05-07-1qzsmzh": [
+        {
+          title: "Global Hotspots: U.S. Peace Proposal for Iran and Troop Withdrawal from Germany",
+          url: "https://newlinesinstitute.org/forecast/global-hotspots-u-s-peace-proposal-for-iran-and-troop-withdrawal-from-germany/"
+        }
+      ]
+    },
+    places: {}
+  }
 };

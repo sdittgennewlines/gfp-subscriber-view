@@ -10,7 +10,7 @@
  *   WHERE THIS EVENT MOVED THE GSI           Headline score
  *     COUNTRY   Iran                 −30     (click a name to open it on the map)
  *     REGION    Middle East & ...    −10
- *   SOURCE  apnews.com ↗      RELATED NEW LINES WORK  [placeholder]
+ *   SOURCE  apnews.com ↗      RELATED NEW LINES WORK  (only when there is some)
  *   [Cite this event] [Share]
  *
  * renderEventDetail(ctx, inc) returns HTML. The buttons carry data-action
@@ -48,14 +48,17 @@ export function renderEventDetail(ctx, inc) {
         <span class="badge lg" style="${badgeStyle(inc.scores[e.key])}">${fmtInt(inc.scores[e.key])}</span>
       </div>`).join("");
 
-  const related = cfg.relatedPlaceholder.map((r) => `<a href="${esc(safeUrl(r.url))}">${esc(r.title)}</a>`).join("");
+  // Related New Lines work: from the data when it carries it, else config.js → relatedWork.
+  // Nothing linked = no field at all.
+  const relatedList = inc.related || cfg.relatedWork?.incidents?.[inc.id] || [];
+  const related = relatedList.map((r) => `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title || domain(r.url))} ↗</a>`).join("");
 
   return `
     <div class="crumbs"><span>${slashDate(inc.date)}</span><span class="bar" aria-hidden="true">|</span><span>${esc(inc.location.toUpperCase())}</span><span class="bar" aria-hidden="true">|</span><span>${esc(inc.type.toUpperCase())}</span></div>
     <h3>${esc(inc.title)}</h3>
     <div class="chips">
       <span style="${badgeStyle(inc.gsi)};font-weight:500">${esc(inc.label)}</span>
-      <span>${esc(inc.level)} level</span>
+      <span>${esc(inc.level)} scope</span>
       ${inc.category ? `<span>Category: ${esc(inc.category)}</span>` : ""}
     </div>
     ${xl ? `
@@ -73,7 +76,7 @@ export function renderEventDetail(ctx, inc) {
     </div>
     <div class="ev-meta">
       <span><span class="eyebrow muted">SOURCE</span>${inc.url ? `<a href="${esc(safeUrl(inc.url))}" target="_blank" rel="noopener">${esc(domain(inc.url))} ↗</a>` : `<span class="muted">No link recorded</span>`}</span>
-      <span><span class="eyebrow muted">RELATED NEW LINES WORK</span>${related}</span>
+      ${related ? `<span><span class="eyebrow muted">RELATED NEW LINES WORK</span>${related}</span>` : ""}
     </div>
     <div class="ev-actions">
       <button class="btn gold" data-action="cite-event">${QUOTE_ICON}Cite this event</button>
