@@ -218,7 +218,7 @@ export const CONFIG = {
     mapUrl: "index.html", // the interactive map (subscriber view; its 1 free view)
     trialUrl: "", // "" = the trial buttons open the subscriber pop-up; set the real sign-up page later
     institutionalUrl: "#institutional", // [placeholder]
-    methodologyUrl: "#gsi-methodology", // [placeholder]
+    methodologyUrl: "methodology.html", // the GSI methodology page
     simulationsUrl: "#simulations-page", // [placeholder]
     simulationRequestUrl: "#simulations-request", // [placeholder]
     // Flagship simulations, in order. url: [placeholder]

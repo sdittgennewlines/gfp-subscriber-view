@@ -48,6 +48,7 @@ const fingerprint = async (rel) => createHash("sha1").update(await readFile(path
 const PAGES = [
   { file: "index.html", css: "css/styles.css", entry: "js/main.js" }, // the subscriber view
   { file: "home.html", css: "css/home.css", entry: "js/home.js" }, // the free page
+  { file: "methodology.html", css: "css/home.css", entry: "js/methodology.js" }, // the GSI methodology page
 ];
 
 async function main() {

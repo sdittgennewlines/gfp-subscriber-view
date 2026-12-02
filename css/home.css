@@ -164,7 +164,8 @@ p { margin: 0; }
 .team > div:first-child { flex: 999 1 520px; display: flex; flex-direction: column; gap: 12px; }
 .team h2 { font-size: 30px; line-height: 1.25; }
 .team p { font-size: 16px; line-height: 1.6; color: var(--on-dark); }
-.team-actions { flex: 1 1 260px; max-width: 320px; display: flex; flex-direction: column; gap: 12px; }
+.team-actions .btn { white-space: nowrap; }
+.team-actions { flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
 .site-foot { background: var(--ink); color: #fff; border-top: 1px solid #3A3446; }
 .foot-inner { max-width: 1280px; margin: 0 auto; padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
 .foot-name { display: flex; flex-direction: column; gap: 6px; font-family: var(--serif); font-size: 20px; letter-spacing: .4px; }
@@ -196,12 +197,44 @@ p { margin: 0; }
 .muted { font-size: 14px; color: var(--muted); }
 .pw-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line-faint); padding-top: 16px; font-size: 14px; }
 
+/* ---- the GSI methodology page (methodology.html) */
+.m-hero { gap: 16px; padding: 48px 0 40px; }
+.m-hero h1 { font-size: 48px; line-height: 1.15; max-width: 900px; }
+.m-toc { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 12px; font-size: 14px; }
+.m-toc a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.m-toc b, .m-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; font-family: var(--sans); }
+.m-step { flex-direction: row; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
+.m-text { flex: 1 1 420px; min-width: 0; max-width: 620px; display: flex; flex-direction: column; gap: 14px; }
+.m-text.wide { max-width: 860px; }
+.m-text h2 { font-size: 32px; line-height: 1.2; }
+.m-text p { font-size: 17px; line-height: 1.7; }
+.m-num { width: 34px; height: 34px; font-size: 15px; }
+.m-note { font-size: 15px !important; color: var(--muted); }
+.m-figs { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.m-fig { flex: 1 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.m-figs .m-fig { flex: none; }
+.m-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line-light); box-shadow: 0 10px 28px rgba(27,23,37,.08); }
+#example .m-fig { flex: 0 1 420px; }
+.m-fig figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.m-sev, .m-levels { border-collapse: collapse; font-size: 15px; margin-top: 6px; }
+.m-sev caption { text-align: left; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); padding-bottom: 8px; }
+.m-sev th, .m-sev td, .m-levels th, .m-levels td { text-align: left; padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line-light); vertical-align: top; }
+.m-sev th, .m-levels th { font-size: 12px; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; color: var(--soft); border-bottom: 2px solid var(--ink); }
+.m-levels { width: 100%; }
+.m-scale { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.m-scale-bar { display: flex; height: 14px; }
+.m-scale-bar i { flex: 1; }
+.m-scale-ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--soft); }
+.m-cta { margin-top: 56px; }
+
 /* ---- narrow screens */
 @media (max-width: 700px) {
   .page { padding: 0 20px; }
   .intro-text h1 { font-size: 40px; }
   .latest { border-left: 0; padding-left: 0; max-width: none; }
   .block-head h2 { font-size: 28px; }
+  .m-hero h1 { font-size: 34px; }
+  .m-text h2 { font-size: 26px; }
   .icon-list.two-col { grid-template-columns: 1fr; }
   .sub-band-actions { max-width: none; }
     .team { padding: 32px 24px; }

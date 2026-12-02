@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSI methodology · Geopolitical Forecasts · New Lines Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/home.css?v=31b3b3f3bc">
+<!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
+<script type="importmap">
+{
+  "imports": {
+    "./config.js": "./config.js?v=8738310c5e",
+    "./js/actions/cite.js": "./js/actions/cite.js?v=25c8b9803e",
+    "./js/actions/download.js": "./js/actions/download.js?v=141e838971",
+    "./js/actions/exportDialog.js": "./js/actions/exportDialog.js?v=76c9953db2",
+    "./js/actions/share.js": "./js/actions/share.js?v=9cbe8e2f95",
+    "./js/actions/toast.js": "./js/actions/toast.js?v=3c2e41ec33",
+    "./js/actions/tooltip.js": "./js/actions/tooltip.js?v=4dda421d21",
+    "./js/components/eventDetail.js": "./js/components/eventDetail.js?v=4cfd5c0e79",
+    "./js/components/gsiOverTime.js": "./js/components/gsiOverTime.js?v=a14f0c0007",
+    "./js/components/map/eventsPanel.js": "./js/components/map/eventsPanel.js?v=52ba5c1645",
+    "./js/components/map/profilePanel.js": "./js/components/map/profilePanel.js?v=a1135bb1e3",
+    "./js/components/map/rankTable.js": "./js/components/map/rankTable.js?v=d04f051d79",
+    "./js/components/map/reportsStrip.js": "./js/components/map/reportsStrip.js?v=9b46ec3440",
+    "./js/components/map/toolbar.js": "./js/components/map/toolbar.js?v=8ca2a76064",
+    "./js/components/map/worldMap.js": "./js/components/map/worldMap.js?v=7917157a53",
+    "./js/components/reportCards.js": "./js/components/reportCards.js?v=417630e6ad",
+    "./js/components/tabs.js": "./js/components/tabs.js?v=3b4f8b4422",
+    "./js/components/titleBar.js": "./js/components/titleBar.js?v=8463a67e74",
+    "./js/components/trendChart.js": "./js/components/trendChart.js?v=c719ab25fe",
+    "./js/data/load.js": "./js/data/load.js?v=66c2bfa8cf",
+    "./js/data/normalize.js": "./js/data/normalize.js?v=a00c221bf4",
+    "./js/export/pngCharts.js": "./js/export/pngCharts.js?v=694df8d2bb",
+    "./js/home.js": "./js/home.js?v=8b13c4fd7d",
+    "./js/lib/csv.js": "./js/lib/csv.js?v=fe8a8a8ce2",
+    "./js/lib/xlsx.js": "./js/lib/xlsx.js?v=aab74dbfc3",
+    "./js/lib/zip.js": "./js/lib/zip.js?v=94f5591fd4",
+    "./js/main.js": "./js/main.js?v=41c1a3bd31",
+    "./js/model/gsi.js": "./js/model/gsi.js?v=7f2c43448b",
+    "./js/model/places.js": "./js/model/places.js?v=f412df65bd",
+    "./js/model/selection.js": "./js/model/selection.js?v=0a383e961d",
+    "./js/model/weeks.js": "./js/model/weeks.js?v=73971d3c98",
+    "./js/model/wording.js": "./js/model/wording.js?v=bf53d55fe7",
+    "./js/screens/alerts.js": "./js/screens/alerts.js?v=44070cdec6",
+    "./js/screens/feed.js": "./js/screens/feed.js?v=03807dd495",
+    "./js/screens/overview.js": "./js/screens/overview.js?v=79e515b593",
+    "./js/screens/reports.js": "./js/screens/reports.js?v=ab2d38b436",
+    "./js/state.js": "./js/state.js?v=f88fafc213",
+    "./js/ui/dom.js": "./js/ui/dom.js?v=67b0989562",
+    "./js/ui/format.js": "./js/ui/format.js?v=b5ba42bb47",
+    "./js/ui/problems.js": "./js/ui/problems.js?v=0366005255"
+  }
+}
+</script>
+<!-- stamp:end -->
+</head>
+<body>
+<!--
+  The GSI methodology page: how the Geopolitical Stability Index works.
+
+  The words are here in the HTML. The pictures in img/methodology/ are taken
+  from the subscriber view itself by tools/methodology-shots.cjs; re-run it
+  after a design change. js/methodology.js only fills in the links and the
+  colour scale from config.js, so the page reads fine even without it.
+-->
+<div class="page">
+
+  <!-- New Lines site header (stands in for the real WordPress header) -->
+  <header class="site-head">
+    <a class="logo" href="#" aria-label="New Lines Institute home">
+      <svg width="34" height="68" viewBox="0 0 35 68" aria-hidden="true"><path d="M34.0628 67.7056V0.136103H33.5767V26.4475C33.3355 27.9488 32.7443 28.9639 31.842 29.3295C31.033 29.6562 30.0101 29.415 28.9133 28.6877L10.1123 9.85556L9.77002 10.2017L28.5205 28.9678C29.3256 30.1112 29.6018 31.173 29.2556 32.0248C28.9095 32.8766 27.9566 33.4638 26.5564 33.7283H0V34.2262H26.6303C27.9916 34.4984 28.9211 35.0779 29.2556 35.918C29.5901 36.7581 29.3723 37.6643 28.7111 38.7067L9.77002 57.6439L10.1162 57.99L28.96 39.1501C30.0374 38.4461 31.0447 38.2127 31.842 38.5394C32.7443 38.905 33.3355 39.9201 33.5767 41.4214V67.7134L34.0628 67.7056Z" fill="#1B1725"/></svg>
+      <span class="logo-words"><span>NEW LINES</span><span>INSTITUTE</span><small>FOR STRATEGY AND POLICY</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="#">CONTACT US</a>
+      <span class="divider" aria-hidden="true"></span>
+      <button class="icon-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></button>
+      <button class="menu-btn" aria-label="Menu"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2h16M2 8h16M2 14h16"/></svg></button>
+    </nav>
+  </header>
+
+  <!-- Section navigation -->
+  <nav class="sub-nav" aria-label="Geopolitical Forecasts">
+    <span class="crumbs"><a href="#">INITIATIVES</a><span class="gold" aria-hidden="true">|</span><a href="home.html">GEOPOLITICAL FORECASTS</a><span class="gold" aria-hidden="true">|</span><b>GSI METHODOLOGY</b></span>
+    <span class="sub-links">
+      <a href="home.html#platform">FORECASTING PLATFORM</a>
+      <a href="home.html#simulations">SIMULATIONS</a>
+      <a href="methodology.html" aria-current="page"><b>GSI METHODOLOGY</b></a>
+      <a href="home.html#monitors">ALL NEW LINES MONITORS</a>
+    </span>
+  </nav>
+
+  <!-- Title -->
+  <section class="block m-hero">
+    <span class="kicker">GEOPOLITICAL FORECASTING AND ANALYSIS UNIT · METHODOLOGY</span>
+    <h1>How the Geopolitical Stability Index works</h1>
+    <p class="lede">The Geopolitical Stability Index (GSI) is a proprietary index developed by the New Lines Institute that tracks and quantifies changes in geopolitical stability around the world. Our analysts monitor the most geopolitically significant events every week and give each one its own GSI score.</p>
+    <nav class="m-toc" aria-label="On this page">
+      <a href="#scoring"><b>1</b>Scoring each incident</a>
+      <a href="#levels"><b>2</b>Three levels</a>
+      <a href="#trends"><b>3</b>From incidents to trendlines</a>
+      <a href="#example"><b>4</b>Reading a trend: Iran</a>
+    </nav>
+  </section>
+
+  <!-- 1. Scoring -->
+  <section class="block m-step" id="scoring">
+    <div class="m-text">
+      <span class="m-num">1</span>
+      <h2>Every incident gets its own score</h2>
+      <p>Each incident is first judged to be stabilizing or destabilizing, then placed on a scale from <b>−100 to +100</b>. Negative scores mark destabilization, positive scores stabilization, and 0 the status quo.</p>
+      <p>The size of the score reflects how far the incident shifts stability. A score of +50 reflects a medium level of stabilization, while −10 reflects a low level of destabilization.</p>
+      <table class="m-sev">
+        <caption>Score and severity</caption>
+        <thead><tr><th>Score</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td>±10</td><td>Low</td></tr>
+          <tr><td>±30</td><td>Low/medium</td></tr>
+          <tr><td>±50</td><td>Medium</td></tr>
+          <tr><td>±70</td><td>Medium/high</td></tr>
+          <tr><td>±90</td><td>High</td></tr>
+          <tr><td>0</td><td>Status quo</td></tr>
+        </tbody>
+      </table>
+      <div class="m-scale" id="m-scale" aria-label="Color scale from −100 (red, destabilizing) through 0 (light purple, status quo) to +100 (blue, stabilizing)">
+        <div class="m-scale-bar"></div>
+        <div class="m-scale-ends"><span>−100 · Destabilizing</span><span>Status quo</span><span>Stabilizing · +100</span></div>
+      </div>
+    </div>
+    <figure class="m-fig">
+      <img src="img/methodology/incident.png" alt="An incident in the Event Feed: “Trump says U.S., Iran near deal”, scored +50, a medium de-escalation at the international level, moving the GSI of Iran and of the Middle East &amp; North Africa by +50 each." width="652" height="512" loading="lazy">
+      <figcaption>An incident in the platform's Event Feed. It is scored +50, a medium de-escalation, and moves the GSI of both Iran and the Middle East &amp; North Africa.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2. Levels -->
+  <section class="block m-step" id="levels">
+    <div class="m-text">
+      <span class="m-num">2</span>
+      <h2>Three levels: country, international, global</h2>
+      <p>Every incident appears individually in the Event Feed. Its score also counts toward each country, region or theme it affects. These are aggregated at three levels of scope, each with its own words for what a score means:</p>
+      <table class="m-levels">
+        <thead><tr><th>Level</th><th>Covers</th><th>Negative score</th><th>Positive score</th></tr></thead>
+        <tbody>
+          <tr><td><b>Country</b></td><td id="m-countries">17 spotlight countries</td><td>Destabilization</td><td>Stabilization</td></tr>
+          <tr><td><b>International</b></td><td>Four regions: Indo-Pacific, Middle East &amp; North Africa, NATO, US/Americas</td><td>Escalation</td><td>De-escalation</td></tr>
+          <tr><td><b>Global / thematic</b></td><td>Global Energy, Global Climate</td><td>Disruption</td><td>Enhancement</td></tr>
+        </tbody>
+      </table>
+      <p class="m-note">An incident's own level is the widest it reaches. One that moves a global theme is global; one that moves a region or two or more countries is international; otherwise it is country-level.</p>
+    </div>
+    <div class="m-figs">
+      <figure class="m-fig">
+        <img src="img/methodology/map-countries.png" alt="The GSI map at country level: spotlight countries shaded from red to blue by their weekly GSI, with incident counts." width="978" height="531" loading="lazy">
+        <figcaption>Country level: each spotlight country shaded by its GSI for the week.</figcaption>
+      </figure>
+      <figure class="m-fig">
+        <img src="img/methodology/map-regions.png" alt="The GSI map at region level: the four regions shaded by their weekly GSI, with Global Energy and Global Climate above." width="978" height="642" loading="lazy">
+        <figcaption>International and global levels: the four regions on the map, with the two global themes above it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Trends -->
+  <section class="block m-step solo" id="trends">
+    <div class="m-text wide">
+      <span class="m-num">3</span>
+      <h2>From incidents to trendlines</h2>
+      <p>A country's, region's or theme's GSI for a week is the <b>average score of every incident that affected it that week</b>. Weeks run Saturday to Friday. A week with no scored incidents is left blank, not counted as zero.</p>
+      <p>Week by week, these scores build trendlines of stabilization and destabilization over the last week, month, quarter or year. We visualize them to show the direction of travel and to inform future forecasts and decision-making.</p>
+    </div>
+  </section>
+
+  <!-- 4. Worked example -->
+  <section class="block m-step" id="example">
+    <div class="m-text">
+      <span class="m-num">4</span>
+      <h2>Reading a trend: Iran</h2>
+      <p>Iran's six-month GSI trend shows severe destabilization at the onset of the conflict, followed by a gradual shift toward lower levels of destabilization as conditions evolved.</p>
+      <p>Although the conflict continued, diplomatic engagement and ceasefire efforts produced several weeks of stabilization, particularly in April.</p>
+      <p><b>The GSI measures change relative to the status quo.</b> So improvements within an ongoing conflict can register as stabilizing even while fighting persists. The chart shows how far recent events have shifted Iran's stability over time, rather than simply whether a conflict is present.</p>
+    </div>
+    <figure class="m-fig">
+      <img src="img/methodology/iran-trend.png" alt="Iran's weekly GSI from late February to late August 2026: steep negative scores around −70 to −83 in March, a rise above zero in mid-April and early May, then mostly small negative scores through the summer." width="378" height="304" loading="lazy">
+      <figcaption>Iran's weekly GSI over six months (to August 21, 2026). Dashed lines mark incidents scored ±70 or more.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Call to action -->
+  <section class="team m-cta">
+    <div>
+      <h2>See the GSI for yourself</h2>
+      <p>Explore the latest week's scores, or start a free trial for every country's history, the full Event Feed and our Weekly Forecast Monitors.</p>
+    </div>
+    <div class="team-actions">
+      <a class="btn gold" id="m-map" href="index.html">EXPLORE THE FULL MAP <span class="free-tag on-gold">1 FREE VIEW</span></a>
+      <a class="btn outline-gold" id="m-trial" href="home.html#trial">START 7-DAY FREE TRIAL</a>
+      <span class="trial-note on-dark">No charge for 7 days. Cancel anytime.</span>
+    </div>
+  </section>
+</div>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span class="foot-name"><span>NEW LINES INSTITUTE</span><small>1660 L Street NW, Suite 450, Washington, D.C.</small></span>
+    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a href="home.html#monitors">MONITORS</a><a href="#">CONTACT US</a></nav>
+  </div>
+</footer>
+
+<script type="module" src="js/methodology.js?v=647b38ed08"></script>
+</body>
+</html>

@@ -203,3 +203,14 @@ The page must be served over http(s), not opened as a file, because browsers blo
 
 - Map outlines: [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Country profiles: the Geopolitical Forecasting and Analysis Unit's strategic-profiles outline. Population from Worldometer, GDP from the World Bank, military spending from SIPRI Milex.
+
+## The GSI methodology page (methodology.html)
+
+`methodology.html` explains how the GSI works in four steps:
+
+1. scoring each incident;
+2. the three levels (country, international, global);
+3. weekly averages and trendlines;
+4. a worked example: Iran over six months.
+
+The words are in the HTML. The pictures in `img/methodology/` are screenshots of the subscriber view itself, taken by `tools/methodology-shots.cjs`. That script needs Playwright and the site served locally; re-run it after a design change, or edit its list to show different examples. The free page and the subscriber view's "How the GSI works" box both link to it.

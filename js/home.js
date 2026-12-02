@@ -35,6 +35,8 @@ function links() {
   });
   $("f-pw-trial").href = H.trialUrl || H.signInUrl;
   dialog.addEventListener("click", (e) => { if (e.target === dialog || e.target.closest("[data-close]")) dialog.close(); });
+  // Other pages send readers here with #trial to open the trial pop-up.
+  if (location.hash === "#trial" && !H.trialUrl) dialog.showModal();
 
   document.querySelectorAll("[data-signin]").forEach((a) => (a.href = H.signInUrl));
   document.querySelectorAll("[data-institutional]").forEach((a) => (a.href = H.institutionalUrl));
