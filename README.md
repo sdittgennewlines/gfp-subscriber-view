@@ -209,7 +209,7 @@ The page must be served over http(s), not opened as a file, because browsers blo
 `methodology.html` explains how the GSI works in four steps:
 
 1. scoring each incident;
-2. the three levels (country, international, global);
+2. the three scopes (country, international, global);
 3. weekly averages and trendlines;
 4. a worked example: Iran over six months.
 
