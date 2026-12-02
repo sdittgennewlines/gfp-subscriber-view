@@ -113,9 +113,12 @@ p { margin: 0; }
 .placeholder { color: var(--muted); font-style: italic; }
 
 /* ---- 3. the GSI dashboard: map (two thirds) beside the regions (one third) */
-.dash-grid { display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: flex-start; }
+.dash-grid { display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: stretch; }
 .dash-map { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.dash-regions { flex: 1 1 260px; min-width: 0; }
+/* The regions column stretches to the map column's height and spreads its four scores evenly, so both end level. */
+.dash-regions { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; }
+.dash-regions .regions.stack { flex: 1; }
+.dash-regions .regions.stack .region { flex: 1 1 auto; align-content: center; }
 .map-head { margin-bottom: 0; }
 .sub-band { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; background: var(--gold-wash); border-top: 4px solid var(--gold); padding: 28px 32px; }
 .sub-band-text { flex: 999 1 520px; display: flex; flex-direction: column; gap: 12px; }
@@ -212,4 +215,10 @@ p { margin: 0; }
 .regions.stack .region-name { grid-column: 1 / -1; }
 .regions.stack .region-value { font-size: 32px; }
 .regions.stack .region-band { justify-self: end; align-self: center; }
-.themes-head { margin-top: 24px; }
+.themes-head { margin: 8px 0 0; }
+/* Global themes: two score cards side by side under the map */
+.regions.themes { gap: 0 28px; }
+.regions.themes .region { flex: 1 1 220px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-top: 3px solid var(--ink); }
+.regions.themes .region-name { grid-column: 1 / -1; }
+.regions.themes .region-value { font-size: 32px; }
+.regions.themes .region-band { justify-self: end; align-self: center; }
