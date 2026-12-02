@@ -4,7 +4,7 @@
  * Geopolitical Forecasts page reads.
  *
  * WHY A SEPARATE FILE
- *   The free page shows just the latest week: four regional GSIs, the
+ *   The free page shows just the latest week: four regional and two global-theme GSIs, the
  *   spotlight countries' colours on the map, and how many events there were.
  *   Giving it its own small file means the public page never loads the paid
  *   data (data/incidents.json). When the site moves behind the New Lines
@@ -44,6 +44,7 @@ export async function buildFree() {
     week, // the Friday that ends the latest published week
     events: incidents.filter((i) => i.week === week).length,
     regions: of("region").map(line),
+    themes: of("theme").map(line), // Global Energy, Global Climate
     // Spotlight countries, with the name of their outline on the map.
     countries: of("country").map((e) => ({ ...line(e), mapName: CONFIG.placeAliases[e.place] || e.place })),
   };

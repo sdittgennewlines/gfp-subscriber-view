@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T13:56:45.724Z",
+  "generated": "2026-12-02T17:05:21.694Z",
   "week": "2026-11-06",
   "events": 57,
   "regions": [
@@ -26,6 +26,20 @@
       "name": "US/Americas",
       "value": -30,
       "band": "Low/medium escalation"
+    }
+  ],
+  "themes": [
+    {
+      "key": "Energy",
+      "name": "Global Energy",
+      "value": -17.5,
+      "band": "Low disruption"
+    },
+    {
+      "key": "Climate",
+      "name": "Global Climate",
+      "value": null,
+      "band": "No scored events"
     }
   ],
   "countries": [

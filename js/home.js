@@ -85,16 +85,18 @@ function week(free) {
   $("f-events").textContent = free.events.toLocaleString("en-US");
 }
 
-function regions(free) {
-  const byKey = Object.fromEntries(free.regions.map((r) => [r.key, r]));
-  $("f-regions").innerHTML = H.regionOrder.filter((k) => byKey[k]).map((k) => {
-    const r = byKey[k];
-    return `<div class="region">
-      <span class="region-name">${esc(H.regionLabels[k] || r.name)}</span>
+/** One score in the side panel: name, value and its words ("Low escalation"). */
+const scoreCard = (name, r) => `<div class="region">
+      <span class="region-name">${esc(name)}</span>
       <span class="region-value" style="color:${ink(r.value)}">${fmt(r.value)}</span>
       <span class="region-band" style="background:${tint(r.value)};color:${ink(r.value)}">${esc(r.band)}</span>
     </div>`;
-  }).join("");
+
+function regions(free) {
+  const byKey = Object.fromEntries(free.regions.map((r) => [r.key, r]));
+  $("f-regions").innerHTML = H.regionOrder.filter((k) => byKey[k]).map((k) => scoreCard(H.regionLabels[k] || byKey[k].name, byKey[k])).join("");
+  // The two global themes (Global Energy, Global Climate), under the regions.
+  $("f-themes").innerHTML = (free.themes || []).map((t) => scoreCard(t.name, t)).join("");
 }
 
 /** The world map with the spotlight countries shaded by their GSI for the week. */

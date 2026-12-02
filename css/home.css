@@ -212,3 +212,4 @@ p { margin: 0; }
 .regions.stack .region-name { grid-column: 1 / -1; }
 .regions.stack .region-value { font-size: 32px; }
 .regions.stack .region-band { justify-self: end; align-self: center; }
+.themes-head { margin-top: 24px; }
