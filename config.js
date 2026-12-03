@@ -97,12 +97,12 @@ export const CONFIG = {
     {
       key: "MENA", name: "Middle East & North Africa", level: "region", check: "MENA", score: "GSI MENA", label: [42, 24],
       note: "The Middle East, the Gulf and North Africa",
-      members: ["Morocco", "W. Sahara", "Algeria", "Tunisia", "Libya", "Egypt", "Israel", "Palestine", "Lebanon", "Syria", "Jordan", "Iraq", "Iran", "Saudi Arabia", "Yemen", "Oman", "United Arab Emirates", "Qatar", "Kuwait"]
+      members: ["Morocco", "W. Sahara", "Algeria", "Tunisia", "Libya", "Egypt", "Israel", "Palestine", "Lebanon", "Syria", "Jordan", "Iraq", "Iran", "Saudi Arabia", "Yemen", "Oman", "United Arab Emirates", "Qatar", "Kuwait", "Turkey"]
     },
     {
       key: "NATO", name: "NATO", level: "region", check: "NATO", score: "GSI NATO", label: [32, 57],
-      note: "NATO's members plus the rest of Europe, Ukraine, Belarus and Russia; drawn without the US and Canada, which are drawn under US/Americas",
-      members: ["Albania", "Austria", "Belarus", "Belgium", "Bosnia and Herz.", "Bulgaria", "Croatia", "Cyprus", "N. Cyprus", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Greenland", "Hungary", "Iceland", "Ireland", "Italy", "Kosovo", "Latvia", "Lithuania", "Luxembourg", "Moldova", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Turkey", "Ukraine", "United Kingdom"]
+      note: "NATO's members plus the rest of Europe, Ukraine, Belarus and Russia; drawn without the US and Canada (under US/Americas) and Turkey (under MENA), though they are members",
+      members: ["Albania", "Austria", "Belarus", "Belgium", "Bosnia and Herz.", "Bulgaria", "Croatia", "Cyprus", "N. Cyprus", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Greenland", "Hungary", "Iceland", "Ireland", "Italy", "Kosovo", "Latvia", "Lithuania", "Luxembourg", "Moldova", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom"]
     },
     {
       key: "Americas", name: "US/Americas", level: "region", check: "US/Americas", score: "GSI US/Americas", label: [-98, 28],
