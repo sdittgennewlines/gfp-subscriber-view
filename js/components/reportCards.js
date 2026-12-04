@@ -1,7 +1,7 @@
 /**
  * reportCards.js: the week's three report cards, in a fixed order:
- *   1. Weekly Forecast Monitor (that week's)
- *   2. Podcast (that week's Global Hotspots episode, in the New Lines website's box style)
+ *   1. Podcast (that week's Global Hotspots episode, in the New Lines website's box style)
+ *   2. Weekly Forecast Monitor (that week's)
  *   3. Quarterly Forecast (the latest one published by that week)
  * In a forecast week (the end-of-quarter week with no monitor), the new
  * forecast comes first instead, followed by the podcast.
@@ -76,11 +76,11 @@ export function reportCards(reports, week) {
     </a>`;
   const forecastCard = (q, kind) => card(forecastUrl(q), kind, q.title, `${monthYear(q.date).toUpperCase()} · ${q.url ? "READ ONLINE" : "PDF"}`);
   if (newForecast) {
-    return [forecastCard(newForecast, `NEW THIS WEEK · ${forecastKind(newForecast)}`), pod].join("");
+    return [pod, forecastCard(newForecast, `NEW THIS WEEK · ${forecastKind(newForecast)}`)].join("");
   }
   return [
-    wfm ? card(fileUrl(wfm.pdf), "WEEKLY FORECAST MONITOR", `Weekly Forecast Monitor, ${longDate(wfm.issued).replace(/^(\w{3})\w*/, "$1")}`, "FULL REPORT · PDF") : "",
     pod,
+    wfm ? card(fileUrl(wfm.pdf), "WEEKLY FORECAST MONITOR", `Weekly Forecast Monitor, ${longDate(wfm.issued).replace(/^(\w{3})\w*/, "$1")}`, "FULL REPORT · PDF") : "",
     quarterly ? forecastCard(quarterly, forecastKind(quarterly)) : ""
   ].join("");
 }
