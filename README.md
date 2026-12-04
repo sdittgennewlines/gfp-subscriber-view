@@ -214,3 +214,9 @@ The page must be served over http(s), not opened as a file, because browsers blo
 4. a worked example: Iran over six months.
 
 The words are in the HTML. The pictures in `img/methodology/` are screenshots of the subscriber view itself, taken by `tools/methodology-shots.cjs`. That script needs Playwright and the site served locally; re-run it after a design change, or edit its list to show different examples. The free page and the subscriber view's "How the GSI works" box both link to it.
+
+## The homepage photo
+
+The ship photo behind the homepage title is licensed from Getty Images (Cheonghyo, Getty Images 1800382479). Only web-sized copies are in `img/home/`: AVIF, WebP and JPEG at 960, 1,600 and 2,400 pixels wide. Each carries the copyright notice in its metadata. The browser picks the smallest copy that stays sharp on the reader's screen.
+
+**Keep the original file out of this repo.** Getty's licence doesn't allow the raw file to be shared outside New Lines, or offered as a standalone download.

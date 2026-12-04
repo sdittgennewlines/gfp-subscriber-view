@@ -7,7 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="css/home.css?v=31b3b3f3bc">
+<!-- Start fetching the background photo right away (modern browsers take the AVIF) -->
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/home/ship-960.avif 960w, img/home/ship-1600.avif 1600w, img/home/ship-2400.avif 2400w" imagesizes="(max-width: 1280px) 100vw, 1280px" fetchpriority="high">
+<link rel="stylesheet" href="css/home.css?v=ca7c46ebe8">
 <!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
 <script type="importmap">
 {
@@ -101,6 +103,16 @@
 
   <!-- 1. Intro (left) with the latest weekly publications (right) -->
   <section class="block hero">
+    <!-- Background photo, faded into the box. The browser picks the smallest file that
+         stays sharp on the screen (AVIF, then WebP, then JPEG), and loads it first because
+         it is the first thing seen. Licensed from Getty Images; web copies only, never the
+         original file. -->
+    <picture class="hero-photo" aria-hidden="true">
+      <source type="image/avif" srcset="img/home/ship-960.avif 960w, img/home/ship-1600.avif 1600w, img/home/ship-2400.avif 2400w" sizes="(max-width: 1280px) 100vw, 1280px">
+      <source type="image/webp" srcset="img/home/ship-960.webp 960w, img/home/ship-1600.webp 1600w, img/home/ship-2400.webp 2400w" sizes="(max-width: 1280px) 100vw, 1280px">
+      <img src="img/home/ship-1600.jpg" srcset="img/home/ship-960.jpg 960w, img/home/ship-1600.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1280px" alt="" width="1600" height="1066" fetchpriority="high" decoding="async">
+    </picture>
+    <span class="photo-credit">Photo: Cheonghyo via Getty Images</span>
     <div class="intro-text">
       <span class="kicker">GEOPOLITICAL FORECASTING AND ANALYSIS UNIT</span>
       <h1>Geopolitical Forecasts</h1>
