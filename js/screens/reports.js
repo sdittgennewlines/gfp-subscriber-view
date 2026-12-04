@@ -2,20 +2,22 @@
  * reports.js: the REPORTS tab.
  *
  *   Weekly Forecast Monitors   one per published week, newest first, with
- *                              that week's incident count and the countries
- *                              that moved most (links are placeholders)
- *   Quarterly forecasts        from data/reports.json
+ *                              that week's incident count, the countries
+ *                              that moved most, and its monitor's PDF
+ *   Quarterly forecasts        annual and quarterly forecast reports (PDFs)
  *   Podcast                    from data/reports.json
  *
  * Reads:  nothing from state (the list doesn't change with the selected week)
  * Writes: tab, week (opening a week on the Overview)
  * DOM:    #screen-reports
- * Data:   data/reports.json (edit it to replace the placeholder links)
+ * Data:   data/reports.json (built by tools/build_reports.py from the PDFs in reports/)
  */
 import { byId, esc, onAction, safeUrl } from "../ui/dom.js";
 import { fmt, badgeStyle, plural } from "../ui/format.js";
 import { weekLabel, longDate } from "../model/weeks.js";
-import { weeklyMonitorUrl } from "../components/reportCards.js";
+import { weeklyMonitorFor, fileUrl, forecastUrl } from "../components/reportCards.js";
+
+const PDF = ' target="_blank" rel="noopener"'; // PDFs open in a new tab
 
 const WEEKS_SHOWN = 12; // weekly monitors listed before "Show all"
 
@@ -34,11 +36,19 @@ export function createReports(ctx) {
     const n = incidents.filter((i) => i.week === week).length;
     const ranked = gsi.ranking("country", week).filter((r) => r.value !== null);
     const extremes = [ranked[0], ranked[ranked.length - 1]].filter((r, i, a) => r && a.indexOf(r) === i);
+    // The monitor covering this week; one may cover two weeks (e.g. over a holiday).
+    const wfm = weeklyMonitorFor(reports, week);
+    const shared = wfm && wfm.week !== week;
+    const title = wfm
+      ? `<a class="t" href="${esc(fileUrl(wfm.pdf))}"${PDF}>${esc(reports.weeklyMonitor.label)}, ${longDate(week)} <span class="m">PDF ↗</span></a>`
+      : `<span class="t">${longDate(week)}</span>`;
+    const note = !wfm ? "No monitor published for this week" : shared ? `Covered by the monitor of ${longDate(wfm.issued)}` : "";
     return `
       <div class="rep-item">
-        <span style="display:flex;flex-direction:column;gap:4px">
-          <a class="t" href="${esc(safeUrl(weeklyMonitorUrl(reports, week)))}">${esc(reports.weeklyMonitor.label)}, ${longDate(week)}</a>
-          <span class="m">${weekLabel(week, { upper: false })} · ${plural(n, "incident")} · <span class="placeholder">PDF link to be added</span></span>
+        <span style="display:flex;flex-direction:column;gap:4px;max-width:760px">
+          ${title}
+          <span class="m">${weekLabel(week, { upper: false })} · ${plural(n, "incident")}${note ? ` · ${note}` : ""}</span>
+          ${wfm && !shared && wfm.summary ? `<span class="rep-sum">${esc(wfm.summary)}</span>` : ""}
         </span>
         <span class="stats">
           ${extremes.map((r) => `<span>${esc(r.entity.name)} <span class="badge" style="${badgeStyle(r.value)}">${fmt(r.value)}</span></span>`).join("")}
@@ -53,20 +63,23 @@ export function createReports(ctx) {
     el.innerHTML = `
       <div class="rep-section">
         <h2>Weekly Forecast Monitors</h2>
-        <p style="margin:-4px 0 14px;font-size:14.5px;color:var(--ink-2)">The full weekly report behind each week's GSI, published every Friday.</p>
+        <p style="margin:-4px 0 14px;font-size:14.5px;color:var(--ink-2)">The full weekly report behind each week's GSI, published every Friday. Each opens as a PDF.</p>
         <div class="rep-list">${shown.map(weekly).join("")}</div>
         ${!showAll && weeks.length > WEEKS_SHOWN ? `<button class="more" data-action="all">Show all ${weeks.length} weeks</button>` : ""}
       </div>
       <div class="rep-section">
-        <h2>Quarterly forecasts</h2>
+        <h2>Quarterly and annual forecasts</h2>
         <div class="rep-list">${reports.quarterly.map((q) => `
           <div class="rep-item">
             <span style="display:flex;flex-direction:column;gap:4px;max-width:760px">
-              <a class="t" href="${esc(safeUrl(q.url))}">${esc(q.title)}</a>
-              <span class="m">${esc(longDate(q.date))}</span>
-              <span style="font-size:14px;line-height:1.6" class="placeholder">${esc(q.summary)}</span>
+              <a class="t" href="${esc(safeUrl(forecastUrl(q)))}"${q.url ? "" : PDF}>${esc(q.title)}</a>
+              <span class="m">${new Date(q.date + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</span>
+              ${q.summary ? `<span class="rep-sum">${esc(q.summary)}</span>` : ""}
             </span>
-            <a class="btn gold" href="${esc(safeUrl(q.url))}">Read online</a>
+            <span class="stats">
+              ${q.url ? `<a class="btn gold" href="${esc(safeUrl(q.url))}">Read online</a>` : ""}
+              <a class="btn${q.url ? "" : " gold"}" href="${esc(fileUrl(q.pdf))}"${PDF}>PDF</a>
+            </span>
           </div>`).join("")}</div>
       </div>
       <div class="rep-section">

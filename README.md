@@ -220,3 +220,28 @@ The words are in the HTML. The pictures in `img/methodology/` are screenshots of
 The ship photo behind the homepage title is licensed from Getty Images (Cheonghyo, Getty Images 1800382479). Only web-sized copies are in `img/home/`: AVIF, WebP and JPEG at 960, 1,600 and 2,400 pixels wide. Each carries the copyright notice in its metadata. The browser picks the smallest copy that stays sharp on the reader's screen.
 
 **Keep the original file out of this repo.** Getty's licence doesn't allow the raw file to be shared outside New Lines, or offered as a standalone download.
+
+## Weekly Forecast Monitors and forecast reports (PDFs)
+
+The PDFs live in `reports/weekly/` and `reports/forecasts/`. `data/reports.json` lists them, with titles, dates, the period each monitor covers, and its opening summary. Pages read only that small list; a PDF downloads only when someone clicks it, so the PDFs never slow the site down.
+
+To add new PDFs, put them in a folder and run:
+
+```
+python3 tools/build_reports.py "<folder with the PDFs>"
+```
+
+The script:
+
+- copies the PDFs in, dropping any " (1)" from their names;
+- reads each monitor's SUMMARY and each forecast's "at a Glance" paragraph (needs `pdftotext`, from poppler);
+- rebuilds the list, keeping the podcast entries and any web links already set for a forecast.
+
+Where they appear:
+
+- the Reports tab;
+- the report cards on the Overview and the GSI Map;
+- the homepage's "Latest" box (the newest monitor's summary and PDF);
+- the homepage's forecast card (the newest forecast).
+
+**These are paid content.** On the live site, IT must put `reports/` behind the subscriber login. GitHub Pages serves them publicly to anyone with the link.

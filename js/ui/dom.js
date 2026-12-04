@@ -25,4 +25,6 @@ export function onAction(container, handlers, eventName = "click") {
 }
 
 /** Only links that are real web addresses (or in-page placeholders) are rendered as links. */
-export const safeUrl = (u) => (/^(https?:\/\/|#)/i.test(u || "") ? u : "#");
+// Web links, in-page links and the site's own files (e.g. reports/weekly/….pdf) pass;
+// anything else (javascript:, data:, …) becomes "#".
+export const safeUrl = (u) => (/^(https?:\/\/|#|reports\/)/i.test(u || "") ? u : "#");

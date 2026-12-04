@@ -1,16 +1,636 @@
 {
-  "_about": "Reports listed on the Reports screen and in the 'This week's New Lines reports' strip. Placeholders until real links exist: replace '#' with each report's URL. 'weekly' entries are generated automatically for every published week unless listed here with a real url.",
+  "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first; podcast entries are edited by hand.",
   "weeklyMonitor": {
     "label": "Weekly Forecast Monitor",
-    "urlTemplate": "#wfm-{week}",
-    "note": "[Full Weekly Forecast Monitor PDF. Link to be added]"
+    "issues": [
+      {
+        "week": "2026-12-04",
+        "issued": "2026-12-04",
+        "period": "2026-11-21/2026-12-04",
+        "covers": [
+          "2026-11-27",
+          "2026-12-04"
+        ],
+        "pdf": "reports/weekly/20261204 Weekly Forecast Monitor.pdf",
+        "summary": "Over the past two weeks, U.S. Secretary of State Marco Rubio warned of the Russia/Ukraine conflict spreading to the rest of Europe following an escalation of Russian gray zone activities across the continent and expressed his support for Poland’s request to shoot down Russian projectiles in Ukrainian airspace following Russian strikes against Polish territory. In the Indo-Pacific, Taiwan’s midterm elections gave the ruling party double the number of local governments under its control, while the U.S. announced an additional 20% tariffs on China, leading to warnings of retaliation from Beijing should they increase beyond that figure. In the Middle East, fighting escalated between Iran and the U.S., with Iran striking more than a dozen ships in the Strait of Hormuz and stating it would soon take action against the U.S. naval blockade, while U.S. President Donald Trump stated he was not looking to make a peace deal at the moment. In the Americas, U.S. Secretary of Defense Pete Hegseth imposed restrictions on military aid to Canada, while Haiti and El Salvador agreed to deepen their security relationship beyond current El Salvadorian deployments to the island to include joint prison constructions."
+      },
+      {
+        "week": "2026-11-20",
+        "issued": "2026-11-20",
+        "period": "2026-11-14/2026-11-20",
+        "covers": [
+          "2026-11-20"
+        ],
+        "pdf": "reports/weekly/20261120 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Indo-Pacific, China hosted the annual Asia-Pacific Economic Cooperation (APEC) forum, during which U.S. President Donald Trump, Chinese President Xi Jinping, and Russian President Vladimir Putin discussed future trilateral communication and the possibility of shrinking nuclear arsenals. In the Russia-Ukraine conflict, Ukraine damaged the Kerch Strait Bridge, blocking Russian overland supply to the Crimean Peninsula, and undertook its largest drone strike campaign to date against Russian infrastructure. In the Middle East, the U.S. and Iran exchanged strikes, while Trump reportedly considered an intensification of strikes on Iran amid pressure from Israel. In the Americas, the U.S. and Venezuela agreed to resume military cooperation, while the U.S. suffered widespread network disruptions across the aviation and intelligence sectors."
+      },
+      {
+        "week": "2026-11-13",
+        "issued": "2026-11-13",
+        "period": "2026-11-07/2026-11-13",
+        "covers": [
+          "2026-11-13"
+        ],
+        "pdf": "reports/weekly/20261113 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Indo-Pacific, revelations of an extramarital affair between Nvidia CEO Jensen Huang and an alleged Chinese intelligence operative have led to Huang’s resignation, sending ripples throughout the semiconductor industry, while China formally extended a pause on its rare earth export controls until January. In the Middle East, U.S. President Donald Trump has not resumed military strikes against Iran despite reported urging from Israeli Prime Minister Benjamin Netanyahu, while Syria stated it may aid Saudi Arabia in defending its border with Yemen. In the Russia/Ukraine conflict, trilateral talks among the U.S., Ukraine, and Russia did not deliver substantive breakthroughs, with U.S. envoys subsequently flying to Russia and Ukraine separately to continue negotiations. In the Americas, Mexico reported progress in trade negotiations with the U.S., while Salvadoran troops conducted a joint operation with Haitian troops against the 400 Mawozo gang in Haiti."
+      },
+      {
+        "week": "2026-11-06",
+        "issued": "2026-11-06",
+        "period": "2026-10-31/2026-11-06",
+        "covers": [
+          "2026-11-06"
+        ],
+        "pdf": "reports/weekly/20261106 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the U.S, the Democratic Party won control of Congress, challenging Donald Trump’s policy agenda for the remaining two years of his presidency. Elsewhere in the Americas, El Salvador doubled its troops in Haiti, while in Venezuela, the government conducted drone strikes against the rebel National Liberation Army on its side of its border with Colombia. In the Middle East, the U.S. bombed targets on the Iranian island of Qeshm, and Trump refused to rule out resuming attacks against the Iranian mainland. In the Indo-Pacific, China conducted large-scale air and maritime drills in the Pacific, while Taiwan and Japan confirmed plans to sign a comprehensive trade agreement by the end of year. In the Russia-Ukraine conflict, officials from the U.S., Ukraine, and Russia prepared for a trilateral summit next week, and Russian tankers that had been carrying diesel to the United States diverted course amid questions over possible sanctions violations despite a recent agreement between Trump and Russian President Vladimir Putin."
+      },
+      {
+        "week": "2026-10-30",
+        "issued": "2026-10-30",
+        "period": "2026-10-24/2026-10-30",
+        "covers": [
+          "2026-10-30"
+        ],
+        "pdf": "reports/weekly/20261030 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Russia/Ukraine conflict, a localized ceasefire proposed by first lady Melania Trump is in effect around the Ukrainian city of Oleshky, while Russia stated it would be ready to hold trilateral peace talks with Ukraine and the U.S. as early as Nov. 4. In the Indo-Pacific, U.S. Secretary of Defense Pete Hegseth visited Singapore and the Philippines to deepen defense ties with countries in the Association of Southeast Asian Nations, while North Korean leader Kim Jong Un visited China. In the Middle East, U.S. officials warned Gulf countries to prepare for high-intensity military operations against Iran following the U.S. midterm elections, while no major bloc won enough seats to secure a parliamentary majority in Israeli elections. In Brazil, President Luiz Inácio Lula da Silva won re-election in the Oct. 25 presidential runoff. His defeated challenger, right-wing Sen. Flávio Bolsonaro, fled to the U.S. soon after the vote."
+      },
+      {
+        "week": "2026-10-23",
+        "issued": "2026-10-23",
+        "period": "2026-10-17/2026-10-23",
+        "covers": [
+          "2026-10-23"
+        ],
+        "pdf": "reports/weekly/20261023 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Russia/Ukraine conflict, Russian President Vladimir Putin expressed openness to conducting negotiations on Ukraine in November after U.S. President Donald Trump waived sanctions on Russia, while Ukrainian President Volodymyr Zelenskyy stated he would be willing to freeze the conflict along current battle lines. In the Middle East, the U.S. and Israel are reportedly planning to resume a strike campaign against Iran, while in Yemen the Houthi rebel group continued its campaign to capture the city of Taiz. In the Indo-Pacific, the U.S. and Japan conducted joint military drills centered on island defense, while Taiwanese authorities reported a large spike in cyberattacks ahead of the November Taiwanese midterm elections. In the Americas, Mexico and the U.S. stated they were close to reaching a trade deal, while Meta denied allegations that it had blocked social media ads by the campaign of President Luiz Inácio Lula da Silva."
+      },
+      {
+        "week": "2026-10-16",
+        "issued": "2026-10-16",
+        "period": "2026-10-10/2026-10-16",
+        "covers": [
+          "2026-10-16"
+        ],
+        "pdf": "reports/weekly/20261016 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Russia/Ukraine conflict, U.S. President Donald Trump stated Ukraine should elect a new leader after demanding Ukrainian President Volodymyr Zelenskyy halt strikes on Russian oil refineries, while Ukraine’s access to Starlink satellites for combat operations was temporarily restricted. In the Middle East, the Yemeni Houthi group bombed the King Khalid International Airport in Riyadh, and two commercial vessels were sunk in the Strait of Hormuz in two separate unattributed attacks. In the Indo-Pacific, the European Union and China reached a trade deal concerning Chinese exports of hybrid vehicles, and North Korea test-fired submarine-based cruise missiles for the first time since 2024. In the Americas, U.S. security officials raided Democratic U.S. Rep. Ilhan Omar’s home and prepared to send 300 troops to Panama for military exercises."
+      },
+      {
+        "week": "2026-10-09",
+        "issued": "2026-10-09",
+        "period": "2026-10-03/2026-10-09",
+        "covers": [
+          "2026-10-09"
+        ],
+        "pdf": "reports/weekly/20261009 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East, Saudi Arabia launched an air campaign in support of a Yemeni government counteroffensive against the Houthi rebels, while the U.S. is reportedly preparing for a possible resumption of large-scale strikes against Iran. In the Indo-Pacific, EU trade officials visited Beijing for a last round of trade talks before the EU’s October summit, while the U.S. and China discussed visiting each other’s nuclear sites. In the Russia/Ukraine conflict, Russia intensified its bombing campaign against civilian targets, and the EU sanctioned over 1,000 Russian entities. In the Americas, Brazilian President Luiz Inácio Lula da Silva and Sen. Flávio Bolsonaro are headed to a presidential runoff, and the U.S. intercepted 620,000 gallons of biodiesel bound for Cuba."
+      },
+      {
+        "week": "2026-09-25",
+        "issued": "2026-09-25",
+        "period": "2026-09-19/2026-09-25",
+        "covers": [
+          "2026-09-25"
+        ],
+        "pdf": "reports/weekly/20260925 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Chinese President Xi Jinping met with U.S. President Donald Trump in Washington, where they agreed to extend their countries’ trade truce by two months. The U.S. also hailed investment plans made by South Korea per last year’s trade agreement. In transatlantic relations, the U.S., Denmark, and Greenland signed a revised security treaty, while Ukrainian forces fired more than 1,000 missiles and drones in a single attack in the Moscow region. In the Middle East, Iraq ordered the cancellation of all flights from Iran following U.S. sanction threats, while the Israel Defense Forces (IDF) killed Hamas’ finance chief in Gaza. In the Americas, a judge reversed a White House ban on several news outlets, and interim Venezuelan President Delcy Rodriguez said elections would take place, without providing a timeline."
+      },
+      {
+        "week": "2026-09-18",
+        "issued": "2026-09-18",
+        "period": "2026-09-12/2026-09-18",
+        "covers": [
+          "2026-09-18"
+        ],
+        "pdf": "reports/weekly/20260918 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Americas, Canada received a formal proposal from the European Union to become its first “associate member,” while in the U.S., the Federal Reserve hiked interest rates for the first time in three years. In the Middle East, Saudi Arabia conducted more than 450 strikes against Yemen’s al-Houthi rebel group in retaliation for last week’s strikes, while the Houthis captured two islands in the Red Sea, causing a surge of civilian displacement. In the Russia/Ukraine conflict, the U.S. Congress passed legislation to enact new sanctions against Russia, while Poland halted air traffic following alerts of Russian drones near Polish airspace. In the Indo-Pacific, U.S. President Donald Trump downplayed reports of Chinese intelligence aid to Iran, while North Korea reiterated its ambitions to expand its nuclear arsenal."
+      },
+      {
+        "week": "2026-09-11",
+        "issued": "2026-09-11",
+        "period": "2026-09-05/2026-09-11",
+        "covers": [
+          "2026-09-11"
+        ],
+        "pdf": "reports/weekly/20260911 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East, the Yemeni Houthi rebel group bombed four cities in Saudi Arabia amid the resumption of U.S.-Iran clashes, while the United Kingdom and 11 other countries imposed sanctions on imports of goods from Israeli settlements in the occupied West Bank. In the Russia-Ukraine war, U.S. Special Envoy Steve Witkoff and presidential adviser Jared Kushner traveled to Ukraine and Russia to discuss peace efforts, while Ukrainian President Volodymyr Zelenskyy traveled to Canada to discuss increased defense cooperation. In the Indo-Pacific, Chinese traders are buying more U.S. soybeans in line with pledged commitments, while North Korea commissioned its second nuclear weapons-capable naval destroyer. In the Americas, the U.S. widened the scope of its tariffs and export restrictions on Canada while Canadian tariffs on U.S. imports went into effect, and in Germany, the far-right Alternative for Germany party won its first-ever state election."
+      },
+      {
+        "week": "2026-09-04",
+        "issued": "2026-09-04",
+        "period": "2026-08-29/2026-09-04",
+        "covers": [
+          "2026-09-04"
+        ],
+        "pdf": "reports/weekly/20260904 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Germany formally accused Russia of a recent attempted drone attack on the Leipzig/Halle Airport, while Ukraine vowed to increase drone attacks against Russian infrastructure. In the Indo-Pacific, China warned the Pacific Island Forum of “consequences” of allowing Taiwan’s participation, while South Korean intelligence claimed the U.S. and North Korea have been engaging in dialogue. In the Middle East, Iran and the U.S. renewed strikes, while EU countries signed onto a proposal that would see an EU training mission for the Lebanese armed forces. In the Americas, Canadian Prime Minister Mark Carney’s Liberal Party won three special elections, securing the party’s majority in the House of Commons, while the U.S. and Venezuela agreed to jointly develop oil fields."
+      },
+      {
+        "week": "2026-08-28",
+        "issued": "2026-08-28",
+        "period": "2026-08-22/2026-08-28",
+        "covers": [
+          "2026-08-28"
+        ],
+        "pdf": "reports/weekly/20260828 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. and Canada announced 50% tariffs on each other’s imports following a breakdown in trade talks, while the U.S. Supreme Court dismissed a lawsuit challenging the creation of a federal list of voters, granting the federal government the ability to invalidate votes it deems ineligible. In the Russia/Ukraine conflict, CIA Director John Ratcliffe made an unannounced visit to Moscow to warn Russia against escalation against NATO, while in Kyiv, British Prime Minister Andy Burnham pledged continued support for Ukraine. In the Indo-Pacific, the U.S. is preparing to impose additional tariffs on China linked to industrial overcapacity, while the U.S. Department of Justice disrupted Chinese network hacking operations against U.S. governmental agencies. In the Middle East, the U.S. Treasury imposed a series of sanctions against multiple entities for their trade involvement with Iran, while Iran and Oman agreed on a joint facilitation framework for safe passage in the Strait of Hormuz."
+      },
+      {
+        "week": "2026-08-21",
+        "issued": "2026-08-21",
+        "period": "2026-08-15/2026-08-21",
+        "covers": [
+          "2026-08-21"
+        ],
+        "pdf": "reports/weekly/20260821 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East, U.S. President Donald Trump threatened to strike Oman over its emerging deal with Iran and threatened to sanction Iranian trading partners. In the Indo-Pacific, the U.S. and South Korea reduced the length of their annual joint military drills following a Trump directive, while China was found to be restricting exports of aerospace components to Taiwan. In the Russia/Ukraine conflict, Russia threatened to retaliate against the United Kingdom after Ukrainian forces used British-supplied drones for long-range attacks against Russia to attack, as reports indicate Moscow has supplied drone parts to Iran. In the Americas, the U.S. postponed the imposition of 50% tariffs on Canada amid trade negotiations, while U.S. oil companies are expected to sign contracts with Venezuela."
+      },
+      {
+        "week": "2026-08-14",
+        "issued": "2026-08-14",
+        "period": "2026-08-08/2026-08-14",
+        "covers": [
+          "2026-08-14"
+        ],
+        "pdf": "reports/weekly/20260814 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East, Houthi attacks in the Bab el-Mandeb killed at least six people and disrupted international shipping, while Iranian officials said negotiations with the U.S. are at a standstill. In the IndoPacific, China conducted a joint naval patrol with an Indonesian warship off Taiwan’s east coast, while Russian President Vladimir Putin visited a disputed island off the coast of Japan. In the Russia-Ukraine conflict, Ukrainian President Volodymyr Zelenskyy warned that North Korea would be sending additional troops and weapons to the conflict, and Putin threatened to respond in kind to recent European seizures of Russian shadow fleet vessels. In the Americas, Canada’s House of Commons may consider a petition to expel U.S. Ambassador Pete Hoekstra."
+      },
+      {
+        "week": "2026-08-07",
+        "issued": "2026-08-07",
+        "period": "2026-08-01/2026-08-07",
+        "covers": [
+          "2026-08-07"
+        ],
+        "pdf": "reports/weekly/20260807 Weekly Forecast Monitor.pdf",
+        "summary": "This week, U.S. President Donald Trump called off a planned strike against Iran and hailed progress in negotiations between Israel and Hamas while Israeli forces clashed with Hezbollah in Lebanon. In the IndoPacific, China and the U.S. imposed reciprocal targeted tariffs and sanctions, while Chinese traders resumed purchases of U.S. soybeans. In the Russia/Ukraine war, Russian strikes on Kyiv killed at least 17 people after Ukraine’s forces faced a shortage of interceptor missiles, and a suspected Russian drone carrying explosive material was defused near a military transport airport in Leipzig, Germany. In the United States, progressive candidate Abdul El-Sayed won the Democratic primary for the U.S. Senate in Michigan."
+      },
+      {
+        "week": "2026-07-31",
+        "issued": "2026-07-31",
+        "period": "2026-07-25/2026-07-31",
+        "covers": [
+          "2026-07-31"
+        ],
+        "pdf": "reports/weekly/20260731 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Saudi Arabia joined the U.S. in conducting airstrikes against Iran-backed militias in Iraq, drawing retaliatory strikes against Saudi energy infrastructure as regional hostilities expanded, while a Hezbollah drone strike threatened the Lebanese-Israeli ceasefire. In the Indo-Pacific, the U.S. shared a photo of a joint coast guard patrol with Taiwan for the first time, while China warned of retaliatory measures against any future U.S. sanctions on its AI industry. In the Russia-Ukraine conflict, the U.S. Senate approved new sanctions legislation targeting Russia as Ukrainian President Volodymyr Zelenskyy met with U.S. President Donald Trump in Washington, while Ukrainian forces struck an Iranian vessel in the Caspian Sea."
+      },
+      {
+        "week": "2026-07-24",
+        "issued": "2026-07-24",
+        "period": "2026-07-18/2026-07-24",
+        "covers": [
+          "2026-07-24"
+        ],
+        "pdf": "reports/weekly/20260724 Weekly Forecast Monitor.pdf",
+        "summary": "This week, a new front opened in the conflict between the U.S. and Iran as the Yemeni al-Houthi rebel group fired on Saudi oil tankers attempting to cross the Bab al-Mandeb. Meanwhile, Israel began returning control of occupied Lebanese territory to the Lebanese army. In the Indo-Pacific, China conducted two days of livefire drills in the Taiwan Strait and clashed with Philippine vessels in the South China Sea during the ASEAN summit in Manila. In the Russia/Ukraine conflict, Lithuania’s defense minister warned of an increased risk of Russian sabotage operations in the Baltics, while Ukrainian President Volodymyr Zelenskyy replaced the head of the Ukrainian armed forces after last week’s firing of its defense minister led to nationwide protests. In the U.S., the secretary of the Department of Homeland Security threatened to prosecute state officials who do not use a DHS database for voter validation, while the U.S. sent the first shipment of $100 million in humanitarian aid to Cuba."
+      },
+      {
+        "week": "2026-07-17",
+        "issued": "2026-07-17",
+        "period": "2026-07-11/2026-07-17",
+        "covers": [
+          "2026-07-17"
+        ],
+        "pdf": "reports/weekly/20260717 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. renewed strikes against Iran and a naval blockade of Iranian ports, while Israel and Lebanon held negotiations in Rome. In the Indo-Pacific, the U.S. confirmed it had started to sell minimal amounts of Nvidia H200 microchips to China, and Taiwan announced an additional $100 billion investment in the United States’ advanced chip industry. In the Russia/Ukraine conflict, the U.S. unveiled legislation that would enact sanctions against the Russian economy following support from U.S. President Donald Trump, while protests took place across Ukraine following President Volodymyr Zelenskyy’s decision to reshuffle his Cabinet. In global trade, the U.S. Department of Commerce announced a 25% tariff on a range of Brazilian imports, with tariffs on other trading partners expected to be announced in upcoming weeks."
+      },
+      {
+        "week": "2026-07-10",
+        "issued": "2026-07-10",
+        "period": "2026-07-04/2026-07-10",
+        "covers": [
+          "2026-07-10"
+        ],
+        "pdf": "reports/weekly/20260710 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Iran and the U.S. traded strikes as President Donald Trump declared the ceasefire agreement between them “over.” In the Indo-Pacific, China tested a nuclear-capable missile in the South Pacific Ocean with little warning while also signaling to its tech companies they could soon purchase H200 chips from Nvidia. In transatlantic ties, Türkiye hosted the annual NATO summit in Ankara, where Trump announced he would grant Ukraine a license to produce its own Patriot missiles. In the U.S., Graham Platner announced his withdrawal from the U.S. Senate race in Maine following sexual assault allegations."
+      },
+      {
+        "week": "2026-06-26",
+        "issued": "2026-06-26",
+        "period": "2026-06-19/2026-06-26",
+        "covers": [
+          "2026-06-19",
+          "2026-06-26"
+        ],
+        "pdf": "reports/weekly/20260626 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Ukrainian President Volodymyr Zelenskyy demanded Belarus remove military equipment from their shared border, while Ukrainian forces continued attacking energy and transport infrastructure near Moscow and in Crimea. In the Indo-Pacific, China sanctioned two critical minerals companies in the U.S., while U.S. AI company Anthropic accused Chinese e-commerce giant Alibaba of copying its software. In the Middle East, Israel continued airstrikes against Lebanon despite ongoing negotiations between the U.S. and Iran, with Israeli officials reiterating that they would not withdraw from the country."
+      },
+      {
+        "week": "2026-06-19",
+        "issued": "2026-06-18",
+        "period": "2026-06-13/2026-06-18",
+        "covers": [
+          "2026-06-19"
+        ],
+        "pdf": "reports/weekly/20260618 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the United States and Iran signed a memorandum of understanding paving the way for a ceasefire and two months of negotiations aimed at settling their conflict. Meanwhile, Israel stated it would continue to occupy territory in Lebanon, Syria, and Gaza. In the Indo-Pacific, Taiwan’s opposition leader met with members of the U.S. Congress in Washington, while the U.K. and Japan agreed to boost defense and economic cooperation. In Ukraine transatlantic relations, U.S. Secretary of Defense Pete Hegseth announced a six-month review of the U.S. military presence in Europe, while Ukrainian drones continued to strike oil refineries in Russia, including one close to Moscow. In the U.S., lawmakers continued to debate the renewal of the Foreign Surveillance Authorization Act (FISA), which the White House has now linked to its ambitions for voter identification reform."
+      },
+      {
+        "week": "2026-06-12",
+        "issued": "2026-06-12",
+        "period": "2026-06-06/2026-06-12",
+        "covers": [
+          "2026-06-12"
+        ],
+        "pdf": "reports/weekly/20260612 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Iran closed the Strait of Hormuz after it and the U.S. traded strikes. Elsewhere in the Middle East, Israel continued its bombing campaign against Lebanon. In the Indo-Pacific, the U.S. sanctioned Chinese entities for their role in supporting Iran, while Chinese President Xi Jinping met with North Korean leader Kim Jong Un in Pyongyang for the first time in seven years. In the Russia-Ukraine conflict, Ukraine continued its long-range strike campaign against Russian oil infrastructure, while Ukrainian President Volodymyr Zelenskyy met with Nordic and Baltic leaders in Estonia following accidental Ukrainian drone incursions into the region. In the Americas, Congress passed a $70 billion measure to fund the Department of Homeland Security after months of stalling, while Cuba’s private sector is set to receive 250,000 barrels of oil from the U.S., pending approval from the Trump administration."
+      },
+      {
+        "week": "2026-06-05",
+        "issued": "2026-06-05",
+        "period": "2026-05-30/2026-06-05",
+        "covers": [
+          "2026-06-05"
+        ],
+        "pdf": "reports/weekly/20260605 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. and Iran exchanged strikes amid continued diplomacy, while Israel continued its ground operations in Lebanon despite a conditional ceasefire agreement between them. In the Indo-Pacific, the U.S. set out new guidance designed to close loopholes that allowed China to receive advanced AI chips, while U.S. Secretary of Defense Pete Hegseth pushed for increased allied defense spending at the annual Shangri-La Dialogue. In transatlantic relations and the Russia/Ukraine war, Ukrainian long-range drones struck an oil terminal near St. Petersburg during its hosting of an annual international economic forum as Ukrainian President Volodymyr Zelenskyy called for direct negotiations with Russian President Vladimir Putin, and the EU voted to start accession talks for Ukraine and Moldova. In the United States, President Donald Trump canceled the establishment of a $1.8 billion fund to compensate, among others, Jan. 6 rioters, while the Office of the U.S. Trade Representative called for the imposition of at least 10% tariffs on more than 60 trading partners."
+      },
+      {
+        "week": "2026-05-29",
+        "issued": "2026-05-29",
+        "period": "2026-05-23/2026-05-29",
+        "covers": [
+          "2026-05-29"
+        ],
+        "pdf": "reports/weekly/20260529 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the United States and Iran traded airstrikes as peace negotiations continued, while Israel intensified strikes against Hezbollah targets in Lebanon despite the recent ceasefire extension. In the IndoPacific, Nvidia pledged an annual $150 billion investment in Taiwan while U.S. Secretary of State Marco Rubio visited India in an attempt to shore up ties within the Quad framework. In transatlantic relations, Russian Foreign Minister Sergei Lavrov advised the U.S. to pull its citizens and diplomatic staff out of Kyiv amid the threat of intensified Russian strikes, while European NATO countries bolstered defenses in the Baltics. In the Americas, China delivered 15,000 tons of rice to Cuba as part of a humanitarian relief package, and the administration of U.S. President Donald Trump is reportedly planning military action in the event of a possible regime collapse by the end of the summer."
+      },
+      {
+        "week": "2026-05-22",
+        "issued": "2026-05-22",
+        "period": "2026-05-16/2026-05-22",
+        "covers": [
+          "2026-05-22"
+        ],
+        "pdf": "reports/weekly/20260522 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Iran stated it was reviewing the latest peace proposal from the United States after the U.S. delayed planned strikes, while Pakistan deployed 8,000 troops to Saudi Arabia in the event of renewed hostilities. Russian President Vladimir Putin met with Chinese President Xi Jinping in Beijing, while U.S. President Donald Trump stated willingness to discuss renewed arms sales to Taiwan, prompting China to delay a meeting with U.S. defense officials. In transatlantic relations, the Trump administration stated it would reduce the number of forces it would commit to a conflict in Europe, while Russian drones repeatedly crossed into Latvian airspace. The U.S. charged former Cuban President Raul Castro with conspiracy to kill U.S. citizens in 1996, as Washington continues to exert pressure on the island to reform its governance structure."
+      },
+      {
+        "week": "2026-05-15",
+        "issued": "2026-05-15",
+        "period": "2026-05-09/2026-05-15",
+        "covers": [
+          "2026-05-15"
+        ],
+        "pdf": "reports/weekly/20260515 Weekly Forecast Monitor.pdf",
+        "summary": "This week, U.S. President Donald Trump traveled to Beijing to meet with Chinese President Xi Jinping in a long-anticipated summit in which the leaders discussed trade relations, the Iran war, and Taiwan. In the Middle East, Trump rejected a peace proposal by Iran, while representatives from Lebanon and Israel met in Washington, D.C., for a new round of discussions on Hezbollah’s disarmament. In the Russia/Ukraine war, both Trump and Russian President Vladimir Putin made separate statements indicating they believe the war was soon coming to an end despite Russia launching a new wave drone strikes across Ukraine. In the Americas, Cuba announced it had run out of diesel and fuel oil stockpiles, while the U.S. Senate appointed Kevin Warsh as the new Federal Reserve Chair."
+      },
+      {
+        "week": "2026-05-08",
+        "issued": "2026-05-08",
+        "period": "2026-05-02/2026-05-08",
+        "covers": [
+          "2026-05-08"
+        ],
+        "pdf": "reports/weekly/20260508 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Iran considered a one-page peace proposal sent by the United States that would end hostilities, while Israel issued new evacuation orders for southern Lebanon and bombed Beirut despite an ongoing ceasefire. In the Indo-Pacific, China gave conflicting advice to its banks on how to respond to U.S. sanctions, citing a violation of international law, while the EU took steps to reduce its technological dependency on Chinese hardware imports. In the Russia/Ukraine conflict, Russia conducted airstrikes despite a Ukrainian ceasefire proposal, while mobile internet access in Moscow and St. Petersburg was shut off due to security concerns surrounding upcoming Victory Day parades and U.S. President Donald Trump announced plans to withdraw 5,000 U.S. troops from Germany."
+      },
+      {
+        "week": "2026-05-01",
+        "issued": "2026-05-01",
+        "period": "2026-04-25/2026-05-01",
+        "covers": [
+          "2026-05-01"
+        ],
+        "pdf": "reports/weekly/20260501 Weekly Forecast Monitor.pdf",
+        "summary": "This week, U.S. President Donald Trump rejected an Iranian peace proposal and ordered an extension of the blockade on Iranian ports, while Israel resumed military operations in Lebanon. In the Indo-Pacific, the U.S. sanctioned a Chinese importer of Iranian oil, threatening more sanctions against China’s banking sector, while Beijing blocked Meta’s acquisition of a Chinese AI company. In the Russia/Ukraine conflict, Russian President Vladimir Putin proposed a Victory Day ceasefire on May 9, while in transatlantic relations, Trump stated he was considering withdrawing U.S. troops from Germany amid ongoing diplomatic disagreements."
+      },
+      {
+        "week": "2026-04-24",
+        "issued": "2026-04-24",
+        "period": "2026-04-18/2026-04-24",
+        "covers": [
+          "2026-04-24"
+        ],
+        "pdf": "reports/weekly/20260424 Weekly Forecast Monitor.pdf",
+        "summary": "This week, U.S. President Donald Trump extended the ongoing ceasefire with Iran, while Iran rejected negotiations with U.S. Vice President JD Vance as the U.S. continued its blockade of Iranian ports in the Strait of Hormuz. In the Indo-Pacific, Japan removed export bans on lethal weapons, marking a shift in its pacifist policy, while Taiwanese President Lai Ching-te canceled a trip to Eswatini, accusing China of pressuring nearby countries to restrict their airspace. In the Russia/Ukraine conflict, the European Union approved a $106 billion loan to Ukraine, while Ukrainian President Volodymyr Zelenskyy renewed calls for a summit with Russian President Vladimir Putin."
+      },
+      {
+        "week": "2026-04-17",
+        "issued": "2026-04-17",
+        "period": "2026-04-11/2026-04-17",
+        "covers": [
+          "2026-04-17"
+        ],
+        "pdf": "reports/weekly/20260417 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the United States imposed a blockade of Iranian ports in the Strait of Hormuz during the ongoing two-week ceasefire observed by the U.S., Israel, and Iran, with talks to extend it and resume diplomatic negotiations in Pakistan currently underway. In the Indo-Pacific, the U.S. and China held separate military drills in the South China Sea, while China eased some trade restrictions against Taiwan following last week’s negotiations with opposition party leadership. In the Russia/Ukraine conflict, Ukrainian President Volodymyr Zelenskyy signed multiple defense agreements with European countries, and the EU sought to move forward with dispensing a multibillion-dollar loan that had until now been held up by Hungarian Prime Minister Viktor Orbán, who lost in last week’s parliamentary elections. The U.S. has ramped up its planning for possible military action against Cuba amid continued talks over the country’s leadership."
+      },
+      {
+        "week": "2026-04-10",
+        "issued": "2026-04-10",
+        "period": "2026-04-04/2026-04-10",
+        "covers": [
+          "2026-04-10"
+        ],
+        "pdf": "reports/weekly/20260410 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. and Iran agreed to a two-week ceasefire following President Donald Trump’s threats of targeting Iran's power plants and other infrastructure, while Israel escalated its bombing campaign against Lebanon. In the Indo-Pacific, South Korea met with representatives from Gulf countries to discuss securing energy supplies, and Taiwan’s opposition leader visited China, stalling Taipei’s efforts to pass a special defense budget. In the Russia/Ukraine conflict, both sides agreed to an Orthodox Easter ceasefire, while Trump met with NATO’s secretary general amid a strain between Washington and the transatlantic alliance. In the U.S., immigration enforcement operations continued despite a recent funding bill restricting funds from reaching border and immigration operations."
+      },
+      {
+        "week": "2026-03-27",
+        "issued": "2026-03-27",
+        "period": "2026-03-21/2026-03-27",
+        "covers": [
+          "2026-03-27"
+        ],
+        "pdf": "reports/weekly/20260327 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the United States and Iran traded proposals for a diplomatic settlement to their war, with Pakistan working as an intermediary, while the U.S. sent an additional 2,000 troops to the region for a possible ground operation into Iran. In the Russia/Ukraine conflict, Ukrainian President Volodymyr Zelenskyy stated that there was “irrefutable evidence” of Russian intelligence aid to Iran, while the U.K. authorized its armed forces to board and seize Russian shadow fleet vessels. In the Indo-Pacific, a member of Japan’s Self-Defense Forces broke into the Chinese Embassy in Tokyo as Japan plans to downgrade relations with China, while the White House confirmed new dates for a summit with Chinese President Xi Jinping. The U.S. formally stated it would deny access to a Russian tanker aiming to deliver oil to Cuba, while continuing to allow U.S. suppliers to sell oil to Cuba’s private sector."
+      },
+      {
+        "week": "2026-03-20",
+        "issued": "2026-03-20",
+        "period": "2026-03-14/2026-03-20",
+        "covers": [
+          "2026-03-20"
+        ],
+        "pdf": "reports/weekly/20260320 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the conflict in Iran intensified as the U.S. bombed military facilities on Iran’s Kharg Island and Israel bombed key Iranian energy facilities, with Iran responding with attacks on energy infrastructure in the Gulf. Israel also committed troops for a possible ground invasion of Lebanon. In the Indo-Pacific, U.S. President Donald Trump formally postponed a summit with Chinese President Xi Jinping by a month in light of the Iran conflict, while Japanese Prime Minister Sanae Takaichi visited Washington. Ukraine signed an agreement with the U.K. focusing on defense industry cooperation, while Türkiye stated it was willing to host a new round of negotiations between Ukraine, Russia, and the U.S. The U.S. continued its pressure campaign on Cuba, with Trump suggesting he wanted to “take” the island, while Russia pledged to deliver oil amid island-wide blackouts caused by the U.S. blockade."
+      },
+      {
+        "week": "2026-03-13",
+        "issued": "2026-03-13",
+        "period": "2026-03-07/2026-03-13",
+        "covers": [
+          "2026-03-13"
+        ],
+        "pdf": "reports/weekly/20260313 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. and Israel continued their military campaigns against Iran and Lebanon, while Tehran vowed to block oil exports from the region, leading to worldwide repercussions in the energy sector. Despite the strikes, China stated it would likely go ahead with an upcoming summit with President Donald Trump at the end of March, while the South Korean parliament approved the $350 billion investment in the United States. Representatives from the Trump administration met with their Russian counterparts to discuss the potential easing of sanctions against Russia, while talks on ending the Russia-Ukraine war remained on hold. In the Americas, the Trump administration maintained pressure on Cuba and opened new trade investigations that could see new tariffs being imposed globally by July."
+      },
+      {
+        "week": "2026-03-06",
+        "issued": "2026-03-06",
+        "period": "2026-02-28/2026-03-06",
+        "covers": [
+          "2026-03-06"
+        ],
+        "pdf": "reports/weekly/20260306 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the United States and Israel launched air- and naval-based attacks against Iran, killing Supreme Leader Ayatollah Ali Khamenei. Iran retaliated with strikes against neighboring Gulf states and by closing the Strait of Hormuz. Meanwhile, talks between Russia and Ukraine have been postponed as the war detracted from diplomatic efforts in Abu Dhabi. In the Indo-Pacific, China held its annual National People’s Congress, approving the country’s new Five-Year Plan, while Canadian Prime Minister Mark Carney signed deals with India and Australia. In the Americas, the U.S. eased some pressure on Cuba, allowing Venezuelan oil to be sold to Cuba’s private sector, while U.S. officials have threatened Venezuelan interim leader Delcy Rodriguez with indictment."
+      },
+      {
+        "week": "2026-02-27",
+        "issued": "2026-02-27",
+        "period": "2026-02-21/2026-02-27",
+        "covers": [
+          "2026-02-27"
+        ],
+        "pdf": "reports/weekly/20260227 Weekly Forecast Monitor.pdf",
+        "summary": "This week, tensions between Iran and the U.S. continued to rise despite ongoing negotiations, with Iran threatening repercussions if the U.S. were to attack and Israel threatening Lebanon with strikes against civilian infrastructure if Hezbollah acted in defense of Iran. In the Indo-Pacific, China restricted rare earth exports to Japan, and U.S. aerospace manufacturers warned of dwindling rare earth supplies, despite last year’s trade truce. The U.S. imposed a global 10% tariff following last week’s decision by the Supreme Court that invalidated IEEPA tariffs, and the Cuban Coast Guard killed four passengers of a U.S.-flagged speedboat that entered Cuban waters. In the Russia/Ukraine conflict, Ukrainian President Volodymyr Zelenskyy expressed optimism in upcoming trilateral negotiations with Russia and the U.S., while the U.S. held talks with Ukraine on post-conflict reconstruction."
+      },
+      {
+        "week": "2026-02-20",
+        "issued": "2026-02-20",
+        "period": "2026-02-14/2026-02-20",
+        "covers": [
+          "2026-02-20"
+        ],
+        "pdf": "reports/weekly/20260220 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. continued its buildup of naval and air forces near Iran for a potential military operation, while Iranian officials reported progress in diplomatic talks. In the United States, the Supreme Court invalidated tariffs imposed by President Donald Trump under the International Emergency Economic Powers Act, dealing a major blow to the administration’s trade policy. In the Russia/Ukraine conflict, the latest round of peace negotiations ended with inconclusive results, while world leaders gathered in Germany for the Munich Security Conference. In the Indo-Pacific, the U.S. unveiled plans to deploy more missile systems to the Philippines, while China prepared to receive German Chancellor Friederich Merz. As the U.S. pressure campaign against Cuba continued, U.S. Secretary of State Marco Rubio met with Cuban government representatives. Meanwhile, U.S. forces intercepted another Venezuelan-linked tanker in the Indian Ocean."
+      },
+      {
+        "week": "2026-02-13",
+        "issued": "2026-02-13",
+        "period": "2026-02-07/2026-02-13",
+        "covers": [
+          "2026-02-13"
+        ],
+        "pdf": "reports/weekly/20260213 Weekly Forecast Monitor.pdf",
+        "summary": "This week, U.S. President Donald Trump met with Israeli Prime Minister Benjamin Netanyahu in Washington, after which Trump insisted that negotiations with Iran would continue, while Israel is reportedly preparing for a ground offensive in Gaza against Hamas. In the Indo-Pacific, Japanese Prime Minister Sanae Takaichi is considering constitutional reform following her party’s victory in parliament, while the U.S. is preparing a new arms sale to Taiwan. In the Americas, Cuba has warned airline companies that they would no longer be able to refuel on the island amid the country’s energy crisis following an oil embargo by the United States. Ukrainian President Volodymyr Zelenskyy accepted a U.S. invitation to participate in peace talks in Miami next week, while the European Union is preparing a list of concessions it will demand from Russia."
+      },
+      {
+        "week": "2026-02-06",
+        "issued": "2026-02-06",
+        "period": "2026-01-31/2026-02-06",
+        "covers": [
+          "2026-02-06"
+        ],
+        "pdf": "reports/weekly/20260206 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. and Iran held talks in Oman over Iran’s nuclear program amid rising tensions following U.S. forces shooting down an Iranian reconnaissance drone in the Arabian Sea. In the U.S., the federal government reopened after a partial shutdown following commitments by the Trump administration to reduce the number of federal law enforcement officers in Minnesota. In the Indo-Pacific, the U.S. hailed a trade agreement with India following New Delhi’s reported commitment to halt Russian oil purchases, while Secretary of State Marco Rubio hosted foreign leaders for a new trading block for critical minerals. Russia, Ukraine, and the U.S. held trilateral negotiations in Abu Dhabi while Russia resumed strikes against Ukraine’s energy infrastructure following a one-week stop in those bombings."
+      },
+      {
+        "week": "2026-01-30",
+        "issued": "2026-01-30",
+        "period": "2026-01-24/2026-01-30",
+        "covers": [
+          "2026-01-30"
+        ],
+        "pdf": "reports/weekly/20260130 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East, U.S. President Donald Trump continued to weigh options for possible intervention in Iran and ordered military assets to be deployed in the region. In the U.S., Senate Minority Leader Chuck Schumer continued to negotiate a deal that would avert a U.S. government shutdown in exchange for restrictions on immigration enforcement, while U.S. Secretary of State Marco Rubio testified in Congress on the future of governance for Venezuela. In the Indo-Pacific, the Chinese government removed the vice chairman of the Central Military Commission and authorized key tech companies to order Nvidia chips. Meanwhile, Russian and Ukrainian officials held talks in Abu Dhabi about ending their conflict, while Russian President Vladimir Putin stated a willingness to meet with Ukrainian President Volodymyr Zelenskyy in Moscow."
+      },
+      {
+        "week": "2026-01-23",
+        "issued": "2026-01-23",
+        "period": "2026-01-17/2026-01-23",
+        "covers": [
+          "2026-01-23"
+        ],
+        "pdf": "reports/weekly/20260123 Weekly Forecast Monitor.pdf",
+        "summary": "This week, world leaders gathered at the World Economic Forum in Davos, an event dominated by U.S. President Donald Trump’s threats to annex Greenland, which he later walked back following discussions with NATO. In the Middle East, Trump inaugurated his “Board of Peace” and ordered the Department of Defense to draw up plans for a possible intervention in Iran. In the Russia/Ukraine conflict, top U.S. officials held separate meetings with Ukrainian President Volodymyr Zelenskyy and Russian President Vladimir Putin as Russia continued its strikes on Ukraine’s energy infrastructure. In the Indo-Pacific, the U.S. Congress approved a revised defense budget that earmarks $1 billion for Taiwan’s defense, while the United Kingdom approved the controversial construction of China’s new embassy to the U.K."
+      },
+      {
+        "week": "2026-01-16",
+        "issued": "2026-01-16",
+        "period": "2026-01-10/2026-01-16",
+        "covers": [
+          "2026-01-16"
+        ],
+        "pdf": "reports/weekly/20260116 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the White House ramped up pressure on Iran as the regime’s protest crackdown led to thousands of protestors dead according to varying accounts. Denmark and Greenland sent their top diplomats to negotiate with the U.S. over Greenland’s status, while European countries have sent small troop contingents to the island ahead of planned joint military exercises to assess how to ensure the country’s security. In the Indo-Pacific, U.S. President Donald Trump formally approved the sale of Nvidia chips to China despite remaining reservations on both sides, while Japan is preparing for possible snap elections. In Ukraine, Russia has continued to strike Ukraine’s energy infrastructure, while its efforts to obtain security guarantees from the U.S. have stalled."
+      },
+      {
+        "week": "2026-01-09",
+        "issued": "2026-01-09",
+        "period": "2026-01-03/2026-01-09",
+        "covers": [
+          "2026-01-09"
+        ],
+        "pdf": "reports/weekly/20260109 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the United States conducted a major military operation against Venezuela resulting in the capture of President Nicolas Maduro and his wife, with implications throughout the Americas and globally. In the Middle East, U.S. President Donald Trump threatened to intervene militarily in Iran as the country faces large-scale anti-government protests, while Saudi Arabia conducted strikes against UAE-backed forces in Yemen. In the Indo-Pacific, China banned all dual-use exports to Japanese military companies, while Chinese President Xi Jinping met with South Korean President Lee Jae Myung, signaling increased cooperation. In the Russia/Ukraine conflict, the U.S. backed a security guarantees proposal for a Ukraine ceasefire, and Trump approved a bipartisan congressional sanctions package against Russia’s energy sector."
+      },
+      {
+        "week": "2025-12-12",
+        "issued": "2025-12-12",
+        "period": "2025-12-06/2025-12-12",
+        "covers": [
+          "2025-12-12"
+        ],
+        "pdf": "reports/weekly/20251212 Weekly Forecast Monitor.pdf",
+        "summary": "This week, U.S.-Venezuela tensions escalated as U.S. forces boarded and seized a sanctioned oil tanker off Venezuela’s coast. In the Russia-Ukraine conflict, Ukraine launched drone attacks against Moscow and Russian shadow fleet tankers in the Black Sea, while European leaders held a phone call with U.S. President Donald Trump to advance peace efforts. In the Indo-Pacific, fighting resumed between Thailand and Cambodia, and the U.S. conducted a military drill with Japan in response to Chinese military deployments near Japanese airspace. In the Middle East, Israel-Hamas ceasefire efforts stalled over the disarmament of Hamas, and Trump delayed the announcement of members of the Gaza Board of Peace until next year."
+      },
+      {
+        "week": "2025-12-05",
+        "issued": "2025-12-05",
+        "period": "2025-11-21/2025-12-05",
+        "covers": [
+          "2025-11-21",
+          "2025-11-28",
+          "2025-12-05"
+        ],
+        "pdf": "reports/weekly/20251205 Weekly Forecast Monitor.pdf",
+        "summary": "These past two weeks, the U.S. ramped up diplomatic efforts with Russia and Ukraine to bring an end to the conflict, while Russian shadow fleet vessels were allegedly struck by Ukrainian drones. In the Middle East, Hamas transferred the remains of a hostage to Israel, while Lebanon confirmed it would conduct deconfliction talks with Israel following pressure from the United States. In the Indo-Pacific, U.S. President Donald Trump halted planned sanctions against China’s Ministry of State Security, and China ramped up its military presence near Japan amid increased tensions over Taiwan."
+      },
+      {
+        "week": "2025-11-21",
+        "issued": "2025-11-21",
+        "period": "2025-11-15/2025-11-21",
+        "covers": [
+          "2025-11-21"
+        ],
+        "pdf": "reports/weekly/20251121 Weekly Forecast Monitor.pdf",
+        "summary": "This week, U.S. President Donald Trump met with Saudi Crown Prince Mohammed bin Salman, approving the sale of F-35 fighter jets and designating Saudi Arabia as a major non-NATO ally. The U.N. Security Council passed a resolution to implement Trump’s 20-point peace plan in Gaza, while clashes between Israel and Hamas continued. In the Indo-Pacific, the U.S. removed reciprocal tariffs from several imports from the Philippines and confirmed the sale of a missile system to Taiwan. In the Russia/Ukraine conflict, Poland blamed Russian operatives for sabotaging its railways, while U.S. officials met with their Ukrainian counterparts in Kyiv to discuss a new peace plan."
+      },
+      {
+        "week": "2025-11-14",
+        "issued": "2025-11-14",
+        "period": "2025-11-08/2025-11-14",
+        "covers": [
+          "2025-11-14"
+        ],
+        "pdf": "reports/weekly/20251114 Weekly Forecast Monitor.pdf",
+        "summary": "This week in the Middle East, clashes between Hamas and the Israel Defense Forces hindered implementation of the U.S.-brokered Gaza ceasefire, while U.S. President Donald Trump and Syrian President Ahmed al-Sharaa met in Washington. In the Russia/Ukraine war, Russian forces continued their drive to capture the city of Pokrovsk in Donetsk and seized three villages in Ukraine’s Zaporizhzhia oblast, while Canada imposed new sanctions targeting Russia’s drone and energy industries. In the Indo-Pacific, the U.S. and China continued their mutual easing of trade restrictions, while Japanese Prime Minister Sanae Takaichi’s remarks hinting at Japan’s potential military involvement in the event of a Chinese attack on Taiwan drew a strong rebuke from Beijing. The U.S. government shutdown ended after 43 days."
+      },
+      {
+        "week": "2025-11-07",
+        "issued": "2025-11-07",
+        "period": "2025-11-01/2025-11-07",
+        "covers": [
+          "2025-11-07"
+        ],
+        "pdf": "reports/weekly/20251107 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East the U.S. presented the U.N. Security Council with a draft resolution advancing the implementation of the “Board of Peace” as part of the Israel/Gaza ceasefire agreement, while Iran stated it would not engage in negotiations with the U.S. so long as Washington backs Israel. In the IndoPacific, China has started to remove tariffs and trade barriers following last week’s agreement between U.S. President Donald Trump and Chinese President Xi Jinping, while U.S. Secretary of Defense Pete Hegseth reached military cooperation agreements with China and Vietnam, while also preparing one with South Korea. In the Russia/Ukraine conflict, Ukrainian drone attacks forced Russia to suspend some oil refining and export operations, while intense fighting continued near Pokrovsk amid a Russian push to capture the city."
+      },
+      {
+        "week": "2025-10-31",
+        "issued": "2025-10-31",
+        "period": "2025-10-25/2025-10-31",
+        "covers": [
+          "2025-10-31"
+        ],
+        "pdf": "reports/weekly/20251031 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Indo-Pacific, U.S. President Donald Trump met with Chinese President Xi Jinping in South Korea, where they agreed on new trade concessions following a weeklong series of meetings that saw the U.S. upgrading trade ties with regional allies. In the Middle East, Israel and Hamas traded ceasefire violation accusations following Israel Defense Forces (IDF) strikes on Gaza that resulted in over 100 Palestinian deaths. In the Russia/Ukraine conflict, Russia reported successful test launches of a nuclear-capable underwater drone and cruise missile, while Ukraine continued its campaign of drone strikes against Russian energy infrastructure."
+      },
+      {
+        "week": "2025-10-24",
+        "issued": "2025-10-24",
+        "period": "2025-10-18/2025-10-24",
+        "covers": [
+          "2025-10-24"
+        ],
+        "pdf": "reports/weekly/20251024 Weekly Forecast Monitor.pdf",
+        "summary": "This week, the U.S. imposed sanctions against two Russian oil companies following the cancellation of a meeting between U.S. President Donald Trump and Russian President Vladimir Putin, while the EU passed sanctions against Russian energy infrastructure and vessels. In the Indo-Pacific, the U.S. and Australia signed a new critical minerals deal ahead of an upcoming meeting between Trump and Chinese President Xi Jinping, while the Chinese Communist Party approved a draft of its new five-year plan. In the Middle East, U.S. officials traveled to Israel in an attempt to bolster Gaza ceasefire efforts amid reports of clashes between the Israel Defense Forces (IDF) and Palestinians."
+      },
+      {
+        "week": "2025-10-17",
+        "issued": "2025-10-17",
+        "period": "2025-10-11/2025-10-17",
+        "covers": [
+          "2025-10-17"
+        ],
+        "pdf": "reports/weekly/20251017 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East, Israel and Hamas started implementing the first phase of their ceasefire deal, although violations and delays were reported. In the Indo-Pacific, U.S. President Donald Trump threatened to increase tariffs on Chinese imports ahead of a planned meeting with Chinese President Xi Jinping and said India confirmed it would halt Russian oil purchases. In the Russia/Ukraine war, Ukrainian President Volodymyr Zelenskyy met with Trump to discuss the U.S. possibly providing Tomahawk missiles to Ukraine, while U.S. Treasury Secretary Scott Bessent pressured his Japanese counterparts to halt Russian oil purchases. Trump confirmed CIA covert operations in Venezuela as the Pentagon confirmed a striking a fifth alleged drug smuggling vessel in the Caribbean."
+      },
+      {
+        "week": "2025-10-10",
+        "issued": "2025-10-10",
+        "period": "2025-10-04/2025-10-10",
+        "covers": [
+          "2025-10-10"
+        ],
+        "pdf": "reports/weekly/20251010 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in the Middle East, Israel and Hamas agreed to implement the first phase of a U.S.-led ceasefire deal following its signing in Egypt, while U.S. President Donald Trump has announced he may travel to Israel in the coming days. In the Indo-Pacific, China expanded restrictions on rare earth exports and added sanctions against foreign defense companies, while North Korea celebrated the 80th anniversary of the founding of the ruling Workers’ Party of Korea. In the Russia/Ukraine conflict, both countries continued to attack each other’s energy infrastructure, while Ukrainian President Volodymyr Zelenskyy reported successful ongoing operations in a counteroffensive in the Donetsk region. In the U.S., Trump called for Illinois Governor JB Pritzker to be imprisoned following the deployment of 500 National Guard troops to the state."
+      },
+      {
+        "week": "2025-10-03",
+        "issued": "2025-10-03",
+        "period": "2025-09-27/2025-10-03",
+        "covers": [
+          "2025-10-03"
+        ],
+        "pdf": "reports/weekly/20251003 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Israel accepted a U.S. proposal to end the war in Gaza that has received support from Qatar and Egypt, while U.S. President Donald Trump signed an executive order providing safety guarantees to Qatar. In the Russia/Ukraine conflict, Trump is considering providing Ukraine with Tomahawk cruise missiles and targeting intelligence, and G7 countries pledged to coordinate measures against nations importing Russian oil. In the Indo-Pacific, documents revealed that Russia was aiding China in its planning of airborne operations, while the U.S. indicated it was not making efforts to lower tariffs against China. In the U.S., a government shutdown began following deadlocked talks between Republicans and Democrats."
+      },
+      {
+        "week": "2025-09-19",
+        "issued": "2025-09-19",
+        "period": "2025-09-13/2025-09-19",
+        "covers": [
+          "2025-09-19"
+        ],
+        "pdf": "reports/weekly/20250919 Weekly Forecast Monitor.pdf",
+        "summary": "This week, Israel initiated its full ground invasion of Gaza City, while the United Arab Emirates and other Arab states warned they may reconsider their diplomatic ties with Israel. In the Indo-Pacific, the U.S. and China agreed on a framework deal regarding the sale of Chinese social media app TikTok, extending the sale deadline, while China ordered its companies to stop buying microchips from U.S. chipmaker Nvidia. In the Russia/Ukraine conflict, U.S. President Donald Trump pressured European nations to suspend all energy imports from Russia, while Polish defense officials announced a joint cooperation initiative with Ukraine on countering drone attacks following last week’s incursion by Russian drones into Polish airspace. In the U.S., the Federal Reserve announced it would be cutting interest rates, with more cuts expected before the end of the year."
+      }
+    ]
   },
   "quarterly": [
-    { "title": "2026 Fourth Quarter Forecast Report", "date": "2026-09-30", "url": "https://newlinesinstitute.org/forecast/2026-fourth-quarter-forecast-report/", "summary": "[One-paragraph summary of the quarterly forecast]" },
-    { "title": "[2026 Third Quarter Forecast Report]", "date": "2026-06-30", "url": "#", "summary": "[One-paragraph summary of the quarterly forecast]" },
-    { "title": "[2026 Second Quarter Forecast Report]", "date": "2026-03-31", "url": "#", "summary": "[One-paragraph summary of the quarterly forecast]" }
+    {
+      "title": "2026 Fourth Quarter Forecast Report",
+      "kind": "quarterly",
+      "date": "2026-09-01",
+      "pdf": "reports/forecasts/2026 Q4 Forecast Report.pdf",
+      "url": "https://newlinesinstitute.org/forecast/2026-fourth-quarter-forecast-report/",
+      "summary": "Escalating geopolitical tensions in several global hotspots will mark the fourth quarter of 2026. The Middle East is likely to see further expansion of the U.S.-Iran conflict, both in terms of intensity and scope, including its continued spread to theaters like Yemen and global energy/trade chokepoints like the Red Sea. The Russia/Ukraine conflict is also likely to intensify, particularly as NATO states become further embroiled in the hybrid dimension of the war. The U.S./Canada trade dispute, which will persist throughout the quarter, will heighten disruptions in the Americas, and the administration of U.S. President Donald Trump will seek to expand counternarcotics and other security operations throughout Central and South America. The Indo-Pacific will buck the global escalation trend, primarily via an extension of the U.S.-China trade truce, though restrictions in the tech/semiconductors sectors will rise. Numerous other countries will trend toward destabilization in Q4. This includes several that will hold elections with politically polarizing effects, such as the U.S., Canada, and Brazil, while others, including Cuba and Mexico in Latin America and Germany and France in Europe, grapple with destabilizing impacts from regional hotspots. Other states, including Myanmar and Indonesia, will experience rising internal volatility, while still others are likely to experience intensified civil conflicts. This includes Sudan, Ethiopia, and the Democratic Republic of the Congo, with conflicts there having strong potential for spillover effects into the Horn of Africa."
+    },
+    {
+      "title": "2026 Third Quarter Forecast Report",
+      "kind": "quarterly",
+      "date": "2026-06-01",
+      "pdf": "reports/forecasts/2026 Q3 Forecast Report.pdf",
+      "url": "",
+      "summary": "The third quarter of 2026 will be marked by transition and recalibration to a global environment that experienced significant geopolitical volatility in the first half of the year. The Iran war and its disruption to global energy supplies is likely to enter a limited de-escalatory phase in the third quarter, although its reverberations will continue to affect both regional security and international trade. The Indo-Pacific will trend toward de-escalation as the U.S. and China continue diplomatic engagement, while growing RussiaNATO and intra-NATO tensions could have disruptive implications for the Russia/Ukraine conflict. Globally, trade will see an enhancement through limitations to U.S. tariff policies and some limited resumption of traffic through the Strait of Hormuz, while the technology sector will see disruptions through regulation and great-power competition. The energy sector will see limited enhancement to fossil fuel exports, while the energy transition to renewables will be accelerated, particularly in Europe and Asia. In other parts of the world, tensions will flare in hotspots across Africa, including in Sudan, Ethiopia, the Democratic Republic of the Congo (DRC), and the Sahel region, while the U.S. will see limited political destabilization in the run-up to midterm elections in November."
+    },
+    {
+      "title": "2026 Second Quarter Forecast Report",
+      "kind": "quarterly",
+      "date": "2026-03-01",
+      "pdf": "reports/forecasts/2026 Q2 Forecast Report.pdf",
+      "url": "",
+      "summary": "The second quarter of 2026 will be marked by a rebalancing of the global system across the security, economic, and diplomatic spheres, with the U.S.-Israel conflict with Iran serving as the nexus of these shifts. The war is likely to enter a new phase with important implications not only for the Middle East but also for U.S./ China negotiations and the evolution of the Russia/Ukraine conflict. The U.S. will ramp up its proactive role in the Americas, placing economic and security pressure on some states and territories while striking deals with others."
+    },
+    {
+      "title": "2026 Annual Forecast",
+      "kind": "annual",
+      "date": "2025-12-01",
+      "pdf": "reports/forecasts/2026 Annual Forecast.pdf",
+      "url": "",
+      "summary": "A global adaptation to a new state of the world driven by the White House’s approach to international relations will headline 2026. Efforts to deescalate the war in Ukraine will persist and gain some traction. In the Middle East, the fragile ceasefire in Gaza will hold as tensions among Israel, Syria, and Iran continue to mount. A U.S.China trade truce will keep the IndoPacific relatively stable economically, as the rival powers continue to vie for influence with diplomatic and security repercussions that extend well beyond the region. Global trade flows are expected to stabilize, supported by improving logistics conditions and more resilient supply-chain networks. At the same time, renewable energy will expand through new installations and a rising share in power generation, reinforced by efficiency gains from AI-driven technologies."
+    },
+    {
+      "title": "2025 Fourth Quarter Forecast Report",
+      "kind": "quarterly",
+      "date": "2025-09-01",
+      "pdf": "reports/forecasts/2025 Q4 Forecast Report.pdf",
+      "url": "",
+      "summary": "The fourth quarter of 2025 will be headlined by the potential for military escalation in the Middle East, including increased Israeli operations in Gaza and the expansion of Israel’s targeting of Iran-aligned groups throughout the region. In the Russia/Ukraine conflict, the fourth quarter will be marked by hybrid escalation in the form of additional Western tariffs and sanctions against Russia as the diplomatic track to reach an end to the conflict will continue to prove elusive."
+    },
+    {
+      "title": "2025 Third Quarter Forecast Report",
+      "kind": "quarterly",
+      "date": "2025-06-01",
+      "pdf": "reports/forecasts/2025 Q3 Forecast Report.pdf",
+      "url": "",
+      "summary": ""
+    },
+    {
+      "title": "2025 Second Quarter Forecast Report",
+      "kind": "quarterly",
+      "date": "2025-03-01",
+      "pdf": "reports/forecasts/2025 Q2 Forecast Report.pdf",
+      "url": "",
+      "summary": ""
+    },
+    {
+      "title": "2025 Annual Forecast",
+      "kind": "annual",
+      "date": "2024-12-01",
+      "pdf": "reports/forecasts/2025 Annual Forecast.pdf",
+      "url": "",
+      "summary": ""
+    }
   ],
   "podcast": [
-    { "title": "[Weekly podcast episode title]", "date": "2026-10-30", "duration": "[DURATION]", "url": "#" }
+    {
+      "title": "[Weekly podcast episode title]",
+      "date": "2026-10-30",
+      "duration": "[DURATION]",
+      "url": "#"
+    }
   ]
 }

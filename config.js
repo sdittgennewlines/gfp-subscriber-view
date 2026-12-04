@@ -214,7 +214,6 @@ export const CONFIG = {
     //   code for 6 months of discounted access, which then ends.
     price: "[PRICE]", // per month, shown in the pop-up
     studentSchool: "Sam Houston State University",
-    latestWfmUrl: "#wfm-latest", // [placeholder] the latest full Weekly Forecast Monitor (its 1 free view)
     mapUrl: "index.html", // the interactive map (subscriber view; its 1 free view)
     subscribeUrl: "", // "" = the Subscribe buttons open the subscriber pop-up; set the real sign-up page later
     institutionalUrl: "#institutional", // [placeholder]
@@ -232,8 +231,8 @@ export const CONFIG = {
     // The regional cards' headings (the four regions, by key).
     regionLabels: { MENA: "Middle East & North Africa", NATO: "NATO, Russia & Ukraine", Americas: "US & Americas", Indopacific: "Indo-Pacific" },
     regionOrder: ["MENA", "NATO", "Americas", "Indopacific"],
-    // The latest Weekly Forecast Monitor's opening paragraph (its global
-    // overview), shown free at the top of the page.
+    // Shown only if data/reports.json has no monitor or forecast summary yet
+    // (normally the homepage uses the latest PDF's own SUMMARY / "at a Glance").
     weeklySummary: "[The global overview: the opening paragraph of the latest Weekly Forecast Monitor, covering each region. Written by the Geopolitical Forecasting and Analysis Unit.]",
     // The Global Hotspots Podcast (free). The latest episode comes from
     // data/reports.json → podcast; this is the page listing every episode.

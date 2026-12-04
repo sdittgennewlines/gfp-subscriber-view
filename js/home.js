@@ -47,7 +47,6 @@ function links() {
   $("f-nav-monitors").href = CONFIG.monitorsHubUrl;
   $("f-price").textContent = H.price;
   $("f-student-school").textContent = H.studentSchool;
-  $("f-wfm-link").href = H.latestWfmUrl;
   $("f-map-free").href = H.mapUrl;
   $("f-map-card").href = H.mapUrl;
 
@@ -69,9 +68,6 @@ function lists() {
       <span class="cta">${m.url ? "OPEN MONITOR →" : "COMING SOON"}</span>`;
     return m.url ? `<a class="monitor" href="${esc(m.url)}">${inner}</a>` : `<div class="monitor soon">${inner}</div>`;
   }).join("");
-  const summary = $("f-summary");
-  summary.textContent = H.weeklySummary;
-  summary.classList.toggle("placeholder", H.weeklySummary.startsWith("["));
 
   // The colour scale under the map heading.
   $("f-scale").innerHTML = `<span class="end">Destabilizing</span>${CONFIG.scale.map((s) => `<i style="background:${s.fill}" title="${esc(s.label)}"></i>`).join("")}<span class="end">Stabilizing</span>`;
@@ -83,8 +79,6 @@ function week(free) {
   const label = weekLabel(free.week, { upper: false, prefix: "" }); // "Oct 31–Nov 6, 2026"
   $("f-week-kicker").textContent = `THIS WEEK ON THE GSI · ${label.toUpperCase()}`;
   $("f-week-text").textContent = `week of ${label}`;
-  $("f-wfm-title").textContent = `Week of ${label.replace(/, \d{4}$/, "")}`;
-  $("f-wfm-date").textContent = slashDate(free.week);
   $("f-events").textContent = free.events.toLocaleString("en-US");
 }
 
@@ -128,17 +122,49 @@ function podcast(reports) {
   $("f-pod-link").href = ep.url;
 }
 
-/* ------------------------------------------------ quarterly (reports.json) */
+/* ------------------------- the latest Weekly Forecast Monitor (reports.json) */
+
+const pdfLink = (a, path) => { a.href = encodeURI(path); a.target = "_blank"; a.rel = "noopener"; };
+const monthYear = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+
+/** Its title, date, opening SUMMARY paragraph (the global overview) and PDF. */
+function weeklyMonitor(reports) {
+  const w = (reports.weeklyMonitor?.issues || [])[0]; // newest first
+  const summary = $("f-summary");
+  if (!w) {
+    summary.textContent = H.weeklySummary;
+    summary.classList.add("placeholder");
+    return;
+  }
+  const [from, to] = (w.period || `${w.issued}/${w.issued}`).split("/");
+  const days = (new Date(to) - new Date(from)) / 864e5;
+  $("f-wfm-title").textContent = `${days > 7 ? "Weeks" : "Week"} of ${weekRange(from, to)}`; // some monitors cover two weeks
+  $("f-wfm-date").textContent = slashDate(w.issued);
+  summary.textContent = w.summary || H.weeklySummary;
+  summary.classList.toggle("placeholder", !w.summary);
+  pdfLink($("f-wfm-link"), w.pdf);
+}
+
+/** "Nov 21 – Dec 4" */
+function weekRange(from, to) {
+  const f = (iso, opts) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
+  const a = f(from, { month: "short", day: "numeric" });
+  const b = from.slice(0, 7) === to.slice(0, 7) ? f(to, { day: "numeric" }) : f(to, { month: "short", day: "numeric" });
+  return `${a} – ${b}`;
+}
+
+/* ------------------------------------------ latest forecast (reports.json) */
 
 function quarterly(reports) {
   const q = (reports.quarterly || []).slice().sort((a, b) => b.date.localeCompare(a.date))[0];
   if (!q) return;
-  $("f-q-title").textContent = q.title.replace(/^\[|\]$/g, "");
-  $("f-q-date").textContent = slashDate(q.date);
-  $("f-q-link").href = q.url;
+  $("f-q-title").textContent = q.title;
+  $("f-q-date").textContent = monthYear(q.date);
+  const link = $("f-q-link");
+  if (q.url) link.href = q.url; else pdfLink(link, q.pdf);
   const teaser = $("f-q-teaser");
-  teaser.textContent = H.quarterlyTeaser;
-  teaser.classList.toggle("placeholder", H.quarterlyTeaser.startsWith("["));
+  teaser.textContent = q.summary || H.quarterlyTeaser;
+  teaser.classList.toggle("placeholder", !q.summary);
 }
 
 /* ------------------------------------------------------------------ start */
@@ -162,6 +188,7 @@ Promise.allSettled([json("data/free.json"), json(CONFIG.files.world), json(CONFI
     $("f-regions").innerHTML = `<p class="placeholder">This week's numbers couldn't be loaded. Please reload the page.</p>`;
   }
   if (reports.status === "fulfilled") {
+    safely("weekly monitor", () => weeklyMonitor(reports.value));
     safely("quarterly", () => quarterly(reports.value));
     safely("podcast", () => podcast(reports.value));
   }
