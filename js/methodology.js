@@ -19,7 +19,7 @@ try {
   $("m-countries").textContent = `${n} spotlight countries`;
 
   $("m-map").href = H.mapUrl;
-  $("m-trial").href = H.trialUrl || "home.html#trial"; // the free page opens its trial pop-up
+  $("m-subscribe").href = H.subscribeUrl || "home.html#subscribe"; // the free page opens its subscriber pop-up
 } catch (err) {
   console.error("methodology.js:", err);
 }

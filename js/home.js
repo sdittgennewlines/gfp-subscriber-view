@@ -27,16 +27,16 @@ async function json(url) {
 /* ------------------------------------------------------------ links */
 
 function links() {
-  // Free-trial buttons: the real sign-up page once it exists, otherwise the pop-up.
+  // Subscribe buttons: the real sign-up page once it exists, otherwise the pop-up.
   const dialog = $("paywall");
-  document.querySelectorAll("[data-trial]").forEach((a) => {
-    a.href = H.trialUrl || "#trial";
-    if (!H.trialUrl) a.addEventListener("click", (e) => { e.preventDefault(); dialog.showModal(); });
+  document.querySelectorAll("[data-subscribe]").forEach((a) => {
+    a.href = H.subscribeUrl || "#subscribe";
+    if (!H.subscribeUrl) a.addEventListener("click", (e) => { e.preventDefault(); dialog.showModal(); });
   });
-  $("f-pw-trial").href = H.trialUrl || H.signInUrl;
+  $("f-pw-subscribe").href = H.subscribeUrl || H.signInUrl;
   dialog.addEventListener("click", (e) => { if (e.target === dialog || e.target.closest("[data-close]")) dialog.close(); });
-  // Other pages send readers here with #trial to open the trial pop-up.
-  if (location.hash === "#trial" && !H.trialUrl) dialog.showModal();
+  // Other pages send readers here with #subscribe to open the pop-up.
+  if (location.hash === "#subscribe" && !H.subscribeUrl) dialog.showModal();
 
   document.querySelectorAll("[data-signin]").forEach((a) => (a.href = H.signInUrl));
   document.querySelectorAll("[data-institutional]").forEach((a) => (a.href = H.institutionalUrl));

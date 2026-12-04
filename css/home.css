@@ -87,7 +87,7 @@ p { margin: 0; }
     linear-gradient(90deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.25) 55%, rgba(255,255,255,0) 80%); }
 /* Buttons and the small print stay crisp over the photo. */
 .hero .btn.outline-dark { background: #fff; }
-.hero .trial-note { color: var(--ink); text-shadow: 0 0 8px #fff, 0 0 2px #fff; }
+.hero .sub-note { color: var(--ink); text-shadow: 0 0 8px #fff, 0 0 2px #fff; }
 .photo-credit { position: absolute; z-index: 1; left: 12px; bottom: 8px; font-size: 11px; letter-spacing: .2px; color: rgba(27,23,37,.6); }
 .intro-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .intro-text h1 { font-size: 56px; line-height: 1.1; }
@@ -157,7 +157,7 @@ p { margin: 0; }
 .icon-list.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; font-size: 14.5px; }
 .sub-band-actions { flex: 1 1 300px; max-width: 340px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
 .sub-band-actions .btn { white-space: nowrap; padding: 0 18px; }
-.sub-band-actions .trial-note { text-align: center; }
+.sub-band-actions .sub-note { text-align: center; }
 .small-link { font-size: 14px; text-align: center; }
 
 /* ---- regional scores (stacked beside the map) */
@@ -204,11 +204,11 @@ p { margin: 0; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; letter-spacing: .4px; }
 .site-foot a { color: #fff; text-decoration: none; }
 
-/* ---- free views and the trial note */
+/* ---- free views and the subscription note */
 .free-tag { display: inline-block; font-size: 10.5px; font-weight: 500; letter-spacing: .8px; padding: 2px 7px; border: 1px solid var(--gold); color: var(--gold-text); background: #fff; margin: 0 2px; white-space: nowrap; }
 .free-tag.on-gold { border-color: var(--ink); color: var(--ink); background: transparent; margin-left: 10px; }
-.trial-note { flex-basis: 100%; font-size: 13px; color: var(--muted); }
-.trial-note.on-dark { color: #C9C6D1; }
+.sub-note { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+.sub-note.on-dark { color: #C9C6D1; }
 .student { background: var(--gold-wash); padding: 14px 18px; font-size: 14px; line-height: 1.55; }
 .student b { font-weight: 500; }
 
