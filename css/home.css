@@ -319,3 +319,18 @@ p { margin: 0; }
 .latest .pod-all { margin-top: 4px; }
 .lede { font-size: 18px; line-height: 1.6; }
 .lede a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Dec 4: the "Latest" column starts nearer the top, and the photo stops at the
+   buttons (fading to white below them) instead of running the full height of the
+   box, with the ship shown higher up. */
+.hero { padding-top: 20px; }
+.hero .intro-text { padding-top: 36px; }
+.hero-photo { top: -20px; bottom: auto; height: 540px; }
+.hero-photo img { height: 100%; object-position: 22% 88%; }
+.hero-photo::before { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; z-index: 1;
+  background: linear-gradient(0deg, #fff 0%, rgba(255,255,255,0) 100%); }
+@media (max-width: 1000px) {
+  .hero-photo { bottom: -32px; height: auto; }
+  .hero-photo::before { display: none; }
+  .hero .intro-text { padding-top: 16px; }
+}
