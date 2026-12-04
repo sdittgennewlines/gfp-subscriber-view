@@ -9,19 +9,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
 <!-- Start fetching the background photo right away (modern browsers take the AVIF) -->
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/home/ship-960.avif 960w, img/home/ship-1600.avif 1600w, img/home/ship-2400.avif 2400w" imagesizes="(max-width: 1000px) 100vw, 860px" fetchpriority="high">
-<link rel="stylesheet" href="css/home.css?v=b5f112ae1a">
+<link rel="stylesheet" href="css/home.css?v=d80daecf8e">
 <!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
 <script type="importmap">
 {
   "imports": {
-    "./config.js": "./config.js?v=8ed0cc63f7",
+    "./config.js": "./config.js?v=aebdf93209",
     "./js/actions/cite.js": "./js/actions/cite.js?v=25c8b9803e",
     "./js/actions/download.js": "./js/actions/download.js?v=141e838971",
     "./js/actions/exportDialog.js": "./js/actions/exportDialog.js?v=76c9953db2",
     "./js/actions/share.js": "./js/actions/share.js?v=9cbe8e2f95",
     "./js/actions/toast.js": "./js/actions/toast.js?v=3c2e41ec33",
     "./js/actions/tooltip.js": "./js/actions/tooltip.js?v=4dda421d21",
-    "./js/components/eventDetail.js": "./js/components/eventDetail.js?v=212d0639f0",
+    "./js/components/eventDetail.js": "./js/components/eventDetail.js?v=7a8a4453cc",
     "./js/components/gsiOverTime.js": "./js/components/gsiOverTime.js?v=a14f0c0007",
     "./js/components/map/eventsPanel.js": "./js/components/map/eventsPanel.js?v=52ba5c1645",
     "./js/components/map/profilePanel.js": "./js/components/map/profilePanel.js?v=566800d434",
@@ -31,7 +31,7 @@
     "./js/components/map/worldMap.js": "./js/components/map/worldMap.js?v=7917157a53",
     "./js/components/reportCards.js": "./js/components/reportCards.js?v=417630e6ad",
     "./js/components/tabs.js": "./js/components/tabs.js?v=3b4f8b4422",
-    "./js/components/titleBar.js": "./js/components/titleBar.js?v=8463a67e74",
+    "./js/components/titleBar.js": "./js/components/titleBar.js?v=e905274172",
     "./js/components/trendChart.js": "./js/components/trendChart.js?v=c719ab25fe",
     "./js/data/load.js": "./js/data/load.js?v=66c2bfa8cf",
     "./js/data/normalize.js": "./js/data/normalize.js?v=a00c221bf4",
@@ -47,7 +47,7 @@
     "./js/model/weeks.js": "./js/model/weeks.js?v=73971d3c98",
     "./js/model/wording.js": "./js/model/wording.js?v=bf53d55fe7",
     "./js/screens/alerts.js": "./js/screens/alerts.js?v=44070cdec6",
-    "./js/screens/feed.js": "./js/screens/feed.js?v=51c474b850",
+    "./js/screens/feed.js": "./js/screens/feed.js?v=3956cb4245",
     "./js/screens/overview.js": "./js/screens/overview.js?v=87cb450e48",
     "./js/screens/reports.js": "./js/screens/reports.js?v=ab2d38b436",
     "./js/state.js": "./js/state.js?v=f88fafc213",
@@ -94,7 +94,7 @@
   <nav class="sub-nav" aria-label="Geopolitical Forecasts">
     <span class="crumbs"><a href="#">INITIATIVES</a><span class="gold" aria-hidden="true">|</span><b>GEOPOLITICAL FORECASTS</b></span>
     <span class="sub-links">
-      <a href="#platform">FORECASTING PLATFORM</a>
+      <a href="#platform">THE GSI</a>
       <a href="#simulations">SIMULATIONS</a>
       <a id="f-nav-method" href="#">GSI METHODOLOGY</a>
       <a id="f-nav-monitors" href="#monitors">ALL NEW LINES MONITORS</a>
@@ -145,10 +145,14 @@
         <span class="pod-links"><a class="latest-link" id="f-pod-link" href="#">▶ Listen now</a><a class="pod-all" id="f-pod-all" href="#">All episodes →</a></span>
       </article>
 
-      <!-- The week's event count (the feed itself is for subscribers) -->
-      <a class="latest-item events" data-trial href="#">
-        <span class="kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> EVENT FEED</span>
-        <span class="big-number"><b id="f-events">–</b><span>significant events this week, curated and scored by our analysts</span></span>
+      <!-- A small live map of this week's GSI, opening the interactive map (1 free view) -->
+      <a class="latest-item map-card" id="f-map-card" href="index.html">
+        <span class="kicker">GEOPOLITICAL STABILITY INDEX · THIS WEEK</span>
+        <span class="mini-map">
+          <span id="f-mini-map" aria-hidden="true"></span>
+          <span class="map-card-cta">Explore the Geopolitical Stability Index <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="map-card-meta"><span><b id="f-events">–</b> events scored this week</span><span class="free-tag">1 FREE VIEW</span></span>
       </a>
     </aside>
   </section>
@@ -157,7 +161,7 @@
   <section class="block">
     <div class="products">
       <article id="platform" class="product dark">
-        <span class="kicker gold">GEOPOLITICAL FORECASTING PLATFORM</span>
+        <span class="kicker gold">GEOPOLITICAL STABILITY INDEX (GSI)</span>
         <h2>Track global stability, week by week</h2>
         <ul class="dash-list">
           <li>The Geopolitical Stability Index for <span id="f-count-countries">17</span> spotlight countries and four regions</li>
@@ -199,7 +203,7 @@
   <section class="block dashboard" id="gsi">
     <div class="block-head">
       <div>
-        <span class="kicker" id="f-week-kicker">THIS WEEK ON THE PLATFORM</span>
+        <span class="kicker" id="f-week-kicker">THIS WEEK ON THE GSI</span>
         <h2>Geopolitical Stability Index</h2>
         <p>How stability shifted in the <span id="f-week-text">latest week</span>, from −100 (severe destabilization) to +100 (strong stabilization).</p>
       </div>
@@ -281,8 +285,8 @@
 <dialog id="paywall" aria-labelledby="pw-title">
   <button class="close" aria-label="Close" data-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <span class="lock-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>FOR SUBSCRIBERS</span>
-  <h2 id="pw-title">Try the full platform free for 7 days</h2>
-  <p>Full access to the Geopolitical Forecasting Platform, built and scored by the Geopolitical Forecasting and Analysis Unit. You won't be charged for the first 7 days, and you can cancel anytime before your trial ends.</p>
+  <h2 id="pw-title">Try the full GSI free for 7 days</h2>
+  <p>Full access to the Geopolitical Stability Index (GSI), built and scored by the Geopolitical Forecasting and Analysis Unit. You won't be charged for the first 7 days, and you can cancel anytime before your trial ends.</p>
   <div class="compare">
     <div>
       <span class="small-head">FREE</span>
@@ -313,6 +317,6 @@
   </div>
 </dialog>
 
-<script type="module" src="js/home.js?v=8b13c4fd7d"></script>
+<script type="module" src="js/home.js?v=b053f59297"></script>
 </body>
 </html>

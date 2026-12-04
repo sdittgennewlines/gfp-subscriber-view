@@ -1,5 +1,5 @@
 /**
- * Geopolitical Forecasting Platform (subscriber view): site configuration.
+ * Geopolitical Stability Index (GSI) subscriber view: site configuration.
  *
  * This is the one file to edit when the sheet, the spotlight countries, the
  * regions, the colours or the placeholder links change. Every other file
@@ -260,7 +260,7 @@ export const CONFIG = {
   citation: {
     author: "Geopolitical Forecasting and Analysis Unit",
     publisher: "New Lines Institute for Strategy and Policy",
-    platform: "Geopolitical Forecasting Platform"
+    platform: "Geopolitical Stability Index (GSI)"
   },
 
   // Cross-links to other New Lines monitors, shown on matching events.

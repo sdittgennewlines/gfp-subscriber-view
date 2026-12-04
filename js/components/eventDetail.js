@@ -95,7 +95,7 @@ export function eventDetailActions(ctx, currentId) {
     "share-event": () => {
       const inc = ctx.byId.get(currentId());
       store.set({ ev: currentId() });
-      share(store.get(), cfg, inc?.title || "Geopolitical Forecasting Platform");
+      share(store.get(), cfg, inc?.title || "Geopolitical Stability Index (GSI)");
     },
     goto: (b) => {
       // Open the entity on the map, at the week of this incident, with the incident open.

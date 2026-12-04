@@ -19,7 +19,7 @@ function copyFor(tab, ctx) {
   const n = ctx.cfg.entities.filter((e) => e.level === "country").length;
   return {
     overview: ["Weekly Global Forecast Overview", `The week at a glance: GSI movements, the incidents that drove them and the unit's analysis, across ${n} spotlight countries, four regions and two global themes.`],
-    map: ["Geopolitical Stability Index", `Country-level GSI for ${n} spotlight countries, updated every Friday by the Geopolitical Forecasting and Analysis Unit. <a href="#method" data-action="method">How GSI works</a>`],
+    map: ["Geopolitical Stability Index", `The GSI for ${n} spotlight countries, four regions and two global themes, updated every Friday by the Geopolitical Forecasting and Analysis Unit. <a href="#method" data-action="method">How GSI works</a>`],
     feed: ["Event Feed", `Every incident the unit has recorded and scored in ${ctx.gsi.latestWeek.slice(0, 4)}, searchable and filterable.`],
     reports: ["Reports", "Weekly Forecast Monitors, quarterly forecasts and podcast episodes from the Geopolitical Forecasting and Analysis Unit."],
     alerts: ["Alerts", "Get notified when a country, region or theme crosses a threshold, or when a severe incident is recorded."]

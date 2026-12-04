@@ -49,6 +49,7 @@ function links() {
   $("f-student-school").textContent = H.studentSchool;
   $("f-wfm-link").href = H.latestWfmUrl;
   $("f-map-free").href = H.mapUrl;
+  $("f-map-card").href = H.mapUrl;
 
   const n = CONFIG.entities.filter((e) => e.level === "country").length;
   $("f-count-countries").textContent = n;
@@ -80,7 +81,7 @@ function lists() {
 
 function week(free) {
   const label = weekLabel(free.week, { upper: false, prefix: "" }); // "Oct 31–Nov 6, 2026"
-  $("f-week-kicker").textContent = `THIS WEEK ON THE PLATFORM · ${label.toUpperCase()}`;
+  $("f-week-kicker").textContent = `THIS WEEK ON THE GSI · ${label.toUpperCase()}`;
   $("f-week-text").textContent = `week of ${label}`;
   $("f-wfm-title").textContent = `Week of ${label.replace(/, \d{4}$/, "")}`;
   $("f-wfm-date").textContent = slashDate(free.week);
@@ -154,6 +155,7 @@ Promise.allSettled([json("data/free.json"), json(CONFIG.files.world), json(CONFI
     safely("regions", () => regions(free.value));
     if (world.status === "fulfilled") {
       safely("map", () => { $("f-map").innerHTML = mapSvg(world.value, free.value); });
+      safely("mini map", () => { $("f-mini-map").innerHTML = mapSvg(world.value, free.value, { small: true }); });
     }
   } else {
     console.error(free.reason);

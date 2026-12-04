@@ -287,7 +287,7 @@ export function createFeed(ctx) {
     return {
       title: "Incidents",
       subtitle: `${plural(list.length, "incident")}${chips.length ? ` · filters: ${chips.join("; ")}` : " · no filters"}`,
-      filename: `gfp-incidents-${ctx.asOf}`,
+      filename: `gsi-incidents-${ctx.asOf}`,
       columns: [{ label: "Date", width: 12 }, { label: "Week ending", width: 12 }, { label: "Location", width: 18 }, { label: "Title", width: 60 },
         { label: "Type", width: 26 }, { label: "Category", width: 26 }, { label: "Assessment", width: 26 }, { label: "Scope", width: 14 }, { label: "Severity", width: 12 },
         { label: "Headline GSI", width: 12 }, ...cfg.entities.map((e) => ({ label: `GSI ${e.name}`, width: 12 })), { label: "Description", width: 80 }, { label: "Link", width: 40 }],

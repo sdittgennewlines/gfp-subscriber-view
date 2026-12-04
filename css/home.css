@@ -106,7 +106,17 @@ p { margin: 0; }
 .pod-meta { font-size: 13px; color: var(--muted); }
 .pod-links { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
 .pod-all { font-size: 13px; }
-.latest-item.events:hover .big-number b { color: var(--gold-text); }
+/* The small map card in the "Latest" box: this week's map with the invitation on it. */
+.map-card .mini-map { position: relative; display: block; border: 1px solid var(--line-light); background: #fff; overflow: hidden; }
+.map-card .mini-map svg { display: block; width: 100%; height: auto; transform: scale(1.12); transform-origin: 50% 40%; transition: transform .4s ease; }
+.map-card .mini-map path { stroke: #fff; stroke-width: .8; }
+.map-card:hover .mini-map svg { transform: scale(1.18); }
+.map-card-cta { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 14px; font-family: var(--serif); font-size: 15px; font-weight: 700; color: #fff; background: rgba(27,23,37,.9); }
+.map-card-cta span { color: var(--gold); font-family: var(--sans); }
+.map-card:hover .map-card-cta { background: var(--ink); }
+.map-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.map-card-meta b { font-family: var(--serif); font-size: 17px; color: var(--ink); }
 .big-number { display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 1.45; }
 .big-number b { font-family: var(--serif); font-size: 34px; font-weight: 700; line-height: 1; }
 /* Long text cut to a few lines (the full text is one click away). */

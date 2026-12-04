@@ -1,6 +1,6 @@
-# Geopolitical Forecasting Platform: subscriber view
+# Geopolitical Stability Index (GSI): subscriber view
 
-The subscriber part of the New Lines Institute's Geopolitical Forecasting Platform (GFP): the Geopolitical Stability Index (GSI) map plus the Overview, Event Feed, Reports and Alerts screens. It is built from board 3 of the *Geopolitical Forecasts Tab Mockup*.
+The subscriber part of the New Lines Institute's Geopolitical Stability Index (GSI) platform (formerly the Geopolitical Forecasting Platform, GFP): the GSI map plus the Overview, Event Feed, Reports and Alerts screens. It is built from board 3 of the *Geopolitical Forecasts Tab Mockup*.
 
 It is a static site: plain HTML, CSS and JavaScript modules, with no framework, no build step and no runtime dependencies. Any web server can host it.
 
