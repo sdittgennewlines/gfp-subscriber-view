@@ -325,10 +325,10 @@ p { margin: 0; }
    box, with the ship shown higher up. */
 .hero { padding-top: 20px; }
 .hero .intro-text { padding-top: 36px; }
-.hero-photo { top: -20px; bottom: auto; height: 540px; }
+.hero-photo { top: -20px; bottom: 0; height: auto; } /* ends level with the bottom of the "Latest" stack */
 .hero-photo img { height: 100%; object-position: 22% 88%; }
 .hero-photo::before { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; z-index: 1;
-  background: linear-gradient(0deg, #fff 0%, rgba(255,255,255,0) 100%); }
+  background: linear-gradient(0deg, #fff 0%, rgba(255,255,255,0) 100%); height: 60px; }
 @media (max-width: 1000px) {
   .hero-photo { bottom: -32px; height: auto; }
   .hero-photo::before { display: none; }
