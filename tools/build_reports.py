@@ -16,6 +16,12 @@ What it does
   3. Writes data/reports.json, keeping its podcast entries and any web links
      (url) already set for a forecast report.
 
+Gap weeks: at the end of every quarter there is a week with no Weekly
+Forecast Monitor, because that is the week the quarterly (or annual) forecast
+comes out. Each such week is given to the forecast for the quarter starting
+nearest to it (Q2 for the week ending April 3, the annual forecast for the
+weeks around January 1). The site then shows that forecast for the week.
+
 Why PDFs don't slow the site down: they are separate files that load only
 when a reader clicks one. The pages read data/reports.json, which holds just
 titles, dates, summaries and file names (a few kilobytes).
@@ -144,15 +150,40 @@ def main():
             print("skipped (name not recognised):", pdf.name)
 
     issues.sort(key=lambda i: i["week"], reverse=True)
+
+    # Gap weeks (no monitor covers them) between the first and last monitor.
+    covered = {w for i in issues for w in i["covers"]}
+    gaps, d = [], date.fromisoformat(issues[-1]["week"])
+    while d <= date.fromisoformat(issues[0]["week"]):
+        if d.isoformat() not in covered:
+            gaps.append(d)
+        d += timedelta(days=7)
+    # Each gap goes to the forecast whose quarter starts within three weeks of it
+    # (other gaps, e.g. Thanksgiving, have none).
+    def quarter_start(q):
+        year = int(q["title"][:4])
+        if q["kind"] == "annual":
+            return date(year, 1, 1)
+        n = ["First", "Second", "Third", "Fourth"].index(q["title"].split()[1]) + 1
+        return date(year, 3 * n - 2, 1)
+    for q in forecasts:
+        q["weeks"] = [g.isoformat() for g in gaps if abs((g - quarter_start(q)).days) <= 21]
+    unassigned = [g.isoformat() for g in gaps if not any(g.isoformat() in q["weeks"] for q in forecasts)]
+
     forecasts.sort(key=lambda q: q["date"], reverse=True)
     data = {
-        "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first; podcast entries are edited by hand.",
+        "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first, each with the gap week(s) it was published in ('weeks'), when the site shows it instead of a monitor; podcast entries are edited by hand.",
         "weeklyMonitor": {"label": "Weekly Forecast Monitor", "issues": issues},
         "quarterly": forecasts,
         "podcast": old.get("podcast", []),
     }
     JSON.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     print(f"{len(issues)} weekly monitors, {len(forecasts)} forecast reports -> data/reports.json")
+    for q in forecasts:
+        if q["weeks"]:
+            print(f"forecast week(s) for {q['title']}: {', '.join(q['weeks'])}")
+    if unassigned:
+        print("gap weeks with no forecast (holidays?):", ", ".join(unassigned))
     for a, b in renamed:
         print(f"renamed: {a} -> {b}")
     for i in issues:

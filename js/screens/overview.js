@@ -36,7 +36,7 @@
 import { byId, esc, onAction } from "../ui/dom.js";
 import { fmt, fmtInt, fmtChange, fill, ink, badgeStyle, plural } from "../ui/format.js";
 import { addDays, shortDate, weekShort, weekLabel } from "../model/weeks.js";
-import { reportCards } from "../components/reportCards.js";
+import { reportCards, weekSummary } from "../components/reportCards.js";
 import { openExport, downloadButton } from "../actions/exportDialog.js";
 import { tableImage, barsImage, stackedImage } from "../export/pngCharts.js";
 
@@ -122,11 +122,19 @@ export function createOverview(ctx) {
 
   /* ================================================== HTML (the page) */
 
+  // The analyst summary is the week's Weekly Forecast Monitor SUMMARY paragraph
+  // (or, in a forecast week, the forecast's "at a Glance"), from data/reports.json.
+  const summaryHtml = (week) => {
+    const s = weekSummary(reports, week);
+    return s
+      ? `<p>${esc(s.text)}</p><p class="ov-source"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)} ↗</a></p>`
+      : `<p class="placeholder">No Weekly Forecast Monitor was published for this week.</p>`;
+  };
   const top = (week) => `
     <div class="ov-top">
       <div class="ov-box ov-summary">
         <h2>Analyst summary</h2>
-        <p class="placeholder">[The unit's summary of the week: what moved, why, and what to watch next week. Written by the Geopolitical Forecasting and Analysis Unit for each Weekly Forecast Monitor.]</p>
+        ${summaryHtml(week)}
       </div>
       <div class="cards">${reportCards(reports, week)}</div>
     </div>`;

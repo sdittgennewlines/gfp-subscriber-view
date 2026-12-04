@@ -15,7 +15,7 @@
 import { byId, esc, onAction, safeUrl } from "../ui/dom.js";
 import { fmt, badgeStyle, plural } from "../ui/format.js";
 import { weekLabel, longDate } from "../model/weeks.js";
-import { weeklyMonitorFor, fileUrl, forecastUrl } from "../components/reportCards.js";
+import { weeklyMonitorFor, forecastOfWeek, fileUrl, forecastUrl } from "../components/reportCards.js";
 
 const PDF = ' target="_blank" rel="noopener"'; // PDFs open in a new tab
 
@@ -38,17 +38,21 @@ export function createReports(ctx) {
     const extremes = [ranked[0], ranked[ranked.length - 1]].filter((r, i, a) => r && a.indexOf(r) === i);
     // The monitor covering this week; one may cover two weeks (e.g. over a holiday).
     const wfm = weeklyMonitorFor(reports, week);
+    // End-of-quarter weeks have no monitor: the quarterly (or annual) forecast came out instead.
+    const fc = wfm ? null : forecastOfWeek(reports, week);
     const shared = wfm && wfm.week !== week;
     const title = wfm
       ? `<a class="t" href="${esc(fileUrl(wfm.pdf))}"${PDF}>${esc(reports.weeklyMonitor.label)}, ${longDate(week)} <span class="m">PDF ↗</span></a>`
+      : fc ? `<a class="t" href="${esc(safeUrl(forecastUrl(fc)))}"${fc.url ? "" : PDF}>${esc(fc.title)} <span class="m">${fc.url ? "READ ONLINE" : "PDF ↗"}</span></a>`
       : `<span class="t">${longDate(week)}</span>`;
-    const note = !wfm ? "No monitor published for this week" : shared ? `Covered by the monitor of ${longDate(wfm.issued)}` : "";
+    const note = fc ? "Forecast week: no Weekly Forecast Monitor" : !wfm ? "No monitor published for this week" : shared ? `Covered by the monitor of ${longDate(wfm.issued)}` : "";
+    const sum = wfm && !shared ? wfm.summary : fc ? fc.summary : "";
     return `
       <div class="rep-item">
         <span style="display:flex;flex-direction:column;gap:4px;max-width:760px">
           ${title}
           <span class="m">${weekLabel(week, { upper: false })} · ${plural(n, "incident")}${note ? ` · ${note}` : ""}</span>
-          ${wfm && !shared && wfm.summary ? `<span class="rep-sum">${esc(wfm.summary)}</span>` : ""}
+          ${sum ? `<span class="rep-sum">${esc(sum)}</span>` : ""}
         </span>
         <span class="stats">
           ${extremes.map((r) => `<span>${esc(r.entity.name)} <span class="badge" style="${badgeStyle(r.value)}">${fmt(r.value)}</span></span>`).join("")}

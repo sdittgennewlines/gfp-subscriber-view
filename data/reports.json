@@ -1,5 +1,5 @@
 {
-  "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first; podcast entries are edited by hand.",
+  "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first, each with the gap week(s) it was published in ('weeks'), when the site shows it instead of a monitor; podcast entries are edited by hand.",
   "weeklyMonitor": {
     "label": "Weekly Forecast Monitor",
     "issues": [
@@ -566,7 +566,10 @@
       "date": "2026-09-01",
       "pdf": "reports/forecasts/2026 Q4 Forecast Report.pdf",
       "url": "https://newlinesinstitute.org/forecast/2026-fourth-quarter-forecast-report/",
-      "summary": "Escalating geopolitical tensions in several global hotspots will mark the fourth quarter of 2026. The Middle East is likely to see further expansion of the U.S.-Iran conflict, both in terms of intensity and scope, including its continued spread to theaters like Yemen and global energy/trade chokepoints like the Red Sea. The Russia/Ukraine conflict is also likely to intensify, particularly as NATO states become further embroiled in the hybrid dimension of the war. The U.S./Canada trade dispute, which will persist throughout the quarter, will heighten disruptions in the Americas, and the administration of U.S. President Donald Trump will seek to expand counternarcotics and other security operations throughout Central and South America. The Indo-Pacific will buck the global escalation trend, primarily via an extension of the U.S.-China trade truce, though restrictions in the tech/semiconductors sectors will rise. Numerous other countries will trend toward destabilization in Q4. This includes several that will hold elections with politically polarizing effects, such as the U.S., Canada, and Brazil, while others, including Cuba and Mexico in Latin America and Germany and France in Europe, grapple with destabilizing impacts from regional hotspots. Other states, including Myanmar and Indonesia, will experience rising internal volatility, while still others are likely to experience intensified civil conflicts. This includes Sudan, Ethiopia, and the Democratic Republic of the Congo, with conflicts there having strong potential for spillover effects into the Horn of Africa."
+      "summary": "Escalating geopolitical tensions in several global hotspots will mark the fourth quarter of 2026. The Middle East is likely to see further expansion of the U.S.-Iran conflict, both in terms of intensity and scope, including its continued spread to theaters like Yemen and global energy/trade chokepoints like the Red Sea. The Russia/Ukraine conflict is also likely to intensify, particularly as NATO states become further embroiled in the hybrid dimension of the war. The U.S./Canada trade dispute, which will persist throughout the quarter, will heighten disruptions in the Americas, and the administration of U.S. President Donald Trump will seek to expand counternarcotics and other security operations throughout Central and South America. The Indo-Pacific will buck the global escalation trend, primarily via an extension of the U.S.-China trade truce, though restrictions in the tech/semiconductors sectors will rise. Numerous other countries will trend toward destabilization in Q4. This includes several that will hold elections with politically polarizing effects, such as the U.S., Canada, and Brazil, while others, including Cuba and Mexico in Latin America and Germany and France in Europe, grapple with destabilizing impacts from regional hotspots. Other states, including Myanmar and Indonesia, will experience rising internal volatility, while still others are likely to experience intensified civil conflicts. This includes Sudan, Ethiopia, and the Democratic Republic of the Congo, with conflicts there having strong potential for spillover effects into the Horn of Africa.",
+      "weeks": [
+        "2026-10-02"
+      ]
     },
     {
       "title": "2026 Third Quarter Forecast Report",
@@ -574,7 +577,10 @@
       "date": "2026-06-01",
       "pdf": "reports/forecasts/2026 Q3 Forecast Report.pdf",
       "url": "",
-      "summary": "The third quarter of 2026 will be marked by transition and recalibration to a global environment that experienced significant geopolitical volatility in the first half of the year. The Iran war and its disruption to global energy supplies is likely to enter a limited de-escalatory phase in the third quarter, although its reverberations will continue to affect both regional security and international trade. The Indo-Pacific will trend toward de-escalation as the U.S. and China continue diplomatic engagement, while growing RussiaNATO and intra-NATO tensions could have disruptive implications for the Russia/Ukraine conflict. Globally, trade will see an enhancement through limitations to U.S. tariff policies and some limited resumption of traffic through the Strait of Hormuz, while the technology sector will see disruptions through regulation and great-power competition. The energy sector will see limited enhancement to fossil fuel exports, while the energy transition to renewables will be accelerated, particularly in Europe and Asia. In other parts of the world, tensions will flare in hotspots across Africa, including in Sudan, Ethiopia, the Democratic Republic of the Congo (DRC), and the Sahel region, while the U.S. will see limited political destabilization in the run-up to midterm elections in November."
+      "summary": "The third quarter of 2026 will be marked by transition and recalibration to a global environment that experienced significant geopolitical volatility in the first half of the year. The Iran war and its disruption to global energy supplies is likely to enter a limited de-escalatory phase in the third quarter, although its reverberations will continue to affect both regional security and international trade. The Indo-Pacific will trend toward de-escalation as the U.S. and China continue diplomatic engagement, while growing RussiaNATO and intra-NATO tensions could have disruptive implications for the Russia/Ukraine conflict. Globally, trade will see an enhancement through limitations to U.S. tariff policies and some limited resumption of traffic through the Strait of Hormuz, while the technology sector will see disruptions through regulation and great-power competition. The energy sector will see limited enhancement to fossil fuel exports, while the energy transition to renewables will be accelerated, particularly in Europe and Asia. In other parts of the world, tensions will flare in hotspots across Africa, including in Sudan, Ethiopia, the Democratic Republic of the Congo (DRC), and the Sahel region, while the U.S. will see limited political destabilization in the run-up to midterm elections in November.",
+      "weeks": [
+        "2026-07-03"
+      ]
     },
     {
       "title": "2026 Second Quarter Forecast Report",
@@ -582,7 +588,10 @@
       "date": "2026-03-01",
       "pdf": "reports/forecasts/2026 Q2 Forecast Report.pdf",
       "url": "",
-      "summary": "The second quarter of 2026 will be marked by a rebalancing of the global system across the security, economic, and diplomatic spheres, with the U.S.-Israel conflict with Iran serving as the nexus of these shifts. The war is likely to enter a new phase with important implications not only for the Middle East but also for U.S./ China negotiations and the evolution of the Russia/Ukraine conflict. The U.S. will ramp up its proactive role in the Americas, placing economic and security pressure on some states and territories while striking deals with others."
+      "summary": "The second quarter of 2026 will be marked by a rebalancing of the global system across the security, economic, and diplomatic spheres, with the U.S.-Israel conflict with Iran serving as the nexus of these shifts. The war is likely to enter a new phase with important implications not only for the Middle East but also for U.S./ China negotiations and the evolution of the Russia/Ukraine conflict. The U.S. will ramp up its proactive role in the Americas, placing economic and security pressure on some states and territories while striking deals with others.",
+      "weeks": [
+        "2026-04-03"
+      ]
     },
     {
       "title": "2026 Annual Forecast",
@@ -590,7 +599,12 @@
       "date": "2025-12-01",
       "pdf": "reports/forecasts/2026 Annual Forecast.pdf",
       "url": "",
-      "summary": "A global adaptation to a new state of the world driven by the White House’s approach to international relations will headline 2026. Efforts to deescalate the war in Ukraine will persist and gain some traction. In the Middle East, the fragile ceasefire in Gaza will hold as tensions among Israel, Syria, and Iran continue to mount. A U.S.China trade truce will keep the IndoPacific relatively stable economically, as the rival powers continue to vie for influence with diplomatic and security repercussions that extend well beyond the region. Global trade flows are expected to stabilize, supported by improving logistics conditions and more resilient supply-chain networks. At the same time, renewable energy will expand through new installations and a rising share in power generation, reinforced by efficiency gains from AI-driven technologies."
+      "summary": "A global adaptation to a new state of the world driven by the White House’s approach to international relations will headline 2026. Efforts to deescalate the war in Ukraine will persist and gain some traction. In the Middle East, the fragile ceasefire in Gaza will hold as tensions among Israel, Syria, and Iran continue to mount. A U.S.China trade truce will keep the IndoPacific relatively stable economically, as the rival powers continue to vie for influence with diplomatic and security repercussions that extend well beyond the region. Global trade flows are expected to stabilize, supported by improving logistics conditions and more resilient supply-chain networks. At the same time, renewable energy will expand through new installations and a rising share in power generation, reinforced by efficiency gains from AI-driven technologies.",
+      "weeks": [
+        "2025-12-19",
+        "2025-12-26",
+        "2026-01-02"
+      ]
     },
     {
       "title": "2025 Fourth Quarter Forecast Report",
@@ -598,7 +612,10 @@
       "date": "2025-09-01",
       "pdf": "reports/forecasts/2025 Q4 Forecast Report.pdf",
       "url": "",
-      "summary": "The fourth quarter of 2025 will be headlined by the potential for military escalation in the Middle East, including increased Israeli operations in Gaza and the expansion of Israel’s targeting of Iran-aligned groups throughout the region. In the Russia/Ukraine conflict, the fourth quarter will be marked by hybrid escalation in the form of additional Western tariffs and sanctions against Russia as the diplomatic track to reach an end to the conflict will continue to prove elusive."
+      "summary": "The fourth quarter of 2025 will be headlined by the potential for military escalation in the Middle East, including increased Israeli operations in Gaza and the expansion of Israel’s targeting of Iran-aligned groups throughout the region. In the Russia/Ukraine conflict, the fourth quarter will be marked by hybrid escalation in the form of additional Western tariffs and sanctions against Russia as the diplomatic track to reach an end to the conflict will continue to prove elusive.",
+      "weeks": [
+        "2025-09-26"
+      ]
     },
     {
       "title": "2025 Third Quarter Forecast Report",
@@ -606,7 +623,8 @@
       "date": "2025-06-01",
       "pdf": "reports/forecasts/2025 Q3 Forecast Report.pdf",
       "url": "",
-      "summary": ""
+      "summary": "",
+      "weeks": []
     },
     {
       "title": "2025 Second Quarter Forecast Report",
@@ -614,7 +632,8 @@
       "date": "2025-03-01",
       "pdf": "reports/forecasts/2025 Q2 Forecast Report.pdf",
       "url": "",
-      "summary": ""
+      "summary": "",
+      "weeks": []
     },
     {
       "title": "2025 Annual Forecast",
@@ -622,7 +641,8 @@
       "date": "2024-12-01",
       "pdf": "reports/forecasts/2025 Annual Forecast.pdf",
       "url": "",
-      "summary": ""
+      "summary": "",
+      "weeks": []
     }
   ],
   "podcast": [

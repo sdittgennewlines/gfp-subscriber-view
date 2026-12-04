@@ -438,3 +438,5 @@ body { margin: 0; background: #FFFFFF; }
 
 /* Reports tab: a report's summary (its opening paragraph), cut to three lines. */
 .rep-sum { font-size: 14px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ov-summary .ov-source { font-size: 13px; margin-top: 8px; }
+.ov-summary .ov-source a { color: var(--gold-text, #7A6528); }

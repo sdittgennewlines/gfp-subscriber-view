@@ -237,6 +237,10 @@ The script:
 - reads each monitor's SUMMARY and each forecast's "at a Glance" paragraph (needs `pdftotext`, from poppler);
 - rebuilds the list, keeping the podcast entries and any web links already set for a forecast.
 
+**Forecast weeks:** at the end of each quarter there is a week with no Weekly Forecast Monitor, because the quarterly (or annual) forecast comes out that week. The script gives each such week to the forecast for the quarter starting nearest to it. In that week the site shows the forecast in the monitor's place: it's the first report card, the Reports tab entry, and the Analyst summary.
+
+**Analyst summary (Overview):** each week shows the opening SUMMARY paragraph of its Weekly Forecast Monitor, with a link to the PDF. In a forecast week it shows the forecast's "at a Glance" paragraph instead.
+
 Where they appear:
 
 - the Reports tab;
