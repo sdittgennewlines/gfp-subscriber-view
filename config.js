@@ -236,7 +236,7 @@ export const CONFIG = {
     weeklySummary: "[The global overview: the opening paragraph of the latest Weekly Forecast Monitor, covering each region. Written by the Geopolitical Forecasting and Analysis Unit.]",
     // The Global Hotspots Podcast (free). The latest episode comes from
     // data/reports.json → podcast; this is the page listing every episode.
-    podcastAllUrl: "#podcast", // [placeholder]
+    podcastAllUrl: "https://newlinesinstitute.org/article_type/podcasts/", // all podcasts on the New Lines website
     quarterlyTeaser: "[Teaser excerpt from the quarterly forecast, chosen by the analyst team: one or two paragraphs that show what the full forecast covers.]",
     // Other New Lines monitors. A monitor with no url is shown as "Coming soon".
         monitors: [

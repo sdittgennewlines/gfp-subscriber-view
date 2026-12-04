@@ -5,7 +5,7 @@
  *                              that week's incident count, the countries
  *                              that moved most, and its monitor's PDF
  *   Quarterly forecasts        annual and quarterly forecast reports (PDFs)
- *   Podcast                    from data/reports.json
+ *   Global Hotspots podcast    every episode, in the New Lines website's box style
  *
  * Reads:  nothing from state (the list doesn't change with the selected week)
  * Writes: tab, week (opening a week on the Overview)
@@ -16,6 +16,9 @@ import { byId, esc, onAction, safeUrl } from "../ui/dom.js";
 import { fmt, badgeStyle, plural } from "../ui/format.js";
 import { weekLabel, longDate } from "../model/weeks.js";
 import { weeklyMonitorFor, forecastOfWeek, fileUrl, forecastUrl } from "../components/reportCards.js";
+import { podcastBox } from "../components/podcastBox.js";
+
+const PODCASTS_SHOWN = 12; // episodes listed before "Show all"
 
 const PDF = ' target="_blank" rel="noopener"'; // PDFs open in a new tab
 
@@ -25,10 +28,12 @@ export function createReports(ctx) {
   const { store, gsi, reports, incidents } = ctx;
   const el = byId("screen-reports");
   let showAll = false;
+  let showAllPods = false;
 
   onAction(el, {
     week: (b) => { store.set({ tab: "overview", week: b.dataset.week }); window.scrollTo({ top: 0 }); },
-    all: () => { showAll = true; render(); }
+    all: () => { showAll = true; render(); },
+    allpods: () => { showAllPods = true; render(); }
   });
 
   /** One weekly monitor row: title, incident count, the two biggest country GSI values that week. */
@@ -87,15 +92,10 @@ export function createReports(ctx) {
           </div>`).join("")}</div>
       </div>
       <div class="rep-section">
-        <h2>Podcast</h2>
-        <div class="rep-list">${reports.podcast.map((p) => `
-          <div class="rep-item">
-            <span style="display:flex;flex-direction:column;gap:4px">
-              <a class="t" href="${esc(safeUrl(p.url))}">${esc(p.title)}</a>
-              <span class="m">${esc(longDate(p.date))} · ${esc(p.duration)}</span>
-            </span>
-            <a class="btn" href="${esc(safeUrl(p.url))}">Listen</a>
-          </div>`).join("")}</div>
+        <h2>Global Hotspots podcast</h2>
+        <p style="margin:-4px 0 14px;font-size:14.5px;color:var(--ink-2)">The unit's weekly podcast. Each episode opens on the New Lines website.</p>
+        <div class="pboxes">${[...reports.podcast].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, showAllPods ? undefined : PODCASTS_SHOWN).map((e) => podcastBox(e)).join("")}</div>
+        ${!showAllPods && reports.podcast.length > PODCASTS_SHOWN ? `<button class="more" data-action="allpods">Show all ${reports.podcast.length} episodes</button>` : ""}
       </div>`;
   }
 

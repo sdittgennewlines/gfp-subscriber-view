@@ -172,7 +172,7 @@ def main():
 
     forecasts.sort(key=lambda q: q["date"], reverse=True)
     data = {
-        "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first, each with the gap week(s) it was published in ('weeks'), when the site shows it instead of a monitor; podcast entries are edited by hand.",
+        "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first, each with the gap week(s) it was published in ('weeks'), when the site shows it instead of a monitor; podcast: Global Hotspots episodes from the New Lines website (title, date, the week it belongs to, page, photo, excerpt), kept when this script re-runs.",
         "weeklyMonitor": {"label": "Weekly Forecast Monitor", "issues": issues},
         "quarterly": forecasts,
         "podcast": old.get("podcast", []),

@@ -1,7 +1,7 @@
 /**
  * reportCards.js: the week's three report cards, in a fixed order:
  *   1. Weekly Forecast Monitor (that week's)
- *   2. Podcast (latest episode)
+ *   2. Podcast (that week's Global Hotspots episode, in the New Lines website's box style)
  *   3. Quarterly Forecast (the latest one published by that week)
  * In a forecast week (the end-of-quarter week with no monitor), the new
  * forecast comes first instead, followed by the podcast.
@@ -14,6 +14,7 @@
  */
 import { esc, safeUrl } from "../ui/dom.js";
 import { longDate } from "../model/weeks.js";
+import { podcastFor, podcastBox } from "./podcastBox.js";
 
 /** A file path in the repo as a link ("reports/weekly/20261204 Weekly…pdf" → spaces encoded). */
 export const fileUrl = (path) => (path ? encodeURI(path) : "");
@@ -61,7 +62,7 @@ export function weekSummary(reports, week) {
 
 
 export function reportCards(reports, week) {
-  const pod = reports.podcast[0];
+  const pod = podcastBox(podcastFor(reports, week), { kicker: "GLOBAL HOTSPOTS PODCAST" });
   const wfm = weeklyMonitorFor(reports, week);
   // In a forecast week (no monitor), the new forecast takes the monitor's place.
   const newForecast = wfm ? null : forecastOfWeek(reports, week);
@@ -75,11 +76,11 @@ export function reportCards(reports, week) {
     </a>`;
   const forecastCard = (q, kind) => card(forecastUrl(q), kind, q.title, `${monthYear(q.date).toUpperCase()} · ${q.url ? "READ ONLINE" : "PDF"}`);
   if (newForecast) {
-    return [forecastCard(newForecast, `NEW THIS WEEK · ${forecastKind(newForecast)}`), pod ? card(pod.url, "PODCAST", pod.title, `LISTEN · ${pod.duration}`) : ""].join("");
+    return [forecastCard(newForecast, `NEW THIS WEEK · ${forecastKind(newForecast)}`), pod].join("");
   }
   return [
     wfm ? card(fileUrl(wfm.pdf), "WEEKLY FORECAST MONITOR", `Weekly Forecast Monitor, ${longDate(wfm.issued).replace(/^(\w{3})\w*/, "$1")}`, "FULL REPORT · PDF") : "",
-    pod ? card(pod.url, "PODCAST", pod.title, `LISTEN · ${pod.duration}`) : "",
+    pod,
     quarterly ? forecastCard(quarterly, forecastKind(quarterly)) : ""
   ].join("");
 }

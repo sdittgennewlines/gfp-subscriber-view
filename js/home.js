@@ -13,6 +13,7 @@
 import { CONFIG } from "../config.js";
 import { fill, fmt, ink, tint } from "./ui/format.js";
 import { weekLabel, slashDate } from "./model/weeks.js";
+import { podcastBox } from "./components/podcastBox.js";
 
 const H = CONFIG.home;
 const $ = (id) => document.getElementById(id);
@@ -113,13 +114,8 @@ function mapSvg(world, free, { small = false } = {}) {
 
 function podcast(reports) {
   $("f-pod-all").href = H.podcastAllUrl;
-  const ep = (reports.podcast || []).slice().sort((a, b) => b.date.localeCompare(a.date))[0];
-  if (!ep) return;
-  const title = $("f-pod-title");
-  title.textContent = ep.title;
-  title.classList.toggle("placeholder", ep.title.startsWith("["));
-  $("f-pod-meta").textContent = [slashDate(ep.date), ep.duration].filter(Boolean).join(" · ");
-  $("f-pod-link").href = ep.url;
+  const latest = [...(reports.podcast || [])].sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+  $("f-podcast").innerHTML = podcastBox(latest);
 }
 
 /* ------------------------- the latest Weekly Forecast Monitor (reports.json) */
