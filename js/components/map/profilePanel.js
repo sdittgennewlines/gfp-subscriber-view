@@ -148,7 +148,7 @@ export function createProfilePanel(ctx) {
       <div class="facts">
         <span class="hd">COUNTRY PROFILE</span>
         ${rows}
-        <p class="summary">[Brief country summary, written by the Geopolitical Forecasting and Analysis Unit]</p>
+        <p class="summary">[Brief country summary, written by the Geopolitical Forecasting and Advisory Unit]</p>
         <span class="src">${esc(profiles.sources)}</span>
       </div>`;
   }

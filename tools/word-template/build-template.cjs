@@ -132,12 +132,12 @@ const doc = new Document({
     properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
     footers: {
       default: new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W }], children: [
-        new TextRun({ text: "New Lines Institute · Geopolitical Forecasting and Analysis Unit · Weekly Incidents", font: FONT, size: 15, color: MUTED }),
+        new TextRun({ text: "New Lines Institute · Geopolitical Forecasting and Advisory Unit · Weekly Incidents", font: FONT, size: 15, color: MUTED }),
         new TextRun({ text: "\tPage ", font: FONT, size: 15, color: MUTED }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 15, color: MUTED })
       ] })] })
     },
     children: [
-      new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "NEW LINES INSTITUTE · GEOPOLITICAL FORECASTING AND ANALYSIS UNIT", font: FONT, size: 16, bold: true, color: "7A6528", characterSpacing: 20 })] }),
+      new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "NEW LINES INSTITUTE · GEOPOLITICAL FORECASTING AND ADVISORY UNIT", font: FONT, size: 16, bold: true, color: "7A6528", characterSpacing: 20 })] }),
       new Paragraph({ style: "Title", children: [new TextRun("Weekly Incidents")] }),
       new Paragraph({
         spacing: { after: 240 },

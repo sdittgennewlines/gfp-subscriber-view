@@ -403,7 +403,7 @@ export function createWorldMap(ctx) {
     const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W + 2 * M}" height="${totalH + M}" viewBox="${-M} ${-M} ${W + 2 * M} ${totalH + M}" font-family="Helvetica, Arial, sans-serif">
       <rect x="${-M}" y="${-M}" width="100%" height="100%" fill="#FFFFFF"/>
       <text x="0" y="30" font-size="24" font-family="Georgia, serif" font-weight="700" fill="#1B1725">${xml(title)}</text>
-      <text x="0" y="54" font-size="14" fill="#3E3A46">${xml(weekLabel(state.week, { upper: false }))} · New Lines Institute, Geopolitical Forecasting and Analysis Unit</text>
+      <text x="0" y="54" font-size="14" fill="#3E3A46">${xml(weekLabel(state.week, { upper: false }))} · New Lines Institute, Geopolitical Forecasting and Advisory Unit</text>
       <g transform="translate(0,${top})">${shapes}</g>${labels}
       <text x="0" y="${legendY + 10}" font-size="12" fill="#3E3A46">Destabilizing</text>${swatches}
       <text x="${120 + cfg.scale.length * 28 + 6}" y="${legendY + 10}" font-size="12" fill="#3E3A46">Stabilizing</text>

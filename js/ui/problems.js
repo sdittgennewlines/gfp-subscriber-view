@@ -27,7 +27,7 @@ export function reportProblem(spec, err) {
     reported.add(spec.el);
     el.innerHTML = `<div class="problem" role="alert">
       <b>${esc(spec.name)} couldn't load.</b>
-      Reload the page with <kbd>${RELOAD}</kbd>. If it keeps happening, let the Geopolitical Forecasting and Analysis Unit know.
+      Reload the page with <kbd>${RELOAD}</kbd>. If it keeps happening, let the Geopolitical Forecasting and Advisory Unit know.
     </div>`;
   }
 

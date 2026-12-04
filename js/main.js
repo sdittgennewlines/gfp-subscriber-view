@@ -170,7 +170,7 @@ async function start() {
 
   // 6. Footer note about the data.
   byId("dataNote").textContent =
-    `Data: ${data.incidents.length.toLocaleString("en-US")} incidents recorded by the Geopolitical Forecasting and Analysis Unit, ` +
+    `Data: ${data.incidents.length.toLocaleString("en-US")} incidents recorded by the Geopolitical Forecasting and Advisory Unit, ` +
     `published through ${longDate(data.asOf)}. Updated ${CONFIG.publish.label}.`;
 
   renderAll(store.get());

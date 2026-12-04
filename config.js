@@ -233,7 +233,7 @@ export const CONFIG = {
     regionOrder: ["MENA", "NATO", "Americas", "Indopacific"],
     // Shown only if data/reports.json has no monitor or forecast summary yet
     // (normally the homepage uses the latest PDF's own SUMMARY / "at a Glance").
-    weeklySummary: "[The global overview: the opening paragraph of the latest Weekly Forecast Monitor, covering each region. Written by the Geopolitical Forecasting and Analysis Unit.]",
+    weeklySummary: "[The global overview: the opening paragraph of the latest Weekly Forecast Monitor, covering each region. Written by the Geopolitical Forecasting and Advisory Unit.]",
     // The Global Hotspots Podcast (free). The latest episode comes from
     // data/reports.json → podcast; this is the page listing every episode.
     podcastAllUrl: "https://newlinesinstitute.org/article_type/podcasts/", // all podcasts on the New Lines website
@@ -257,7 +257,7 @@ export const CONFIG = {
   publicUrl: "",
 
   citation: {
-    author: "Geopolitical Forecasting and Analysis Unit",
+    author: "Geopolitical Forecasting and Advisory Unit",
     publisher: "New Lines Institute for Strategy and Policy",
     platform: "Geopolitical Stability Index (GSI)"
   },

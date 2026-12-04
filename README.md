@@ -202,7 +202,7 @@ The page must be served over http(s), not opened as a file, because browsers blo
 ## Credits
 
 - Map outlines: [Natural Earth](https://www.naturalearthdata.com), public domain.
-- Country profiles: the Geopolitical Forecasting and Analysis Unit's strategic-profiles outline. Population from Worldometer, GDP from the World Bank, military spending from SIPRI Milex.
+- Country profiles: the Geopolitical Forecasting and Advisory Unit's strategic-profiles outline. Population from Worldometer, GDP from the World Bank, military spending from SIPRI Milex.
 
 ## The GSI methodology page (methodology.html)
 

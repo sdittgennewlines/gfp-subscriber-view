@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=11914a91d3">
+<link rel="stylesheet" href="css/styles.css?v=94203253a9">
 <!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
 <script type="importmap">
 {
   "imports": {
-    "./config.js": "./config.js?v=447172b1bb",
+    "./config.js": "./config.js?v=948b4dabe7",
     "./js/actions/cite.js": "./js/actions/cite.js?v=25c8b9803e",
     "./js/actions/download.js": "./js/actions/download.js?v=141e838971",
     "./js/actions/exportDialog.js": "./js/actions/exportDialog.js?v=76c9953db2",
@@ -22,19 +22,19 @@
     "./js/components/eventDetail.js": "./js/components/eventDetail.js?v=7a8a4453cc",
     "./js/components/gsiOverTime.js": "./js/components/gsiOverTime.js?v=a14f0c0007",
     "./js/components/map/eventsPanel.js": "./js/components/map/eventsPanel.js?v=52ba5c1645",
-    "./js/components/map/profilePanel.js": "./js/components/map/profilePanel.js?v=566800d434",
+    "./js/components/map/profilePanel.js": "./js/components/map/profilePanel.js?v=f6ad357a41",
     "./js/components/map/rankTable.js": "./js/components/map/rankTable.js?v=d04f051d79",
     "./js/components/map/reportsStrip.js": "./js/components/map/reportsStrip.js?v=9b46ec3440",
     "./js/components/map/toolbar.js": "./js/components/map/toolbar.js?v=bd1dc689ee",
-    "./js/components/map/worldMap.js": "./js/components/map/worldMap.js?v=7917157a53",
-    "./js/components/podcastBox.js": "./js/components/podcastBox.js?v=c3cde341b0",
-    "./js/components/reportCards.js": "./js/components/reportCards.js?v=45dc76bad3",
+    "./js/components/map/worldMap.js": "./js/components/map/worldMap.js?v=0f67fa32ef",
+    "./js/components/podcastBox.js": "./js/components/podcastBox.js?v=bd6cd05912",
+    "./js/components/reportCards.js": "./js/components/reportCards.js?v=9c390aface",
     "./js/components/tabs.js": "./js/components/tabs.js?v=3b4f8b4422",
-    "./js/components/titleBar.js": "./js/components/titleBar.js?v=a63c864400",
+    "./js/components/titleBar.js": "./js/components/titleBar.js?v=15801b684b",
     "./js/components/trendChart.js": "./js/components/trendChart.js?v=c719ab25fe",
     "./js/data/load.js": "./js/data/load.js?v=66c2bfa8cf",
     "./js/data/normalize.js": "./js/data/normalize.js?v=a00c221bf4",
-    "./js/export/pngCharts.js": "./js/export/pngCharts.js?v=694df8d2bb",
+    "./js/export/pngCharts.js": "./js/export/pngCharts.js?v=c5131af39f",
     "./js/home.js": "./js/home.js?v=d1a21a198b",
     "./js/lib/csv.js": "./js/lib/csv.js?v=fe8a8a8ce2",
     "./js/lib/xlsx.js": "./js/lib/xlsx.js?v=aab74dbfc3",
@@ -52,7 +52,7 @@
     "./js/state.js": "./js/state.js?v=f88fafc213",
     "./js/ui/dom.js": "./js/ui/dom.js?v=aba97c4be8",
     "./js/ui/format.js": "./js/ui/format.js?v=b5ba42bb47",
-    "./js/ui/problems.js": "./js/ui/problems.js?v=0366005255"
+    "./js/ui/problems.js": "./js/ui/problems.js?v=3e06c02b36"
   }
 }
 </script>
@@ -106,7 +106,7 @@
             <summary>How the GSI works</summary>
             <p>The Geopolitical Stability Index (GSI) measures whether a country, region or global theme became more or less stable in a given week, on a scale from −100 (sharp destabilization) to +100 (sharp stabilization). A score near zero means the status quo held.</p>
             <ul>
-              <li><b>Incidents.</b> The Geopolitical Forecasting and Analysis Unit records significant incidents as they happen. Each gets a type and a headline score in steps of 20, from −90 to +90.</li>
+              <li><b>Incidents.</b> The Geopolitical Forecasting and Advisory Unit records significant incidents as they happen. Each gets a type and a headline score in steps of 20, from −90 to +90.</li>
               <li><b>Who an incident counts toward.</b> Analysts tie each incident to the spotlight countries, regions and themes it affects, and score it for each one separately. An incident in one country can therefore move several GSIs by different amounts.</li>
               <li><b>The weekly GSI.</b> A country's, region's or theme's GSI for a week is the average of its scores over that week's incidents. Weeks run Saturday to Friday.</li>
               <li><b>Weeks with no incidents</b> have no GSI. They are left blank (white, with a dashed outline) rather than counted as zero.</li>
@@ -130,7 +130,7 @@
       <div class="load-error" id="loadError" role="alert" hidden>
         <b>The platform couldn't start.</b> This usually means your browser kept an older copy of the site after an update.
         Reload the page with <kbd>Ctrl + Shift + R</kbd> (<kbd>⌘ + Shift + R</kbd> on a Mac).
-        If it keeps happening, contact the Geopolitical Forecasting and Analysis Unit.
+        If it keeps happening, contact the Geopolitical Forecasting and Advisory Unit.
       </div>
     </main>
 
@@ -166,6 +166,6 @@
     setTimeout(showError, 10000);
   })();
 </script>
-<script type="module" src="js/main.js?v=41c1a3bd31"></script>
+<script type="module" src="js/main.js?v=5eef6b907e"></script>
 </body>
 </html>

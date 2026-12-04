@@ -10,7 +10,7 @@
  *   ─────────────────────────────────────
  *   the chart
  *   ─────────────────────────────────────
- *   © 2026 The New Lines Institute          Geopolitical Forecasting and Analysis Unit
+ *   © 2026 The New Lines Institute          Geopolitical Forecasting and Advisory Unit
  *
  * Each builder returns { svg, width, height }, ready for
  * actions/download.js → downloadSvgAsPng. Fonts are ones every computer

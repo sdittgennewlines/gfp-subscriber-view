@@ -76,7 +76,16 @@ export function reportCards(reports, week) {
     </a>`;
   const forecastCard = (q, kind) => card(forecastUrl(q), kind, q.title, `${monthYear(q.date).toUpperCase()} · ${q.url ? "READ ONLINE" : "PDF"}`);
   if (newForecast) {
-    return [pod, forecastCard(newForecast, `NEW THIS WEEK · ${forecastKind(newForecast)}`)].join("");
+    // The new forecast gets the most room: a large card filling the rest of the stack.
+    const q = newForecast;
+    return [pod, `
+    <a class="rcard rcard-feature" href="${esc(safeUrl(forecastUrl(q)))}"${q.url ? "" : ' target="_blank" rel="noopener"'}>
+      <span class="k">NEW THIS WEEK · ${forecastKind(q)}</span>
+      <span class="t">${esc(q.title)}</span>
+      <span class="m">${monthYear(q.date).toUpperCase()}</span>
+      <span class="d">No Weekly Forecast Monitor this week: the unit's ${q.kind === "annual" ? "annual" : "quarterly"} forecast takes its place.</span>
+      <span class="go">${q.url ? "Read the forecast" : "Read the forecast (PDF)"} →</span>
+    </a>`].join("");
   }
   return [
     pod,

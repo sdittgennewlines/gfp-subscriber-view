@@ -1,8 +1,8 @@
 /**
- * podcastBox.js: a Global Hotspots episode as a box, in the style the New Lines
- * website uses for the weekly podcast on its homepage (photo on the left, the
- * title in the serif font and a two-line excerpt on the right, on a light red
- * panel with a red border). The whole box links to the episode's page on
+ * podcastBox.js: a Global Hotspots episode as a box, laid out like the New Lines
+ * website's weekly podcast box (photo on the left, the title in the serif font
+ * and a two-line excerpt on the right), styled like the site's other report
+ * cards (light panel, gold rule on top). The whole box links to the episode's page on
  * newlinesinstitute.org.
  *
  * Episodes come from data/reports.json → podcast. Each has the week it belongs

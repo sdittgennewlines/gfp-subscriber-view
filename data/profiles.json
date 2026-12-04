@@ -1,5 +1,5 @@
 {
-  "_about": "Country fact sheets for the profile panel. Values are shown exactly as written here. Keys must match the sheet's Location values. Source: 'Strategic profiles for platform incorporation' outline from the Geopolitical Forecasting and Analysis Unit.",
+  "_about": "Country fact sheets for the profile panel. Values are shown exactly as written here. Keys must match the sheet's Location values. Source: 'Strategic profiles for platform incorporation' outline from the Geopolitical Forecasting and Advisory Unit.",
   "sources": "Population: Worldometer. GDP: World Bank. Military spending: SIPRI Milex.",
   "fields": [
     {
