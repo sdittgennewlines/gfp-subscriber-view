@@ -127,7 +127,7 @@ export function createOverview(ctx) {
   const summaryHtml = (week) => {
     const s = weekSummary(reports, week);
     return s
-      ? `<p>${esc(s.text)}</p><p class="ov-source"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)} ↗</a></p>`
+      ? `<p>${esc(s.text)}</p><p class="ov-source"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)} →</a></p>`
       : `<p class="placeholder">No Weekly Forecast Monitor was published for this week.</p>`;
   };
   const top = (week) => `

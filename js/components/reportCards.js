@@ -53,12 +53,12 @@ export const monthYear = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateStrin
  */
 export function weekSummary(reports, week) {
   const w = weeklyMonitorFor(reports, week);
-  if (w && w.summary) return { text: w.summary, source: `From the Weekly Forecast Monitor of ${monthDay(w.issued)}`, url: fileUrl(w.pdf) };
+  if (w && w.summary) return { text: w.summary, source: "Read the rest of this week's monitor", url: fileUrl(w.pdf) };
   const q = forecastOfWeek(reports, week);
-  if (q && q.summary) return { text: q.summary, source: `From the ${q.title}`, url: forecastUrl(q) };
+  if (q && q.summary) return { text: q.summary, source: `Read the rest of the ${q.kind === "annual" ? "annual" : "quarterly"} forecast`, url: forecastUrl(q) };
   return null;
 }
-const monthDay = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
 
 export function reportCards(reports, week) {
   const pod = reports.podcast[0];

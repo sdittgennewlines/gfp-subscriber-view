@@ -268,9 +268,11 @@ body { margin: 0; background: #FFFFFF; }
 .stat .s { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
 .stat button.link { background: none; border: none; padding: 0; font: inherit; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
 /* Overview: summary + reports, key figures, key incidents, then boxes in pairs. */
-.ov-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; margin-bottom: 24px; align-items: stretch; }
-.ov-top .cards { gap: 16px; }
-.ov-top .rcard { flex: 1 1 200px; }
+/* Overview top row: the analyst summary (two thirds) beside the week's report cards, stacked (one third). */
+.ov-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; margin-bottom: 24px; align-items: start; }
+.ov-top .cards { flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+.ov-top .rcard { flex: none; padding: 16px 18px; gap: 6px; }
+.ov-top .rcard .t { font-size: 17px; }
 .ov-summary { background: var(--wash-2); border: none; border-left: 4px solid var(--gold); }
 .ov-summary p { margin: 0; font-size: 16px; line-height: 1.7; }
 .ov-box { border: 1px solid var(--line); padding: 20px 22px; display: flex; flex-direction: column; margin-bottom: 24px; min-width: 0; }
