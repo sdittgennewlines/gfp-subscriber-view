@@ -18,7 +18,7 @@ const QUOTE_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
 function copyFor(tab, ctx) {
   const n = ctx.cfg.entities.filter((e) => e.level === "country").length;
   return {
-    overview: ["Weekly Global Forecast Overview", `The week at a glance: GSI movements, the incidents that drove them and the unit's analysis, across ${n} spotlight countries, four regions and two global themes.`],
+    overview: ["Weekly Global Forecast Overview", ""], // no intro, so this week's incidents show sooner
     map: ["Geopolitical Stability Index", `The GSI for ${n} spotlight countries, four regions and two global themes, updated every Friday by the Geopolitical Forecasting and Analysis Unit. <a href="#method" data-action="method">How GSI works</a>`],
     feed: ["Event Feed", `Every incident the unit has recorded and scored in ${ctx.gsi.latestWeek.slice(0, 4)}, searchable and filterable.`],
     reports: ["Reports", "Weekly Forecast Monitors, quarterly forecasts and podcast episodes from the Geopolitical Forecasting and Analysis Unit."],
@@ -50,7 +50,7 @@ export function createTitleBar(ctx) {
       <div class="title-block">
         <span class="eyebrow gold">GEOPOLITICAL FORECASTS · SUBSCRIBER</span>
         <h1>${title}</h1>
-        <p>${intro}</p>
+        ${intro ? `<p>${intro}</p>` : ""}
       </div>
       ${weekly ? `
       <div class="title-actions">

@@ -1,0 +1,24 @@
+# Saves a copy of each podcast episode's photo into the site (tools/fetch_podcast_photos.py).
+name: Podcast photos
+on:
+  push:
+    branches: [main]
+    paths: [data/reports.json, tools/fetch_podcast_photos.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - run: python tools/fetch_podcast_photos.py
+      - name: Commit new photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add img/podcast data/reports.json
+          git diff --cached --quiet || (git commit -m "Podcast photos: save copies into the site" && git push)

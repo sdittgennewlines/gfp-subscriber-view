@@ -317,3 +317,5 @@ p { margin: 0; }
 .latest .pbox-title { font-size: 17px; line-height: 22px; margin-bottom: 6px; }
 .latest .pbox-excerpt { font-size: 14px; line-height: 20px; }
 .latest .pod-all { margin-top: 4px; }
+.lede { font-size: 17px; line-height: 1.6; }
+.lede a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

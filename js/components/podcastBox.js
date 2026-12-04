@@ -25,8 +25,11 @@ export function podcastFor(reports, week) {
 /** The box's HTML. `kicker` is an optional small label above the title. */
 export function podcastBox(ep, { kicker = "" } = {}) {
   if (!ep) return "";
-  const photo = ep.image
-    ? `<img src="${esc(ep.image)}" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pbox-noimg',innerHTML:'GLOBAL<br>HOTSPOTS'}))">`
+  // ep.photo: our own copy (img/podcast, saved by tools/fetch_podcast_photos.py);
+  // the New Lines original only until that copy exists.
+  const src = ep.photo || ep.image;
+  const photo = src
+    ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pbox-noimg',innerHTML:'GLOBAL<br>HOTSPOTS'}))">`
     : `<span class="pbox-noimg">GLOBAL<br>HOTSPOTS</span>`; // a few episodes have no photo
   return `
     <a class="pbox" href="${esc(ep.url)}" target="_blank" rel="noopener">
