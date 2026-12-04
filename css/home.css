@@ -67,25 +67,33 @@ p { margin: 0; }
 .map-head .sub-head { margin: 0; }
 
 /* ---- 1. intro with the "Latest" rail */
-/* The intro box with the ship photo behind it. The photo fills the box; a white wash
-   fades it out behind the title (left) and into the page (bottom), so the text stays
-   easy to read and the photo shows most on the right. */
+/* The intro box. The ship photo sits behind the intro text only: it runs from the
+   box's left edge to the left edge of the "Latest" box (on phones, down to the top of
+   it) and fades to white toward that box, which covers the photo's right side. */
 .hero { position: relative; isolation: isolate; overflow: hidden; flex-direction: row; flex-wrap: wrap; gap: 32px 48px;
-  margin: 24px 0 0; padding: 56px 40px 52px; border-bottom: 0; background: #F4EFE6; }
-.hero-photo, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-photo { z-index: -2; }
-.hero-photo img { object-fit: cover; object-position: 62% 58%; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  margin: 24px 0 0; padding: 56px 40px 52px; border-bottom: 0; background: #fff; }
+.hero .intro-text { position: relative; z-index: 0; }
+/* Stretch past the intro column to the box's edges: the hero's padding on three sides,
+   the gap to the "Latest" box on the right. */
+.hero-photo { position: absolute; z-index: -1; top: -56px; bottom: -52px; left: -40px; right: -48px; overflow: hidden; }
+.hero-photo picture, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Drawn a little larger than the box and anchored at the top, so the ship sits low and to
+   the right, under the text rather than behind the buttons. */
+.hero-photo img { height: 128%; object-fit: cover; object-position: 22% 0; }
+/* Clear on the left, fading to white at the "Latest" box; a light wash keeps the title readable. */
+.hero-photo::after { content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.9) 34%, rgba(255,255,255,.5) 60%, rgba(255,255,255,.12) 100%),
-    linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(255,255,255,.65) 100%); }
-.photo-credit { position: absolute; right: 12px; bottom: 8px; font-size: 11px; letter-spacing: .2px; color: rgba(27,23,37,.6); }
+    linear-gradient(270deg, #fff 0%, rgba(255,255,255,.82) 14%, rgba(255,255,255,.3) 46%, rgba(255,255,255,0) 100%),
+    linear-gradient(90deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.25) 55%, rgba(255,255,255,0) 80%); }
+/* Buttons and the small print stay crisp over the photo. */
+.hero .btn.outline-dark { background: #fff; }
+.hero .trial-note { color: var(--ink); text-shadow: 0 0 8px #fff, 0 0 2px #fff; }
+.photo-credit { position: absolute; z-index: 1; left: 12px; bottom: 8px; font-size: 11px; letter-spacing: .2px; color: rgba(27,23,37,.6); }
 .intro-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .intro-text h1 { font-size: 56px; line-height: 1.1; }
 .lede { font-size: 20px; line-height: 1.6; max-width: 720px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
-.latest { flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; padding: 18px 24px 6px;
-  background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 12px 32px rgba(27,23,37,.12); }
+.latest { flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; background: #fff; }
 .latest-head { font-size: 12px; font-weight: 500; letter-spacing: 1.6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
 .latest-item { padding: 16px 0; border-bottom: 1px solid var(--line-light); display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
 .latest-item:last-child { border-bottom: 0; }
@@ -240,14 +248,22 @@ p { margin: 0; }
 .m-scale-ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--soft); }
 .m-cta { margin-top: 56px; }
 
+/* ---- stacked intro (the "Latest" box drops below the intro) */
+@media (max-width: 1000px) {
+  .latest { max-width: none; }
+  .hero-photo { right: -40px; bottom: -32px; } /* down to the "Latest" box */
+  .hero-photo img { height: 100%; object-position: 50% 70%; }
+  /* The text runs over the whole photo here: a stronger, even wash, fading to white at the "Latest" box. */
+  .hero-photo::after { background: linear-gradient(0deg, #fff 0%, rgba(255,255,255,.82) 14%, rgba(255,255,255,.62) 45%, rgba(255,255,255,.55) 100%); }
+}
+
 /* ---- narrow screens */
 @media (max-width: 700px) {
   .page { padding: 0 20px; }
   .intro-text h1 { font-size: 40px; }
   .latest { max-width: none; }
   .hero { padding: 36px 20px 40px; margin-left: -20px; margin-right: -20px; }
-  /* On phones the text runs over the whole photo: wash it evenly. */
-  .hero::before { background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.82) 60%, rgba(255,255,255,.7) 100%); }
+  .hero-photo { top: -36px; left: -20px; right: -20px; }
   .block-head h2 { font-size: 28px; }
   .m-hero h1 { font-size: 34px; }
   .m-text h2 { font-size: 26px; }
