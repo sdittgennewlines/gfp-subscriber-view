@@ -1,7 +1,7 @@
-Built 2026-12-07T16:48:51.800Z from CSV exports in exports
-Published 2511 incidents through 2026-12-04.
+Built 2026-12-07T16:57:24.952Z from CSV exports in exports
+Published 2513 incidents through 2026-12-04.
 
-Things to check in the sheet (28):
+Things to check in the sheet (27):
 - Row 154: "MENA" is ticked but "GSI MENA" has no number (not counted)
 - Row 156: "Global Climate" is ticked but "GSI Climate" has no number (not counted)
 - Row 188: "NATO" is ticked but "GSI NATO" has no number (not counted)
@@ -29,4 +29,3 @@ Things to check in the sheet (28):
 - Possible duplicate: "Volcanic eruption disrupts flights in Indonesia" (2026-09-06) appears more than once (types: Natural Disaster, Energy)
 - Possible duplicate: "Cuban delegation publicly confronts U.S. ambassador to U.N." (2026-10-19) appears more than once (types: Antagonistic rhetoric, Antagonistic rhetoric)
 - Possible duplicate: "Rubio calls on Cubans to work with the CIA to topple government" (2026-10-23) appears more than once (types: Antagonistic rhetoric, Antagonistic rhetoric)
-- 2 incident(s) dated after 2026-12-04 held back until the next update.
