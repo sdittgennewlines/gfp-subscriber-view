@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T16:57:24.979Z",
+  "generated": "2026-12-07T21:23:22.317Z",
   "week": "2026-12-04",
   "events": 35,
   "regions": [
@@ -17,7 +17,7 @@
     },
     {
       "key": "NATO",
-      "name": "NATO",
+      "name": "NATO/Russia/Ukraine",
       "value": -18,
       "band": "Low escalation"
     },

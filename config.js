@@ -100,7 +100,7 @@ export const CONFIG = {
       members: ["Morocco", "W. Sahara", "Algeria", "Tunisia", "Libya", "Egypt", "Israel", "Palestine", "Lebanon", "Syria", "Jordan", "Iraq", "Iran", "Saudi Arabia", "Yemen", "Oman", "United Arab Emirates", "Qatar", "Kuwait", "Turkey"]
     },
     {
-      key: "NATO", name: "NATO", level: "region", check: "NATO", score: "GSI NATO", label: [32, 57],
+      key: "NATO", name: "NATO/Russia/Ukraine", level: "region", check: "NATO", score: "GSI NATO", label: [32, 57],
       note: "NATO's members plus the rest of Europe, Ukraine, Belarus and Russia; drawn without the US and Canada (under US/Americas) and Turkey (under MENA), though they are members",
       members: ["Albania", "Austria", "Belarus", "Belgium", "Bosnia and Herz.", "Bulgaria", "Croatia", "Cyprus", "N. Cyprus", "Czechia", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Greenland", "Hungary", "Iceland", "Ireland", "Italy", "Kosovo", "Latvia", "Lithuania", "Luxembourg", "Moldova", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom"]
     },
@@ -229,7 +229,7 @@ export const CONFIG = {
       { name: "Energy", url: "#simulations-energy" }
     ],
     // The regional cards' headings (the four regions, by key).
-    regionLabels: { MENA: "Middle East & North Africa", NATO: "NATO, Russia & Ukraine", Americas: "US & Americas", Indopacific: "Indo-Pacific" },
+    regionLabels: { MENA: "Middle East & North Africa", NATO: "NATO/Russia/Ukraine", Americas: "US & Americas", Indopacific: "Indo-Pacific" },
     regionOrder: ["MENA", "NATO", "Americas", "Indopacific"],
     // Shown only if data/reports.json has no monitor or forecast summary yet
     // (normally the homepage uses the latest PDF's own SUMMARY / "at a Glance").

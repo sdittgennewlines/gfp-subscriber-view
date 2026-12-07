@@ -374,7 +374,7 @@ export function createWorldMap(ctx) {
 
     // 5. Caption.
     byId("mapNote").innerHTML = (regionMode
-      ? "Each region is shaded by its GSI for the week: the average score of the incidents our analysts tied to it. NATO covers all of Europe plus Ukraine, Belarus and Russia; the US and Canada are drawn under US/Americas."
+      ? "Each region is shaded by its GSI for the week: the average score of the incidents our analysts tied to it. NATO/Russia/Ukraine covers all of Europe plus Ukraine, Belarus and Russia; the US and Canada are drawn under US/Americas."
       : "Colour = the spotlight country's GSI for the week. Bubbles = incidents this week. Grey countries have incidents on record but no GSI; select one to read them.") +
       ` <b style="font-weight:500">Zoom</b> with + and −, a double-click, a pinch, or Ctrl/⌘ + scroll; drag to move. Zoomed in, bubbles show names and GSI.`;
   }
