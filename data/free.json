@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-04T18:45:18.997Z",
+  "generated": "2026-12-07T16:48:51.834Z",
   "week": "2026-12-04",
-  "events": 28,
+  "events": 35,
   "regions": [
     {
       "key": "Indopacific",
@@ -32,8 +32,8 @@
     {
       "key": "Energy",
       "name": "Global Energy",
-      "value": null,
-      "band": "No scored events"
+      "value": 10,
+      "band": "Low enhancement"
     },
     {
       "key": "Climate",
@@ -74,7 +74,7 @@
     {
       "key": "India",
       "name": "India",
-      "value": -15,
+      "value": -10,
       "band": "Low destabilization",
       "mapName": "India"
     },
@@ -88,29 +88,29 @@
     {
       "key": "Canada",
       "name": "Canada",
-      "value": null,
-      "band": "No scored events",
+      "value": -30,
+      "band": "Low/medium destabilization",
       "mapName": "Canada"
     },
     {
       "key": "DRC",
       "name": "DR Congo",
-      "value": null,
-      "band": "No scored events",
+      "value": -30,
+      "band": "Low/medium destabilization",
       "mapName": "Dem. Rep. Congo"
     },
     {
       "key": "Ethiopia",
       "name": "Ethiopia",
-      "value": null,
-      "band": "No scored events",
+      "value": -50,
+      "band": "Medium destabilization",
       "mapName": "Ethiopia"
     },
     {
       "key": "France",
       "name": "France",
-      "value": null,
-      "band": "No scored events",
+      "value": 10,
+      "band": "Low stabilization",
       "mapName": "France"
     },
     {
