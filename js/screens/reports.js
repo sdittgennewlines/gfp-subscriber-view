@@ -33,7 +33,9 @@ export function createReports(ctx) {
   onAction(el, {
     week: (b) => { store.set({ tab: "overview", week: b.dataset.week }); window.scrollTo({ top: 0 }); },
     all: () => { showAll = true; render(); },
-    allpods: () => { showAllPods = true; render(); }
+    allpods: () => { showAllPods = true; render(); },
+    // Buttons, not #links: the address's # holds the tab and week.
+    jump: (b) => byId(b.dataset.to)?.scrollIntoView({ behavior: "smooth", block: "start" })
   });
 
   /** One weekly monitor row: title, incident count, the two biggest country GSI values that week. */
@@ -70,13 +72,17 @@ export function createReports(ctx) {
     const weeks = [...gsi.weeks].reverse();
     const shown = showAll ? weeks : weeks.slice(0, WEEKS_SHOWN);
     el.innerHTML = `
+      <nav class="rep-jump" aria-label="Jump to a section">
+        <button class="btn" data-action="jump" data-to="rep-forecasts">Jump to Quarterly and Annual Reports ↓</button>
+        <button class="btn" data-action="jump" data-to="rep-podcast">Jump to Global Hotspots Podcasts ↓</button>
+      </nav>
       <div class="rep-section">
         <h2>Weekly Forecast Monitors</h2>
         <p style="margin:-4px 0 14px;font-size:14.5px;color:var(--ink-2)">The full weekly report behind each week's GSI, published every Friday. Each opens as a PDF.</p>
         <div class="rep-list">${shown.map(weekly).join("")}</div>
         ${!showAll && weeks.length > WEEKS_SHOWN ? `<button class="more" data-action="all">Show all ${weeks.length} weeks</button>` : ""}
       </div>
-      <div class="rep-section">
+      <div class="rep-section" id="rep-forecasts">
         <h2>Quarterly and annual forecasts</h2>
         <div class="rep-list">${reports.quarterly.map((q) => `
           <div class="rep-item">
@@ -91,7 +97,7 @@ export function createReports(ctx) {
             </span>
           </div>`).join("")}</div>
       </div>
-      <div class="rep-section">
+      <div class="rep-section" id="rep-podcast">
         <h2>Global Hotspots podcast</h2>
         <p style="margin:-4px 0 14px;font-size:14.5px;color:var(--ink-2)">The unit's weekly podcast. Each episode opens on the New Lines website.</p>
         <div class="pboxes">${[...reports.podcast].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, showAllPods ? undefined : PODCASTS_SHOWN).map((e) => podcastBox(e)).join("")}</div>
