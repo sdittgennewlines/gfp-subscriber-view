@@ -50,7 +50,7 @@ export function createReports(ctx) {
     const shared = wfm && wfm.week !== week;
     const title = wfm
       ? `<a class="t" href="${esc(fileUrl(wfm.pdf))}"${PDF}>${esc(reports.weeklyMonitor.label)}, ${longDate(week)} <span class="m">PDF ↗</span></a>`
-      : fc ? `<a class="t" href="${esc(safeUrl(forecastUrl(fc)))}"${fc.url ? "" : PDF}>${esc(fc.title)} <span class="m">${fc.url ? "READ ONLINE" : "PDF ↗"}</span></a>`
+      : fc ? `<a class="t" href="${esc(safeUrl(forecastUrl(fc)))}"${PDF}>${esc(fc.title)} <span class="m">PDF ↗</span></a>`
       : `<span class="t">${longDate(week)}</span>`;
     const note = fc ? "Forecast week: no Weekly Forecast Monitor" : !wfm ? "No monitor published for this week" : shared ? `Covered by the monitor of ${longDate(wfm.issued)}` : "";
     const sum = wfm && !shared ? wfm.summary : fc ? fc.summary : "";
@@ -87,13 +87,13 @@ export function createReports(ctx) {
         <div class="rep-list">${reports.quarterly.map((q) => `
           <div class="rep-item">
             <span style="display:flex;flex-direction:column;gap:4px;max-width:760px">
-              <a class="t" href="${esc(safeUrl(forecastUrl(q)))}"${q.url ? "" : PDF}>${esc(q.title)}</a>
+              <a class="t" href="${esc(safeUrl(forecastUrl(q)))}"${PDF}>${esc(q.title)}</a>
               <span class="m">${new Date(q.date + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</span>
               ${q.summary ? `<span class="rep-sum">${esc(q.summary)}</span>` : ""}
             </span>
             <span class="stats">
-              ${q.url ? `<a class="btn gold" href="${esc(safeUrl(q.url))}">Read online</a>` : ""}
-              <a class="btn${q.url ? "" : " gold"}" href="${esc(fileUrl(q.pdf))}"${PDF}>PDF</a>
+              <a class="btn gold" href="${esc(fileUrl(q.pdf))}"${PDF}>Full report (PDF)</a>
+              ${q.url ? `<a class="btn" href="${esc(safeUrl(q.url))}"${PDF}>Abridged version ↗</a>` : ""}
             </span>
           </div>`).join("")}</div>
       </div>

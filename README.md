@@ -16,7 +16,7 @@ The paywall, logins and subscriber accounts are **not** part of this code. IT ad
 - the weekly summary and the quarterly teaser (placeholders for now);
 - links to simulations and other New Lines monitors.
 
-Every Subscribe button opens the subscriber pop-up (board 2, "Paywall moment"). After one free view each of the full Weekly Forecast Monitor, a Quarterly Report and the interactive map, readers are asked to subscribe; there is no free trial. "Sign in" goes to the subscriber view (`index.html`).
+Every Subscribe button opens the subscriber pop-up (board 2, "Paywall moment"). Forecast reports link to their free abridged versions on the New Lines website, with "Log in to read the full report". After one free view each of the full Weekly Forecast Monitor and the interactive map, readers are asked to subscribe; there is no free trial. "Sign in" goes to the subscriber view (`index.html`).
 
 **It never loads the paid data.** It reads only:
 

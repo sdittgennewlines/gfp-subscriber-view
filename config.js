@@ -208,8 +208,9 @@ export const CONFIG = {
   home: {
     signInUrl: "index.html", // the subscriber view
     // Payment model (the paywall itself is IT's; these only set the page's words):
-    //   one free view each of the full Weekly Forecast Monitor, a Quarterly
-    //   Report and the interactive map; after that, a monthly subscription
+    //   one free view each of the full Weekly Forecast Monitor and the
+    //   interactive map (forecast reports: abridged versions free on the New
+    //   Lines website, full reports for subscribers; Dec 8); after that, a monthly subscription
     //   (no free trial, decided Dec 4). Students at studentSchool get a
     //   code for 6 months of discounted access, which then ends.
     price: "[PRICE]", // per month, shown in the pop-up

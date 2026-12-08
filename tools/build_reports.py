@@ -14,7 +14,7 @@ What it does
        forecast reports:         the publication month and the "at a Glance"
                                  paragraph.
   3. Writes data/reports.json, keeping its podcast entries and any web links
-     (url) already set for a forecast report.
+     (url: the abridged version on the New Lines website) already set for a forecast report.
 
 Gap weeks: at the end of every quarter there is a week with no Weekly
 Forecast Monitor, because that is the week the quarterly (or annual) forecast

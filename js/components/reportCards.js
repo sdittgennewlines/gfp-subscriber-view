@@ -30,7 +30,8 @@ export const weeklyMonitorFor = (reports, week) =>
 export const weeklyMonitorUrl = (reports, week) => fileUrl(weeklyMonitorFor(reports, week)?.pdf);
 
 /** A forecast report's link: its web page if it has one, otherwise its PDF. */
-export const forecastUrl = (q) => q.url || fileUrl(q.pdf);
+// Subscribers get the full report (PDF); q.url is the abridged version on the New Lines website.
+export const forecastUrl = (q) => (q.pdf ? fileUrl(q.pdf) : q.url);
 
 /**
  * The forecast published in a week, or null. At the end of each quarter there is
@@ -74,17 +75,17 @@ export function reportCards(reports, week) {
       <span class="t">${esc(title)}</span>
       <span class="m">${esc(meta)}</span>
     </a>`;
-  const forecastCard = (q, kind) => card(forecastUrl(q), kind, q.title, `${monthYear(q.date).toUpperCase()} · ${q.url ? "READ ONLINE" : "PDF"}`);
+  const forecastCard = (q, kind) => card(forecastUrl(q), kind, q.title, `${monthYear(q.date).toUpperCase()} · FULL REPORT (PDF)`);
   if (newForecast) {
     // The new forecast gets the most room: a large card filling the rest of the stack.
     const q = newForecast;
     return [pod, `
-    <a class="rcard rcard-feature" href="${esc(safeUrl(forecastUrl(q)))}"${q.url ? "" : ' target="_blank" rel="noopener"'}>
+    <a class="rcard rcard-feature" href="${esc(safeUrl(forecastUrl(q)))}" target="_blank" rel="noopener">
       <span class="k">NEW THIS WEEK · ${forecastKind(q)}</span>
       <span class="t">${esc(q.title)}</span>
       <span class="m">${monthYear(q.date).toUpperCase()}</span>
       <span class="d">No Weekly Forecast Monitor this week: the unit's ${q.kind === "annual" ? "annual" : "quarterly"} forecast takes its place.</span>
-      <span class="go">${q.url ? "Read the forecast" : "Read the forecast (PDF)"} →</span>
+      <span class="go">Read the full report (PDF) →</span>
     </a>`].join("");
   }
   return [

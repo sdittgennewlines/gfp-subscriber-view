@@ -157,6 +157,7 @@ function quarterly(reports) {
   $("f-q-title").textContent = q.title;
   $("f-q-date").textContent = monthYear(q.date);
   const link = $("f-q-link");
+  // The abridged version on the New Lines website; the full report is for subscribers.
   if (q.url) link.href = q.url; else pdfLink(link, q.pdf);
   const teaser = $("f-q-teaser");
   teaser.textContent = q.summary || H.quarterlyTeaser;
