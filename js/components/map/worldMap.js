@@ -9,13 +9,12 @@
  *   Regions & themes: each region's member countries are shaded by the
  *   region's GSI. The two global themes are cards above the map.
  *
- * BUBBLES (the number = incidents this week)
- *   Every country with incidents in the selected week gets a bubble with
- *   the count. For spotlight countries and regions the count is the
- *   incidents that make up the GSI; for other countries, the incidents
- *   located there. Zoomed in (config.mapZoom.detailFrom), bubbles also show
- *   the name and, where there is one, the GSI. The selected place always
- *   shows its name.
+ * BUBBLES (the number = the week's GSI)
+ *   Every spotlight country and region with scored incidents in the selected
+ *   week gets a small bubble with its GSI, in red (negative) or blue
+ *   (positive). Other countries with incidents but no GSI get a dot.
+ *   Zoomed in (config.mapZoom.detailFrom), bubbles also show the name. The
+ *   selected place always shows its name.
  *
  * ZOOM
  *   + / − / reset buttons, double-click, a pinch on touch screens, or
@@ -257,21 +256,23 @@ export function createWorldMap(ctx) {
 
   /**
    * Work out every bubble for a state. Each is one <button> in #mapBubbles.
-   *   far:  the incident count (and the name, for the selection and regions)
-   *   near: name · count · GSI
+   *   far:  the GSI (and the name, for the selection and regions); a dot for places with no GSI
+   *   near: name · GSI
    */
   function bubbleList(state) {
     const near = zoomLevel() >= cfg.mapZoom.detailFrom;
     const out = [];
-    const gsiBadge = (v) => `<span class="bv" style="background:${tint(v)};color:${ink(v)}">${fmt(v)}</span>`;
-    const label = (name, n, v, withGsi) =>
-      `<span class="bn">${esc(name)}</span>${n ? `<span class="bc">${n}</span>` : `<span class="bz">no incidents</span>`}${withGsi && v !== null ? gsiBadge(v) : ""}`;
+    // A GSI as a short number: "−50", "−36.7", "+10", "0".
+    const short = (v) => { const r = Math.round(v * 10) / 10; return r === 0 ? "0" : (r > 0 ? "+" : "−") + String(Math.abs(r)); };
+    const gsiBadge = (v) => `<span class="bv" style="background:${tint(v)};color:${ink(v)}">${short(v)}</span>`;
+    const label = (name, n, v) =>
+      `<span class="bn">${esc(name)}</span>${n && v !== null ? gsiBadge(v) : `<span class="bz">no incidents</span>`}`;
 
     if (state.level === "region") {
       for (const r of regions) {
         const { value: v, n } = gsi.value(r.key, state.week);
         const [x, y] = project(r.label);
-        out.push({ target: r.key, x, y, cls: "named", html: label(r.name, n, v, near), aria: `${r.name}: ${plural(n, "incident")} this week, GSI ${fmt(v)}` });
+        out.push({ target: r.key, x, y, cls: "named", html: label(r.name, n, v), aria: `${r.name}: ${plural(n, "incident")} this week, GSI ${fmt(v)}` });
       }
       return out;
     }
@@ -284,7 +285,7 @@ export function createWorldMap(ctx) {
       const [x, y] = chipPoint(e);
       out.push({
         target: e.key, x, y, cls: near || on ? "named" : "",
-        html: near || on ? label(e.name, n, v, near) : `<span class="bc">${n}</span>`,
+        html: near || on ? label(e.name, n, v) : `<span class="bv" style="color:${ink(v)}">${short(v)}</span>`,
         aria: `${e.name}: ${plural(n, "incident")} this week, GSI ${fmt(v)}`
       });
     }
@@ -298,8 +299,8 @@ export function createWorldMap(ctx) {
       const pt = placePoint(p);
       if (!pt) continue;
       out.push({
-        target: PLACE_PREFIX + p.name, x: pt[0], y: pt[1], cls: "other" + (near || on ? " named" : ""),
-        html: near || on ? label(p.name, n, null, false) : `<span class="bc">${n}</span>`,
+        target: PLACE_PREFIX + p.name, x: pt[0], y: pt[1], cls: "other" + (near || on ? " named" : " dot"),
+        html: near || on ? `<span class="bn">${esc(p.name)}</span>` : "",
         aria: `${p.name}: ${plural(n, "incident")} this week, no GSI`
       });
     }
@@ -375,8 +376,8 @@ export function createWorldMap(ctx) {
     // 5. Caption.
     byId("mapNote").innerHTML = (regionMode
       ? "Each region is shaded by its GSI for the week: the average score of the incidents our analysts tied to it. NATO/Russia/Ukraine covers all of Europe plus Ukraine, Belarus and Russia; the US and Canada are drawn under US/Americas."
-      : "Colour = the spotlight country's GSI for the week. Bubbles = incidents this week. Grey countries have incidents on record but no GSI; select one to read them.") +
-      ` <b style="font-weight:500">Zoom</b> with + and −, a double-click, a pinch, or Ctrl/⌘ + scroll; drag to move. Zoomed in, bubbles show names and GSI.`;
+      : "Colour and number = the spotlight country's GSI for the week. A dot marks a country outside the spotlight with incidents this week (no GSI); select it to read them.") +
+      ` <b style="font-weight:500">Zoom</b> with + and −, a double-click, a pinch, or Ctrl/⌘ + scroll; drag to move. Zoomed in, bubbles show names.`;
   }
 
   /* =========================================================== EXPORT */
@@ -393,7 +394,7 @@ export function createWorldMap(ctx) {
     const labels = (regionMode ? regions : countries).map((e) => {
       const { value: v, n } = gsi.value(e.key, state.week);
       const [x, y] = regionMode ? project(e.label) : chipPoint(e);
-      const text = `${e.name} ${fmtInt(v)}${n ? ` (${n})` : ""}`;
+      const text = `${e.name} ${n ? fmtInt(v) : "–"}`;
       const w = text.length * 6.4 + 14;
       return `<g transform="translate(${x},${y + top})"><rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="11" fill="#FFFFFF" stroke="#BDB9C2"/><text text-anchor="middle" y="4" font-size="11" font-weight="700" fill="${ink(v)}">${xml(text)}</text></g>`;
     }).join("");
@@ -405,10 +406,10 @@ export function createWorldMap(ctx) {
       <text x="0" y="30" font-size="24" font-family="Georgia, serif" font-weight="700" fill="#1B1725">${xml(title)}</text>
       <text x="0" y="54" font-size="14" fill="#3E3A46">${xml(weekLabel(state.week, { upper: false }))} · New Lines Institute, Geopolitical Forecasting and Advisory Unit</text>
       <g transform="translate(0,${top})">${shapes}</g>${labels}
-      <text x="0" y="${legendY + 10}" font-size="12" fill="#3E3A46">Destabilizing</text>${swatches}
-      <text x="${120 + cfg.scale.length * 28 + 6}" y="${legendY + 10}" font-size="12" fill="#3E3A46">Stabilizing</text>
+      <text x="0" y="${legendY + 10}" font-size="12" fill="#3E3A46">${regionMode ? "Escalation" : "Destabilizing"}</text>${swatches}
+      <text x="${120 + cfg.scale.length * 28 + 6}" y="${legendY + 10}" font-size="12" fill="#3E3A46">${regionMode ? "De-escalation" : "Stabilizing"}</text>
       <text x="${W}" y="${legendY + 10}" font-size="12" fill="#3E3A46" text-anchor="end">${xml(cfg.copyright)}</text>
-      <text x="0" y="${legendY + 40}" font-size="11" fill="#5E5A66">GSI = average score of the week's incidents tied to each ${regionMode ? "region" : "country"}, −100 to +100; (n) = incidents this week. Map: Natural Earth.</text>
+      <text x="0" y="${legendY + 40}" font-size="11" fill="#5E5A66">GSI = average score of the week's incidents tied to each ${regionMode ? "region" : "country"}, −100 to +100. Map: Natural Earth.</text>
     </svg>`;
     const name = `gsi-map-${regionMode ? "regions" : "countries"}-${state.week}`;
     downloadSvgAsPng(out, W + 2 * M, totalH + M, `${slug(name)}.png`);

@@ -123,6 +123,9 @@ export function createProfilePanel(ctx) {
       <span class="name">${esc(d.name)}</span>
     </div>`;
 
+  // The words under −100 and +100, by what the GSI is for.
+  const ENDS = { country: ["Destabilization", "Stabilization"], region: ["Escalation", "De-escalation"], theme: ["Disruption", "Enhancement"] };
+
   function gsiBox(key, state) {
     const { value: v, n } = gsi.value(key, state.week);
     const prev = gsi.value(key, addDays(state.week, -7)).value;
@@ -136,7 +139,7 @@ export function createProfilePanel(ctx) {
         <span class="band" style="background:${tint(v)};color:${ink(v)}">${band(v, gsi.entity(key).level)}</span>
         <span class="chg">${change}${v !== null ? ` Based on ${plural(n, "incident")}.` : ""}</span>
         <div class="scale-bar"><div class="grad"></div>${v !== null ? `<div class="mark" style="left:${(v + 100) / 2}%"></div>` : ""}</div>
-        <div class="scale-ends"><span>−100</span><span>Status quo</span><span>+100</span></div>
+        <div class="scale-ends"><span>−100<i>${ENDS[gsi.entity(key).level][0]}</i></span><span>Status quo</span><span>+100<i>${ENDS[gsi.entity(key).level][1]}</i></span></div>
       </div>`;
   }
 
