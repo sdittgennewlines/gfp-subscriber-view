@@ -21,7 +21,7 @@ function copyFor(tab, ctx) {
     overview: ["Weekly Global Forecast Overview", ""], // no intro, so this week's incidents show sooner
     map: ["Geopolitical Stability Index", `The GSI for ${n} spotlight countries, four regions and two global themes, updated every Friday by the Geopolitical Forecasting and Advisory Unit. <a href="#method" data-action="method">How GSI works</a>`],
     feed: ["Event Feed", `Every incident the unit has recorded and scored in ${ctx.gsi.latestWeek.slice(0, 4)}, searchable and filterable.`],
-    reports: ["Reports", "Weekly Forecast Monitors, quarterly forecasts and podcast episodes from the Geopolitical Forecasting and Advisory Unit."],
+    reports: ["Reports", `<a href="#" class="jump-link" data-action="jump" data-to="rep-weekly">Weekly Forecast Monitors</a>, <a href="#" class="jump-link" data-action="jump" data-to="rep-forecasts">Quarterly and Annual Forecasts</a>, and <a href="#" class="jump-link" data-action="jump" data-to="rep-podcast">Global Hotspots Podcasts</a> from the Geopolitical Forecasting and Advisory Unit.`],
     alerts: ["Alerts", "Get notified when a country, region or theme crosses a threshold, or when a severe incident is recorded."]
   }[tab];
 }
@@ -36,6 +36,8 @@ export function createTitleBar(ctx) {
     prev: () => store.set({ week: addDays(store.get().week, -7), ev: null }),
     next: () => store.set({ week: addDays(store.get().week, 7), ev: null }),
     cite: () => store.set({ cite: "page" }),
+    // Links in the Reports intro to the sections below (scrolls; the address's # holds the tab).
+    jump: (a, ev) => { ev.preventDefault(); byId(a.dataset.to)?.scrollIntoView({ behavior: "smooth", block: "start" }); },
     method: (a, ev) => {
       ev.preventDefault();
       const d = byId("method")?.querySelector("details");

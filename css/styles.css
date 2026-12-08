@@ -480,3 +480,5 @@ body { margin: 0; background: #FFFFFF; }
 .rcard-feature .d { font-size: 14.5px; line-height: 1.55; color: var(--ink-2, #3B3842); }
 .rcard-feature .go { margin-top: auto; font-size: 14px; font-weight: 500; color: var(--gold-text, #7A6528); }
 .rcard-feature:hover .go { text-decoration: underline; }
+.title-block .jump-link { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.title-block .jump-link:hover { color: var(--gold-text, #7A6528); }

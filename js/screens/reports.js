@@ -76,7 +76,7 @@ export function createReports(ctx) {
         <button class="btn" data-action="jump" data-to="rep-forecasts">Jump to Quarterly and Annual Reports ↓</button>
         <button class="btn" data-action="jump" data-to="rep-podcast">Jump to Global Hotspots Podcasts ↓</button>
       </nav>
-      <div class="rep-section">
+      <div class="rep-section" id="rep-weekly">
         <h2>Weekly Forecast Monitors</h2>
         <p style="margin:-4px 0 14px;font-size:14.5px;color:var(--ink-2)">The full weekly report behind each week's GSI, published every Friday. Each opens as a PDF.</p>
         <div class="rep-list">${shown.map(weekly).join("")}</div>
