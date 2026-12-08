@@ -348,7 +348,7 @@ p { margin: 0; }
 
 /* Our partners: a strip of logos above the other monitors */
 .partners { max-width: var(--max, 1280px); margin: 0 auto; padding: 36px 40px 8px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.partner-logos { list-style: none; margin: 0; padding: 22px 0; width: 100%; display: flex; justify-content: center; align-items: center; gap: 72px; flex-wrap: wrap; border-top: 1px solid var(--line, #DCDAD3); border-bottom: 1px solid var(--line, #DCDAD3); }
+.partner-logos { list-style: none; margin: 0; padding: 6px 0 14px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 72px; flex-wrap: wrap; }
 .partner-logos li { display: flex; align-items: center; }
 .partner-logos .p-3dm { height: 76px; width: auto; }
 .partner-logos .p-wp { height: 34px; width: auto; }
@@ -359,3 +359,9 @@ p { margin: 0; }
   .partner-logos { gap: 28px 40px; }
   .partner-logos .p-3dm { height: 60px; } .partner-logos .p-wp { height: 28px; } .partner-logos .p-mantis img { height: 46px; width: 46px; } .partner-logos .p-mantis { font-size: 17px; }
 }
+/* The label sits between two short rules, so the strip needs no lines of its own */
+.partners .kicker { display: flex; align-items: center; gap: 16px; }
+.partners .kicker::before, .partners .kicker::after { content: ""; width: 48px; height: 1px; background: var(--gold, #BFA359); }
+/* One divider: the section above runs straight into the partners strip, which closes with the usual section line */
+.block:has(+ .partners) { border-bottom: 0; padding-bottom: 16px; }
+.partners { border-bottom: 1px solid var(--line); padding-bottom: 40px; }
