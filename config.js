@@ -240,19 +240,12 @@ export const CONFIG = {
     // data/reports.json → podcast; this is the page listing every episode.
     podcastAllUrl: "https://newlinesinstitute.org/article_type/podcasts/", // all podcasts on the New Lines website
     quarterlyTeaser: "[Teaser excerpt from the quarterly forecast, chosen by the analyst team: one or two paragraphs that show what the full forecast covers.]",
-    // Other New Lines monitors. A monitor with no url is shown as "Coming soon".
-        monitors: [
-      { program: "Central Asia Center", name: "S7+ Central Asia Monitor", description: "Track the influence of the U.S., Russia, China, and the S7 countries in Central Asia.", url: "https://newlinesinstitute.org/s7-central-asia-monitor/" },
-      { program: "Mass Atrocities and International Law", name: "Mass Atrocities Monitor", description: "Comprehensively track and analyze mass atrocities around the world as they happen.", url: "" },
-      { program: "Gender, Peace & Security", name: "Gender Equity Tracker", description: "Track gender equity developments in the U.S.", url: "" }
-    ]
   },
 
   /* ======================================================== PLACEHOLDERS */
 
   // Everything below is a placeholder until the real links exist.
   subscriberName: "[SUBSCRIBER NAME]",
-  monitorsHubUrl: "#monitors",
 
   // Where citations and share links point. "" = the address of the page
   // the reader is on (right for the demo; set the real URL once it's live).
@@ -264,21 +257,11 @@ export const CONFIG = {
     platform: "Geopolitical Stability Index (GSI)"
   },
 
-  // Cross-links to other New Lines monitors, shown on matching events.
-  // Placeholder: tags incidents in `places` whose title contains one of
-  // `titleIncludes` (the mockup's example: the drone strike in Abyei).
-  // Once the sheet has a column for this, match on that instead
+  // Cross-links to other New Lines monitors, shown on matching events. Empty
+  // for now: the GSI pages don't point to other monitors (Dec 9).
+  // Each entry: { monitor, places, titleIncludes, text, cta, url }
   // (see crossLinkFor in js/components/eventDetail.js).
-  crossLinks: [
-    {
-      monitor: "Mass Atrocities Monitor",
-      places: ["Sudan"],
-      titleIncludes: ["Abyei"],
-      text: "This event is documented on the Mass Atrocities Monitor.",
-      cta: "See incident on the Mass Atrocities Monitor ↗",
-      url: "#mass-atrocities-monitor"
-    }
-  ],
+  crossLinks: [],
 
   // "Related New Lines work": shown only where there is some.
   //   incidents: by incident ID (in the master, the "Related New Lines link" column

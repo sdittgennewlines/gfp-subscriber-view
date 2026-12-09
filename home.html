@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
 <!-- Start fetching the background photo right away (modern browsers take the AVIF) -->
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/home/ship-960.avif 960w, img/home/ship-1600.avif 1600w, img/home/ship-2400.avif 2400w" imagesizes="(max-width: 1000px) 100vw, 860px" fetchpriority="high">
-<link rel="stylesheet" href="css/home.css?v=90c2100bd6">
+<link rel="stylesheet" href="css/home.css?v=4c7689be5a">
 <!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
 <script type="importmap">
 {
   "imports": {
-    "./config.js": "./config.js?v=8e89c19b66",
+    "./config.js": "./config.js?v=d44679a52d",
     "./js/actions/cite.js": "./js/actions/cite.js?v=25c8b9803e",
     "./js/actions/download.js": "./js/actions/download.js?v=141e838971",
     "./js/actions/exportDialog.js": "./js/actions/exportDialog.js?v=76c9953db2",
@@ -37,6 +37,7 @@
     "./js/data/load.js": "./js/data/load.js?v=66c2bfa8cf",
     "./js/data/normalize.js": "./js/data/normalize.js?v=a00c221bf4",
     "./js/export/pngCharts.js": "./js/export/pngCharts.js?v=c5131af39f",
+    "./js/latest.js": "./js/latest.js?v=94503b8ae1",
     "./js/lib/csv.js": "./js/lib/csv.js?v=fe8a8a8ce2",
     "./js/lib/xlsx.js": "./js/lib/xlsx.js?v=aab74dbfc3",
     "./js/lib/zip.js": "./js/lib/zip.js?v=94f5591fd4",
@@ -95,10 +96,15 @@
   <nav class="sub-nav" aria-label="Geopolitical Forecasts">
     <span class="crumbs"><a href="#">INITIATIVES</a><span class="gold" aria-hidden="true">|</span><b>GEOPOLITICAL FORECASTS</b></span>
     <span class="sub-links">
-      <a href="#platform">THE GSI</a>
+      <span class="nav-drop">
+        <a href="#gsi" aria-haspopup="true">GEOPOLITICAL STABILITY INDEX (GSI) <span class="caret" aria-hidden="true">▾</span></a>
+        <span class="drop" role="menu">
+          <a href="#gsi" role="menuitem">This week's GSI</a>
+          <a id="f-nav-map" href="index.html" role="menuitem">Explore the map</a>
+          <a id="f-nav-method" href="methodology.html" role="menuitem">GSI methodology</a>
+        </span>
+      </span>
       <a href="#simulations">SIMULATIONS</a>
-      <a id="f-nav-method" href="#">GSI METHODOLOGY</a>
-      <a id="f-nav-monitors" href="#monitors">ALL NEW LINES MONITORS</a>
     </span>
   </nav>
 
@@ -121,21 +127,19 @@
       <h1>Geopolitical Forecasts</h1>
       <p class="lede">The New Lines Geopolitical Forecasting and Advisory Unit (GFAU) forecasts geopolitical hotspots around the world and their global connectivity implications through the Weekly Forecast Monitor, the Global Hotspots podcast, Quarterly and Annual Forecast Reports, and the Geopolitical Stability Index (GSI). For briefings, simulations and training, contact <a href="mailto:comms@newlinesinstitute.org">comms@newlinesinstitute.org</a>.</p>
       <div class="hero-actions">
-        <a class="btn gold" data-subscribe href="#">SUBSCRIBE</a>
-        <a class="btn outline-dark" data-signin href="index.html">SUBSCRIBER SIGN IN</a>
-        <span class="sub-note">Monthly subscription. Cancel anytime.</span>
+        <a class="btn gold" href="latest.html">VIEW THE LATEST REPORT →</a>
       </div>
     </div>
 
     <aside class="latest" aria-label="Latest publications">
       <span class="latest-head">LATEST</span>
 
-      <!-- The latest Weekly Forecast Monitor: its opening paragraph (global overview) is free -->
+      <!-- The latest Weekly Forecast Monitor: its opening paragraph, and a link to the preview page (latest.html) -->
       <article class="latest-item">
         <span class="kicker">WEEKLY FORECAST MONITOR · <span id="f-wfm-date"></span></span>
         <h2 id="f-wfm-title">This week</h2>
         <p class="summary clamp" id="f-summary"></p>
-        <a class="latest-link" id="f-wfm-link" href="#">Read the full monitor <span class="free-tag">1 FREE VIEW</span> →</a>
+        <a class="latest-link" id="f-wfm-link" href="latest.html">Read the monitor →</a>
       </article>
 
       <!-- The latest Global Hotspots Podcast episode (free), in the New Lines website's box style -->
@@ -145,14 +149,14 @@
         <a class="pod-all" id="f-pod-all" href="#">All episodes →</a>
       </div>
 
-      <!-- A small live map of this week's GSI, opening the interactive map (1 free view) -->
+      <!-- A small live map of this week's GSI, opening the interactive map -->
       <a class="latest-item map-card" id="f-map-card" href="index.html">
         <span class="kicker">GEOPOLITICAL STABILITY INDEX</span>
         <span class="mini-map">
           <span id="f-mini-map" aria-hidden="true"></span>
           <span class="map-card-cta">Explore the Geopolitical Stability Index <span aria-hidden="true">→</span></span>
         </span>
-        <span class="map-card-meta"><span><b id="f-events">–</b> events scored this week</span><span class="free-tag">1 FREE VIEW</span></span>
+        <span class="map-card-meta"><span><b id="f-events">–</b> events scored this week</span></span>
       </a>
     </aside>
   </section>
@@ -169,8 +173,7 @@
           <li>Every Weekly Forecast Monitor and Quarterly Report</li>
         </ul>
         <div class="product-actions">
-          <a class="btn gold" data-subscribe href="#">SUBSCRIBE</a>
-          <a class="text-link light" href="#gsi">See this week's GSI ↓</a>
+          <a class="btn gold" href="#gsi">EXPLORE THE GSI ↓</a>
         </div>
       </article>
 
@@ -182,7 +185,6 @@
           <div class="arrow-list" id="f-simulations"></div>
         <div class="product-actions">
           <a class="btn dark" id="f-sim-explore" href="#">EXPLORE OUR SIMULATIONS</a>
-          <a class="text-link" id="f-sim-request" href="#">Request a custom simulation →</a>
         </div>
       </article>
 
@@ -192,8 +194,7 @@
         <span class="meta" id="f-q-date"></span>
         <p class="teaser clamp" id="f-q-teaser"></p>
         <div class="product-actions">
-          <a class="btn outline-dark" id="f-q-link" href="#">READ THE ABRIDGED REPORT →</a>
-          <a class="small-link" data-signin href="index.html">Log in to read the full report</a>
+          <a class="btn outline-dark" id="f-q-link" href="#">READ THE REPORT →</a>
         </div>
       </article>
     </div>
@@ -228,20 +229,17 @@
     </div>
     <div class="sub-band">
       <div class="sub-band-text">
-        <span class="lock-kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>FOR SUBSCRIBERS</span>
+        <span class="lock-kicker">GO DEEPER</span>
         <h3>Explore GSI history, thousands of incidents, and the full map</h3>
         <ul class="icon-list two-col">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Country profiles and drill-downs for all <span data-count-countries>17</span> spotlight countries</span></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg><span>Week-by-week GSI history for every country we cover</span></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h10M5 20h7"/></svg><span>Thousands of significant events, curated and scored by our analysts</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>The full Weekly Forecast Monitor and Quarterly Reports</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A6528" stroke-width="1.6" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span>Every Weekly Forecast Monitor and Quarterly Report</span></li>
         </ul>
       </div>
       <div class="sub-band-actions">
-        <a class="btn gold" id="f-map-free" href="index.html">EXPLORE THE FULL MAP <span class="free-tag on-gold">1 FREE VIEW</span></a>
-        <a class="btn outline-dark" data-subscribe href="#">SUBSCRIBE</a>
-        <span class="sub-note">Monthly subscription. Cancel anytime.</span>
-        <a class="small-link" data-signin href="index.html">Already a subscriber? Sign in</a>
+        <a class="btn gold" id="f-map-free" href="index.html">EXPLORE THE MAP →</a>
       </div>
     </div>
   </section>
@@ -256,20 +254,7 @@
     </ul>
   </section>
 
-  <!-- 4. Other New Lines monitors -->
-  <section class="block" id="monitors">
-    <div class="block-head">
-      <div>
-        <span class="kicker">MORE FROM NEW LINES</span>
-        <h2>Monitors across the Institute</h2>
-        <p>Data-driven monitors built by New Lines portfolios, each housed with the program that runs it.</p>
-      </div>
-      <a class="btn outline-dark small" id="f-monitors-all" href="#">SEE ALL MONITORS →</a>
-    </div>
-    <div class="monitors" id="f-monitors"></div>
-  </section>
-
-  <!-- 5. Institutional plans -->
+  <!-- 4. Institutional plans -->
   <section class="team">
     <div>
       <h2>Bring Geopolitical Forecasts to your team</h2>
@@ -286,7 +271,7 @@
 <footer class="site-foot">
   <div class="foot-inner">
     <span class="foot-name"><span>NEW LINES INSTITUTE</span><small>1660 L Street NW, Suite 450, Washington, D.C.</small></span>
-    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a href="#monitors">MONITORS</a><a data-contact href="#contact">CONTACT US</a></nav>
+    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a data-contact href="#contact">CONTACT US</a></nav>
   </div>
 </footer>
 
@@ -353,6 +338,6 @@
   </div>
 </dialog>
 
-<script type="module" src="js/home.js?v=57f162a47e"></script>
+<script type="module" src="js/home.js?v=83d4b5100d"></script>
 </body>
 </html>

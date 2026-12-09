@@ -43,9 +43,6 @@ function links() {
   contactForm();
   document.querySelectorAll(".method-link, #f-nav-method").forEach((a) => (a.href = H.methodologyUrl));
   $("f-sim-explore").href = H.simulationsUrl;
-  $("f-sim-request").href = H.simulationRequestUrl;
-  $("f-monitors-all").href = CONFIG.monitorsHubUrl;
-  $("f-nav-monitors").href = CONFIG.monitorsHubUrl;
   $("f-price").textContent = H.price;
   $("f-student-school").textContent = H.studentSchool;
   $("f-map-free").href = H.mapUrl;
@@ -60,15 +57,6 @@ function links() {
 
 function lists() {
   $("f-simulations").innerHTML = H.simulations.map((s) => `<a href="${esc(s.url)}">${esc(s.name)}</a>`).join("");
-  // A monitor with a link opens it; one without is marked "Coming soon".
-  $("f-monitors").innerHTML = H.monitors.map((m) => {
-    const inner = `
-      <span class="program">${esc(m.program)}</span>
-      <span class="name">${esc(m.name)}</span>
-      <span class="desc${m.description.startsWith("[") ? " placeholder" : ""}">${esc(m.description)}</span>
-      <span class="cta">${m.url ? "OPEN MONITOR →" : "COMING SOON"}</span>`;
-    return m.url ? `<a class="monitor" href="${esc(m.url)}">${inner}</a>` : `<div class="monitor soon">${inner}</div>`;
-  }).join("");
 
   // The colour scale under the map heading.
   $("f-scale").innerHTML = `<span class="end">Destabilizing</span>${CONFIG.scale.map((s) => `<i style="background:${s.fill}" title="${esc(s.label)}"></i>`).join("")}<span class="end">Stabilizing</span>`;
@@ -138,7 +126,7 @@ function weeklyMonitor(reports) {
   $("f-wfm-date").textContent = slashDate(w.issued);
   summary.textContent = w.summary || H.weeklySummary;
   summary.classList.toggle("placeholder", !w.summary);
-  pdfLink($("f-wfm-link"), w.pdf);
+  // The link goes to the preview page (latest.html), which leads to the full monitor.
 }
 
 /** "Nov 21 – Dec 4" */

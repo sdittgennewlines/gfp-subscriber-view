@@ -381,3 +381,44 @@ p { margin: 0; }
 .contact-form :focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .contact-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted, #5E5A66); margin-top: 4px; }
 @media (max-width: 600px) { #contact { padding: 32px 22px; } .contact-form { grid-template-columns: 1fr; } }
+
+/* Top bar: the GSI item with its menu (This week's GSI, Explore the map, GSI methodology) */
+.nav-drop { position: relative; display: inline-flex; }
+.nav-drop .caret { font-size: 10px; margin-left: 2px; }
+.nav-drop .drop { display: none; position: absolute; top: 100%; left: 0; z-index: 20; min-width: 220px; padding: 8px 0; margin-top: 6px; background: #fff; border: 1px solid var(--line, #DCDAD3); border-top: 3px solid var(--gold, #BFA359); box-shadow: 0 10px 24px rgba(27,23,37,.12); flex-direction: column; }
+.nav-drop .drop::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* keeps the menu open while the pointer moves into it */
+.nav-drop:hover .drop, .nav-drop:focus-within .drop { display: flex; }
+.nav-drop .drop a { padding: 9px 16px; font-size: 13px; letter-spacing: .3px; text-transform: none; white-space: nowrap; }
+.nav-drop .drop a:hover { background: var(--wash, #F1F0EC); }
+
+/* ---- latest.html: the latest Weekly Forecast Monitor, previewed */
+.wfm { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; position: relative; }
+.wfm-head { display: flex; flex-direction: column; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
+.wfm-head h1 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.15; }
+.wfm .byline { font-size: 14px; color: var(--muted, #5E5A66); }
+.wfm-summary { font-family: var(--serif); font-size: 21px; line-height: 1.6; margin: 28px 0 32px; color: var(--ink); }
+.wfm-gsi { display: flex; flex-direction: column; gap: 12px; background: var(--wash, #F1F0EC); border-top: 3px solid var(--gold); padding: 18px 20px; margin-bottom: 36px; }
+.wfm-gsi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.wfm-reg { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2, #3B3842); }
+.wfm-reg b { font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--ink); }
+.wfm-reg.neg b { color: #A23A2E; } .wfm-reg.pos b { color: #2F5E9E; }
+.wfm-part { font-family: var(--serif); font-weight: 400; font-size: 28px; margin-bottom: 8px; }
+.wfm-sec h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 22px 0 10px; }
+.wfm-sec p { font-size: 17.5px; line-height: 1.75; font-weight: 300; margin-bottom: 14px; }
+/* the last section shown fades into the prompt */
+.wfm-sec.fade { position: relative; max-height: 230px; overflow: hidden; }
+.wfm-sec.fade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 55%, #fff 92%); }
+.wfm-gate { position: relative; margin-top: -40px; padding: 34px 36px; background: #fff; border: 1px solid var(--line, #DCDAD3); border-top: 4px solid var(--gold); box-shadow: 0 -24px 40px rgba(255,255,255,.9), 0 12px 30px rgba(27,23,37,.08); display: flex; flex-direction: column; gap: 12px; }
+.wfm-gate h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.25; }
+.wfm-gate p { font-size: 16px; line-height: 1.6; color: var(--ink-2, #3B3842); }
+.wfm-more { list-style: none; padding: 0; margin: 4px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+.wfm-more li { font-size: 13px; padding: 5px 10px; border: 1px solid var(--line, #DCDAD3); color: var(--ink-2, #3B3842); }
+.wfm-more li::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--gold); margin: 0 7px 1px 0; }
+.gate-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+@media (max-width: 700px) {
+  .wfm { padding: 36px 20px 56px; }
+  .wfm-head h1 { font-size: 32px; }
+  .wfm-summary { font-size: 18.5px; }
+  .wfm-gsi-row { grid-template-columns: repeat(2, 1fr); }
+  .wfm-gate { padding: 26px 22px; }
+}

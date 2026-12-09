@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="css/home.css?v=90c2100bd6">
+<link rel="stylesheet" href="css/home.css?v=4c7689be5a">
 <!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
 <script type="importmap">
 {
   "imports": {
-    "./config.js": "./config.js?v=8e89c19b66",
+    "./config.js": "./config.js?v=d44679a52d",
     "./js/actions/cite.js": "./js/actions/cite.js?v=25c8b9803e",
     "./js/actions/download.js": "./js/actions/download.js?v=141e838971",
     "./js/actions/exportDialog.js": "./js/actions/exportDialog.js?v=76c9953db2",
@@ -35,7 +35,8 @@
     "./js/data/load.js": "./js/data/load.js?v=66c2bfa8cf",
     "./js/data/normalize.js": "./js/data/normalize.js?v=a00c221bf4",
     "./js/export/pngCharts.js": "./js/export/pngCharts.js?v=c5131af39f",
-    "./js/home.js": "./js/home.js?v=57f162a47e",
+    "./js/home.js": "./js/home.js?v=83d4b5100d",
+    "./js/latest.js": "./js/latest.js?v=94503b8ae1",
     "./js/lib/csv.js": "./js/lib/csv.js?v=fe8a8a8ce2",
     "./js/lib/xlsx.js": "./js/lib/xlsx.js?v=aab74dbfc3",
     "./js/lib/zip.js": "./js/lib/zip.js?v=94f5591fd4",
@@ -87,10 +88,15 @@
   <nav class="sub-nav" aria-label="Geopolitical Forecasts">
     <span class="crumbs"><a href="#">INITIATIVES</a><span class="gold" aria-hidden="true">|</span><a href="home.html">GEOPOLITICAL FORECASTS</a><span class="gold" aria-hidden="true">|</span><b>GSI METHODOLOGY</b></span>
     <span class="sub-links">
-      <a href="home.html#platform">THE GSI</a>
+      <span class="nav-drop">
+        <a href="home.html#gsi" aria-haspopup="true"><b>GEOPOLITICAL STABILITY INDEX (GSI)</b> <span class="caret" aria-hidden="true">▾</span></a>
+        <span class="drop" role="menu">
+          <a href="home.html#gsi" role="menuitem">This week's GSI</a>
+          <a href="index.html" role="menuitem">Explore the map</a>
+          <a href="methodology.html" role="menuitem" aria-current="page">GSI methodology</a>
+        </span>
+      </span>
       <a href="home.html#simulations">SIMULATIONS</a>
-      <a href="methodology.html" aria-current="page"><b>GSI METHODOLOGY</b></a>
-      <a href="home.html#monitors">ALL NEW LINES MONITORS</a>
     </span>
   </nav>
 
@@ -208,7 +214,7 @@
 <footer class="site-foot">
   <div class="foot-inner">
     <span class="foot-name"><span>NEW LINES INSTITUTE</span><small>1660 L Street NW, Suite 450, Washington, D.C.</small></span>
-    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a href="home.html#monitors">MONITORS</a><a href="home.html#contact">CONTACT US</a></nav>
+    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a href="home.html#contact">CONTACT US</a></nav>
   </div>
 </footer>
 

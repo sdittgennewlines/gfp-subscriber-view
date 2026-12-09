@@ -13,7 +13,7 @@
  *   when a file changes, its address changes, so the browser must fetch the
  *   new one; unchanged files keep their address and stay cached.
  *
- * WHAT IT CHANGES (in index.html and home.html; see PAGES below)
+ * WHAT IT CHANGES (in every page listed in PAGES below)
  *   - the stylesheet link:      css/styles.css?v=<fingerprint>
  *   - the entry script:         js/main.js?v=<fingerprint>
  *   - an "import map" between the <!-- stamp:start --> / <!-- stamp:end -->
@@ -49,6 +49,7 @@ const PAGES = [
   { file: "index.html", css: "css/styles.css", entry: "js/main.js" }, // the subscriber view
   { file: "home.html", css: "css/home.css", entry: "js/home.js" }, // the free page
   { file: "methodology.html", css: "css/home.css", entry: "js/methodology.js" }, // the GSI methodology page
+  { file: "latest.html", css: "css/home.css", entry: "js/latest.js" }, // the latest monitor, previewed
 ];
 
 async function main() {

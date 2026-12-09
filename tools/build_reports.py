@@ -178,6 +178,9 @@ def main():
         "podcast": old.get("podcast", []),
     }
     JSON.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    # The free preview of the newest monitor, for latest.html
+    import subprocess, sys
+    subprocess.run([sys.executable, str(Path(__file__).with_name("build_preview.py"))], check=False)
     print(f"{len(issues)} weekly monitors, {len(forecasts)} forecast reports -> data/reports.json")
     for q in forecasts:
         if q["weeks"]:

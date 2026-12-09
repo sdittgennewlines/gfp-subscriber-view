@@ -8,13 +8,15 @@ The paywall, logins and subscriber accounts are **not** part of this code. IT ad
 
 ## The free page (home.html)
 
+`latest.html` previews the newest Weekly Forecast Monitor (summary and first hotspots from `data/latest-preview.json`, built by `tools/build_preview.py` whenever `tools/build_reports.py` runs) and fades into a subscribe / sign-in prompt. The homepage's "View the latest report" button and the monitor's "Read the monitor" link open it.
+
 `home.html` is the public Geopolitical Forecasts page, recreated from board 1 ("Free view") of the mockup. Anyone can see it. It shows:
 
 - the latest week's GSI for the four regional hotspots;
 - the GSI map for the latest week (spotlight countries only);
 - the number of events that week;
 - the weekly summary and the quarterly teaser (placeholders for now);
-- links to simulations and other New Lines monitors.
+- links to simulations. (Other New Lines monitors were taken off the GSI pages on Dec 9.)
 
 Every Subscribe button opens the subscriber pop-up (board 2, "Paywall moment"). Forecast reports link to their free abridged versions on the New Lines website, with "Log in to read the full report". After one free view each of the full Weekly Forecast Monitor and the interactive map, readers are asked to subscribe; there is no free trial. "Sign in" goes to the subscriber view (`index.html`).
 
