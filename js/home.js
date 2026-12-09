@@ -41,12 +41,17 @@ function links() {
 
   document.querySelectorAll("[data-signin]").forEach((a) => (a.href = H.signInUrl));
   contactForm();
-  document.querySelectorAll(".method-link, #f-nav-method").forEach((a) => (a.href = H.methodologyUrl));
+  document.querySelectorAll(".method-link").forEach((a) => (a.href = H.methodologyUrl));
   $("f-sim-explore").href = H.simulationsUrl;
   $("f-price").textContent = H.price;
   $("f-student-school").textContent = H.studentSchool;
   $("f-map-free").href = H.mapUrl;
   $("f-map-card").href = H.mapUrl;
+  document.querySelectorAll("[data-gsi-link]").forEach((a) => (a.href = a.dataset.gsiLink === "map" ? H.mapUrl : H.overviewUrl));
+  // The map in the GSI block opens the full map too
+  const bigMap = $("f-map");
+  bigMap.style.cursor = "pointer"; bigMap.title = "Explore the map";
+  bigMap.addEventListener("click", () => (location.href = H.mapUrl));
 
   const n = CONFIG.entities.filter((e) => e.level === "country").length;
   $("f-count-countries").textContent = n;

@@ -422,3 +422,7 @@ p { margin: 0; }
   .wfm-gsi-row { grid-template-columns: repeat(2, 1fr); }
   .wfm-gate { padding: 26px 22px; }
 }
+
+/* GSI block: "Explore the map" sits in the heading, so it shows with the map */
+.gsi-head-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+@media (max-width: 700px) { .gsi-head-actions { align-items: flex-start; } }

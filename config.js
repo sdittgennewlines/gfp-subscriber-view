@@ -215,7 +215,9 @@ export const CONFIG = {
     //   code for 6 months of discounted access, which then ends.
     price: "[PRICE]", // per month, shown in the pop-up
     studentSchool: "Sam Houston State University",
-    mapUrl: "index.html", // the interactive map (subscriber view; its 1 free view)
+    // Where the GSI links go (subscriber view; IT's log-in sits in front of it)
+    mapUrl: "index.html#tab=map", // Explore the Map
+    overviewUrl: "index.html#tab=overview", // Weekly Overview
     subscribeUrl: "", // "" = the Subscribe buttons open the subscriber pop-up; set the real sign-up page later
     contactEmail: "comms@newlinesinstitute.org", // the Contact us form's address
     contactFormAction: "", // if IT sets a form handler URL (e.g. the WordPress form plugin), the form posts there instead of opening the reader's email app
