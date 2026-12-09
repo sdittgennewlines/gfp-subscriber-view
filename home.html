@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
 <!-- Start fetching the background photo right away (modern browsers take the AVIF) -->
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/home/ship-960.avif 960w, img/home/ship-1600.avif 1600w, img/home/ship-2400.avif 2400w" imagesizes="(max-width: 1000px) 100vw, 860px" fetchpriority="high">
-<link rel="stylesheet" href="css/home.css?v=9faf12697c">
+<link rel="stylesheet" href="css/home.css?v=90c2100bd6">
 <!-- stamp:start: written by tools/stamp.mjs; don't edit by hand -->
 <script type="importmap">
 {
   "imports": {
-    "./config.js": "./config.js?v=57414764b8",
+    "./config.js": "./config.js?v=8e89c19b66",
     "./js/actions/cite.js": "./js/actions/cite.js?v=25c8b9803e",
     "./js/actions/download.js": "./js/actions/download.js?v=141e838971",
     "./js/actions/exportDialog.js": "./js/actions/exportDialog.js?v=76c9953db2",
@@ -277,7 +277,7 @@
     </div>
     <div class="team-actions">
       <a class="btn gold" data-subscribe href="#">SUBSCRIBE</a>
-      <a class="btn outline-gold" data-institutional href="#">INSTITUTIONAL ACCESS</a>
+      <a class="btn outline-gold" data-contact href="#contact">CONTACT US</a>
       <span class="sub-note on-dark">Monthly subscription. Cancel anytime.</span>
     </div>
   </section>
@@ -286,9 +286,33 @@
 <footer class="site-foot">
   <div class="foot-inner">
     <span class="foot-name"><span>NEW LINES INSTITUTE</span><small>1660 L Street NW, Suite 450, Washington, D.C.</small></span>
-    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a href="#monitors">MONITORS</a><a href="#">CONTACT US</a></nav>
+    <nav aria-label="Footer"><a href="#">ABOUT US</a><a href="#">PUBLICATIONS</a><a href="home.html">GEOPOLITICAL FORECASTS</a><a href="#monitors">MONITORS</a><a data-contact href="#contact">CONTACT US</a></nav>
   </div>
 </footer>
+
+<!-- Contact us: a short form addressed to comms@newlinesinstitute.org.
+     A static page can't send email itself, so "Send" opens the reader's email
+     app with the message filled in. On WordPress, IT can point the form at the
+     site's form plugin instead (config.js → home.contactFormAction). -->
+<dialog id="contact" aria-labelledby="contact-h">
+  <button class="close" type="button" aria-label="Close" data-close>✕</button>
+  <span class="kicker">CONTACT US</span>
+  <h2 id="contact-h">Talk to the Geopolitical Forecasting and Advisory Unit</h2>
+  <p>Questions about the GSI, team or institutional access, briefings, simulations or training. We'll reply by email.</p>
+  <form id="contact-form" class="contact-form">
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Organization<input name="org" autocomplete="organization"></label>
+    <label>Topic<select name="topic">
+      <option>Team or institutional access</option><option>Briefings</option><option>Simulations</option><option>Training</option><option>The GSI</option><option>Something else</option>
+    </select></label>
+    <label class="wide">Message<textarea name="message" rows="5" required></textarea></label>
+    <div class="wide contact-foot">
+      <button class="btn gold" type="submit">SEND</button>
+      <span>Or email <a href="mailto:comms@newlinesinstitute.org">comms@newlinesinstitute.org</a></span>
+    </div>
+  </form>
+</dialog>
 
 <!-- The subscriber pop-up (board 2, "Paywall moment"), opened by every Subscribe button.
      The paywall itself (counting free views, codes, billing) is IT's: this
@@ -325,10 +349,10 @@
   </div>
   <div class="pw-foot">
     <span>Already a subscriber? <a data-signin href="index.html"><b>Sign in</b></a></span>
-    <span>Access for your team? <a data-institutional href="#"><b>Ask about institutional plans</b></a></span>
+    <span>Access for your team? <a data-contact href="#contact"><b>Contact us</b></a></span>
   </div>
 </dialog>
 
-<script type="module" src="js/home.js?v=aaabd160b6"></script>
+<script type="module" src="js/home.js?v=57f162a47e"></script>
 </body>
 </html>

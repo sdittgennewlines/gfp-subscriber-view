@@ -217,7 +217,8 @@ export const CONFIG = {
     studentSchool: "Sam Houston State University",
     mapUrl: "index.html", // the interactive map (subscriber view; its 1 free view)
     subscribeUrl: "", // "" = the Subscribe buttons open the subscriber pop-up; set the real sign-up page later
-    institutionalUrl: "#institutional", // [placeholder]
+    contactEmail: "comms@newlinesinstitute.org", // the Contact us form's address
+    contactFormAction: "", // if IT sets a form handler URL (e.g. the WordPress form plugin), the form posts there instead of opening the reader's email app
     methodologyUrl: "methodology.html", // the GSI methodology page
     simulationsUrl: "#simulations-page", // [placeholder]
     simulationRequestUrl: "#simulations-request", // [placeholder]

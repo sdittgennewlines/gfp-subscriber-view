@@ -40,7 +40,7 @@ function links() {
   if (location.hash === "#subscribe" && !H.subscribeUrl) dialog.showModal();
 
   document.querySelectorAll("[data-signin]").forEach((a) => (a.href = H.signInUrl));
-  document.querySelectorAll("[data-institutional]").forEach((a) => (a.href = H.institutionalUrl));
+  contactForm();
   document.querySelectorAll(".method-link, #f-nav-method").forEach((a) => (a.href = H.methodologyUrl));
   $("f-sim-explore").href = H.simulationsUrl;
   $("f-sim-request").href = H.simulationRequestUrl;
@@ -162,6 +162,25 @@ function quarterly(reports) {
   const teaser = $("f-q-teaser");
   teaser.textContent = q.summary || H.quarterlyTeaser;
   teaser.classList.toggle("placeholder", !q.summary);
+}
+
+/* ---------------------------------------------------- Contact us (dialog) */
+
+function contactForm() {
+  const dlg = $("contact"), form = $("contact-form");
+  const open = (e) => { e?.preventDefault(); dlg.showModal(); form.elements.name.focus(); };
+  document.querySelectorAll("[data-contact]").forEach((a) => a.addEventListener("click", open));
+  dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // click outside to close
+  if (location.hash === "#contact") open();
+  if (H.contactFormAction) { form.action = H.contactFormAction; form.method = "post"; return; }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    const body = `${f.message}\n\n${f.name}${f.org ? ", " + f.org : ""}\n${f.email}`;
+    location.href = `mailto:${H.contactEmail}?subject=${encodeURIComponent("Geopolitical Forecasts: " + f.topic)}&body=${encodeURIComponent(body)}`;
+    dlg.close();
+  });
 }
 
 /* ------------------------------------------------------------------ start */

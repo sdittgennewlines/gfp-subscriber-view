@@ -365,3 +365,19 @@ p { margin: 0; }
 /* One divider: the section above runs straight into the partners strip, which closes with the usual section line */
 .block:has(+ .partners) { border-bottom: 0; padding-bottom: 16px; }
 .partners { border-bottom: 1px solid var(--line); padding-bottom: 40px; }
+
+/* Contact us dialog (same frame as the subscribe pop-up) */
+#contact { width: min(640px, calc(100vw - 32px)); border: 0; border-top: 4px solid var(--gold); padding: 40px 44px; color: var(--ink); font-family: var(--sans); font-weight: 300; }
+#contact::backdrop { background: rgba(27,23,37,.62); }
+#contact[open] { display: flex; flex-direction: column; gap: 12px; }
+#contact h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.25; }
+#contact > p { font-size: 15.5px; line-height: 1.55; color: var(--ink-2, #3B3842); }
+#contact .close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; color: var(--ink); font-size: 18px; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-top: 6px; }
+.contact-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 500; letter-spacing: .6px; color: var(--muted, #5E5A66); }
+.contact-form .wide { grid-column: 1 / -1; }
+.contact-form input, .contact-form select, .contact-form textarea { font: 400 15px/1.4 var(--sans); color: var(--ink); border: 1px solid #C9C5BC; border-radius: 0; padding: 9px 10px; background: #fff; }
+.contact-form textarea { resize: vertical; }
+.contact-form :focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.contact-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted, #5E5A66); margin-top: 4px; }
+@media (max-width: 600px) { #contact { padding: 32px 22px; } .contact-form { grid-template-columns: 1fr; } }
