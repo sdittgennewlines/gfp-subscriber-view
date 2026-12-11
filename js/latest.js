@@ -21,7 +21,11 @@ async function main() {
   ]);
   const [from, to] = p.period.split("/");
   const sameMonth = from.slice(0, 7) === to.slice(0, 7);
-  const range = `${day(from, { month: "short", day: "numeric" })} – ${day(to, sameMonth ? { day: "numeric", year: "numeric" } : { month: "short", day: "numeric", year: "numeric" })}`;
+  // "Dec 5–11, 2026" within a month, "Nov 21 – Dec 4, 2026" across two. (A day+year
+  // format without the month prints oddly in some browsers, so the year is added by hand.)
+  const range = sameMonth
+    ? `${day(from, { month: "short", day: "numeric" })}–${day(to, { day: "numeric" })}, ${to.slice(0, 4)}`
+    : `${day(from, { month: "short", day: "numeric" })} – ${day(to, { month: "short", day: "numeric", year: "numeric" })}`;
   const weeks = (new Date(to) - new Date(from)) / 864e5 > 7;
   $("l-title").textContent = `${weeks ? "Weeks" : "Week"} of ${range}`;
   $("l-issued").textContent = day(p.issued, { month: "long", day: "numeric", year: "numeric" }).toUpperCase();

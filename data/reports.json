@@ -4,6 +4,16 @@
     "label": "Weekly Forecast Monitor",
     "issues": [
       {
+        "week": "2026-12-11",
+        "issued": "2026-12-11",
+        "period": "2026-12-05/2026-12-11",
+        "covers": [
+          "2026-12-11"
+        ],
+        "pdf": "reports/weekly/20261211 Weekly Forecast Monitor.pdf",
+        "summary": "This week, in trans-Atlantic relations, the White House threatened to remove troops from Europe and end intelligence sharing with Ukraine if Congress does not pass the government budget, while Ukrainian President Volodymyr Zelenskyy warned of expanding Russian hybrid aggression targeting the U.K.. In the Indo-Pacific, China sent its first shipment of gallium to the U.S. since 2023, while U.S. chipmaker Nvidia said it would reevaluate the export of certain products to Taiwan to comply with U.S. export restrictions. In the Middle East, U.S. Treasury Secretary Scott Bessent announced new sanctions against Iran’s oil export networks, while Yashar party Chairman Gadi Eisenkot, who formed a new government with the backing of Israeli Arab parties, won a Knesset vote of confidence to serve as Israel’s next prime minister. In the Americas, Canada announced a new foreign policy plan aimed at reducing overreliance on the U.S.’s security umbrella, while CIA Director John Ratcliffe said the team responsible for the operation against former Venezuelan leader Nicolás Maduro was focusing on Cuba, without providing details."
+      },
+      {
         "week": "2026-12-04",
         "issued": "2026-12-04",
         "period": "2026-11-21/2026-12-04",
@@ -646,6 +656,14 @@
     }
   ],
   "podcast": [
+    {
+      "title": "Global Hotspots: Discussing the Implications of a U.S. Government Shutdown",
+      "date": "2026-12-10",
+      "week": "2026-12-11",
+      "url": "https://newlinesinstitute.org/forecast/global-hotspots-discussing-the-implications-of-a-u-s-government-shutdown/",
+      "image": "https://newlinesinstitute.org/wp-content/uploads/GettyImages-2238552404-1920x1280.jpg",
+      "excerpt": "In this week’s episode, Milos Maggiore and Jared Jeter discuss the implications of the recent threats made by the Trump"
+    },
     {
       "title": "Global Hotspots: Fears Grow Over the Global Fallout of the Russia-Ukraine War",
       "date": "2026-12-04",

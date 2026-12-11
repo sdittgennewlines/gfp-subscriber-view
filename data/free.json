@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T15:57:07.120Z",
+  "generated": "2026-12-11T16:08:43.520Z",
   "week": "2026-12-11",
   "events": 51,
   "regions": [
@@ -46,15 +46,15 @@
     {
       "key": "US",
       "name": "United States",
-      "value": 2.5,
+      "value": 4.3,
       "band": "Status quo",
       "mapName": "United States of America"
     },
     {
       "key": "China",
       "name": "China",
-      "value": -2,
-      "band": "Status quo",
+      "value": 5,
+      "band": "Low stabilization",
       "mapName": "China"
     },
     {
