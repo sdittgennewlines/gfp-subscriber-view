@@ -1,31 +1,31 @@
 {
-  "generated": "2026-12-07T21:23:22.317Z",
-  "week": "2026-12-04",
-  "events": 35,
+  "generated": "2026-12-11T15:57:07.120Z",
+  "week": "2026-12-11",
+  "events": 51,
   "regions": [
     {
       "key": "Indopacific",
       "name": "Indo-Pacific",
-      "value": -10,
-      "band": "Low escalation"
+      "value": 0,
+      "band": "Status quo"
     },
     {
       "key": "MENA",
       "name": "Middle East & North Africa",
-      "value": -13.3,
+      "value": -14,
       "band": "Low escalation"
     },
     {
       "key": "NATO",
       "name": "NATO/Russia/Ukraine",
-      "value": -18,
+      "value": -7.1,
       "band": "Low escalation"
     },
     {
       "key": "Americas",
       "name": "US/Americas",
-      "value": -30,
-      "band": "Low/medium escalation"
+      "value": -10,
+      "band": "Low escalation"
     }
   ],
   "themes": [
@@ -38,37 +38,37 @@
     {
       "key": "Climate",
       "name": "Global Climate",
-      "value": null,
-      "band": "No scored events"
+      "value": -30,
+      "band": "Low/medium disruption"
     }
   ],
   "countries": [
     {
       "key": "US",
       "name": "United States",
-      "value": 0,
+      "value": 2.5,
       "band": "Status quo",
       "mapName": "United States of America"
     },
     {
       "key": "China",
       "name": "China",
-      "value": null,
-      "band": "No scored events",
+      "value": -2,
+      "band": "Status quo",
       "mapName": "China"
     },
     {
       "key": "Iran",
       "name": "Iran",
-      "value": null,
-      "band": "No scored events",
+      "value": -15,
+      "band": "Low destabilization",
       "mapName": "Iran"
     },
     {
       "key": "Venezuela",
       "name": "Venezuela",
-      "value": 50,
-      "band": "Medium stabilization",
+      "value": -12.5,
+      "band": "Low destabilization",
       "mapName": "Venezuela"
     },
     {
@@ -81,85 +81,85 @@
     {
       "key": "Brazil",
       "name": "Brazil",
-      "value": null,
-      "band": "No scored events",
+      "value": 0,
+      "band": "Status quo",
       "mapName": "Brazil"
     },
     {
       "key": "Canada",
       "name": "Canada",
-      "value": -30,
-      "band": "Low/medium destabilization",
+      "value": 5,
+      "band": "Low stabilization",
       "mapName": "Canada"
     },
     {
       "key": "DRC",
       "name": "DR Congo",
-      "value": -30,
-      "band": "Low/medium destabilization",
+      "value": 30,
+      "band": "Low/medium stabilization",
       "mapName": "Dem. Rep. Congo"
     },
     {
       "key": "Ethiopia",
       "name": "Ethiopia",
-      "value": -50,
-      "band": "Medium destabilization",
+      "value": -10,
+      "band": "Low destabilization",
       "mapName": "Ethiopia"
     },
     {
       "key": "France",
       "name": "France",
-      "value": 10,
-      "band": "Low stabilization",
+      "value": -15,
+      "band": "Low destabilization",
       "mapName": "France"
     },
     {
       "key": "Germany",
       "name": "Germany",
-      "value": null,
-      "band": "No scored events",
+      "value": -20,
+      "band": "Low/medium destabilization",
       "mapName": "Germany"
     },
     {
       "key": "Cuba",
       "name": "Cuba",
-      "value": -30,
-      "band": "Low/medium destabilization",
+      "value": 0,
+      "band": "Status quo",
       "mapName": "Cuba"
     },
     {
       "key": "Indonesia",
       "name": "Indonesia",
-      "value": -30,
-      "band": "Low/medium destabilization",
+      "value": -3.3,
+      "band": "Status quo",
       "mapName": "Indonesia"
     },
     {
       "key": "Mexico",
       "name": "Mexico",
-      "value": -20,
-      "band": "Low/medium destabilization",
+      "value": 5,
+      "band": "Low stabilization",
       "mapName": "Mexico"
     },
     {
       "key": "Myanmar",
       "name": "Myanmar",
-      "value": 0,
-      "band": "Status quo",
+      "value": -30,
+      "band": "Low/medium destabilization",
       "mapName": "Myanmar"
     },
     {
       "key": "Sudan",
       "name": "Sudan",
-      "value": -5,
+      "value": -10,
       "band": "Low destabilization",
       "mapName": "Sudan"
     },
     {
       "key": "Taiwan",
       "name": "Taiwan",
-      "value": -30,
-      "band": "Low/medium destabilization",
+      "value": 0,
+      "band": "Status quo",
       "mapName": "Taiwan"
     }
   ]
