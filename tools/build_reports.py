@@ -61,7 +61,8 @@ def plain(pdf, pages=1):
 def paragraph(text):
     """Join wrapped lines; fix the ligatures pdftotext leaves ('ﬁ' -> 'fi')."""
     text = text.replace("ﬁ", "fi").replace("ﬂ", "fl").replace("ﬀ", "ff").replace("ﬃ", "ffi").replace("ﬄ", "ffl")
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"(?<!\.)\.\.(?!\.)", ".", text)  # "the U.K.." at a sentence end
 
 
 def friday_ending(d):
@@ -172,7 +173,7 @@ def main():
 
     forecasts.sort(key=lambda q: q["date"], reverse=True)
     data = {
-        "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first, each with the gap week(s) it was published in ('weeks'), when the site shows it instead of a monitor; podcast: Global Hotspots episodes from the New Lines website (title, date, the week it belongs to, page, photo, excerpt), kept when this script re-runs.",
+        "_about": "Built by tools/build_reports.py from the PDFs in reports/. Weekly Forecast Monitors by the week they end (a monitor can cover two weeks); forecast reports newest first, each with the gap week(s) it was published in ('weeks'), when the site shows it instead of a monitor; podcast: Global Hotspots episodes from the New Lines website (title, date, the week it belongs to, page, photo, excerpt); kept when the script re-runs, so add new episodes by hand or ask Claude to refresh them.",
         "weeklyMonitor": {"label": "Weekly Forecast Monitor", "issues": issues},
         "quarterly": forecasts,
         "podcast": old.get("podcast", []),

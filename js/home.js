@@ -134,12 +134,11 @@ function weeklyMonitor(reports) {
   // The link goes to the preview page (latest.html), which leads to the full monitor.
 }
 
-/** "Nov 21 – Dec 4" */
+/** "Nov 21 – Dec 4", or "Dec 5–11" within a month (as on the rest of the site) */
 function weekRange(from, to) {
   const f = (iso, opts) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { ...opts, timeZone: "UTC" });
   const a = f(from, { month: "short", day: "numeric" });
-  const b = from.slice(0, 7) === to.slice(0, 7) ? f(to, { day: "numeric" }) : f(to, { month: "short", day: "numeric" });
-  return `${a} – ${b}`;
+  return from.slice(0, 7) === to.slice(0, 7) ? `${a}–${f(to, { day: "numeric" })}` : `${a} – ${f(to, { month: "short", day: "numeric" })}`;
 }
 
 /* ------------------------------------------ latest forecast (reports.json) */

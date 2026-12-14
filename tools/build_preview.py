@@ -40,7 +40,7 @@ def blocks(lines):
     def flush_para():
         nonlocal para
         if para:
-            paras.append(re.sub(r"\s+", " ", " ".join(para)).strip())
+            paras.append(re.sub(r"(?<!\.)\.\.(?!\.)", ".", re.sub(r"\s+", " ", " ".join(para)).strip()))
             para = []
     def flush_block():
         nonlocal paras
@@ -53,6 +53,8 @@ def blocks(lines):
             or (len(s) < 60 and s.isupper() and re.search(r"[A-Z]{3}", s))
         if is_head:
             flush_block(); head = s; continue
+        if re.fullmatch(r"\d{1,3}", s):
+            continue  # a page number
         if not s:
             flush_para(); continue
         if s.startswith("Forecast – "):

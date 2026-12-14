@@ -26,8 +26,7 @@ export function createTabs(ctx) {
   el.innerHTML = `
     <span class="list" role="tablist" aria-label="Platform">
       ${TABS.map((t) => `<button class="tab" role="tab" id="tab-${t.id}" aria-controls="screen-${t.id}" data-action="go" data-tab="${t.id}">${t.label}</button>`).join("")}
-    </span>
-    <a class="out" href="${esc(cfg.monitorsHubUrl)}">All New Lines monitors →</a>`;
+    </span>`;
 
   onAction(el, {
     go: (b) => {
